@@ -36,6 +36,63 @@ def _get_app_cache_dir() -> Path:
     return cache_dir
 
 
+NETFX_CONFIG_XML = """<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <runtime>
+    <loadFromRemoteSources enabled="true"/>
+  </runtime>
+</configuration>
+"""
+
+
+def _unblock_runtime_dlls(base_dir: Path) -> int:
+    """Strip Windows Mark-of-the-Web (Zone.Identifier) streams from runtime binaries."""
+    if os.name != "nt":
+        return 0
+    removed = 0
+    targets: list[Path] = []
+    exts = {".dll", ".pyd", ".exe"}
+    try:
+        for child in base_dir.iterdir():
+            if child.is_file() and child.suffix.lower() in exts:
+                targets.append(child)
+    except OSError:
+        pass
+    internal_dir = base_dir / "_internal"
+    if internal_dir.is_dir():
+        try:
+            for item in internal_dir.rglob("*"):
+                if item.is_file() and item.suffix.lower() in exts:
+                    targets.append(item)
+        except OSError:
+            pass
+    for path in targets:
+        ads_path = f"{path}:Zone.Identifier"
+        try:
+            os.remove(ads_path)
+            removed += 1
+        except OSError:
+            pass
+    return removed
+
+
+def _ensure_netfx_remote_sources_config(base_dir: Path, cache_dir: Path) -> Path:
+    """Ensure a .NET Framework config enabling loadFromRemoteSources is active for pythonnet."""
+    exe_cfg = Path(base_dir) / "LuminaWallpaperTank.exe.config"
+    if exe_cfg.is_file():
+        cfg_path = exe_cfg
+    else:
+        cfg_path = Path(cache_dir) / "netfx.config"
+        try:
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            if not cfg_path.is_file() or "loadFromRemoteSources" not in cfg_path.read_text(encoding="utf-8", errors="ignore"):
+                cfg_path.write_text(NETFX_CONFIG_XML, encoding="utf-8")
+        except OSError:
+            pass
+    os.environ.setdefault("PYTHONNET_NETFX_CONFIG_FILE", str(cfg_path))
+    return cfg_path
+
+
 def _load_runtime_modules() -> tuple[Any, Any, Any, Any, Any, Any, Any]:
     try:
         import webview
@@ -65,10 +122,13 @@ def main() -> None:
         )
         raise SystemExit(1)
 
+    app_cache_dir = _get_app_cache_dir()
+    _unblock_runtime_dlls(BASE_DIR)
+    _ensure_netfx_remote_sources_config(BASE_DIR, app_cache_dir)
+
     webview, LocalAssetServer, AppCoordinator, BridgeApi, GlobalInputListener, TrayManager, win32_syms = _load_runtime_modules()
     WINDOW_TITLE, get_virtual_screen_layout = win32_syms
 
-    app_cache_dir = _get_app_cache_dir()
     webview_storage_dir = app_cache_dir / "webview2"
     webview_storage_dir.mkdir(parents=True, exist_ok=True)
 
@@ -168,7 +228,8 @@ def main() -> None:
             "無法啟動桌面視窗渲染引擎（Microsoft Edge WebView2）。\n\n"
             "建議處理方式：\n"
             "1. 前往微軟官網下載並安裝「Edge WebView2 Runtime (Evergreen)」。\n"
-            "2. 確認防毒軟體未攔截 pythonw.exe 或本資料夾。\n\n"
+            "2. 確認防毒軟體未攔截 LuminaWallpaperTank.exe、pythonw.exe 或 _internal 內的 DLL。\n"
+            "3. 若解壓在 OneDrive 同步資料夾內，建議改移至 D:\\Games\\LuminaWallpaperTank\\ 後再啟動。\n\n"
             f"技術訊息：{exc}",
         )
         raise SystemExit(1) from exc

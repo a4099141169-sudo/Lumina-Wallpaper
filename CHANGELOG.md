@@ -215,3 +215,12 @@
   - [ui_overlay.js](ui_overlay.js) 於「設定」分頁新增 8 題可展開折疊 Q&A（採 `<button type="button" class="qa-q">` 完全相容 Win11 24H2 `onNativeMouse` 跨進程點擊，第 1 題預設展開）；[style.css](style.css) 補齊暖玻璃質感樣式（零純黑、零固定高度）。
   - 新增根目錄 [FAQ.md](FAQ.md) 並於 [README.md](README.md) 補上連結；貨幣單位全面統一為「海貝」「珍珠」「深淵精華」。
 - **版本與測試**：`version.txt` 更新至 `4.7.0`；新增 [test_v47_qa_and_remove_pomodoro.py](test_v47_qa_and_remove_pomodoro.py) 驗證全庫與 `.md` 零殘留、海豚領航員保留、設定頁 Q&A 結構與 `FAQ.md` 完整性。
+
+## v5.0.1（免解除封鎖即開即玩 `.exe` ＋ 啟動自動更新彈窗｜`schema_version = 16`）
+- **下載免手動解除封鎖**：
+  - [main.py](main.py)：啟動載入 `webview` 前自動清除根目錄與 `_internal/` 內 `.dll`、`.pyd`、`.exe` 的 Windows `Zone.Identifier` 封鎖標記，並自動載入啟用 `loadFromRemoteSources="true"` 的 `.NET` 設定。
+  - [build_release.py](tools/build_release.py)：打包時自動將 `LuminaWallpaperTank.exe.config` 放在執行檔同層，解決從瀏覽器下載或 OneDrive 目錄解壓後 `Python.Runtime.dll` 無法載入的問題。
+- **啟動自動檢查更新彈窗**：
+  - 每次開啟程式於背景檢查 GitHub Releases 新版本；發現新版自動彈出陽光珊瑚島繪本風視窗，提供「立即下載並更新」（含即時下載進度條與 SHA-256 校驗）與「跳過更新」（下次啟動仍會再檢查提示）。
+- **視覺統一與商店體驗**：
+  - 全部子介面統一為陽光珊瑚島奶油海藍果凍繪本風；新增商店「原色自動出售／異色自動出售」開關與 7 張 Coral Island × Disney 手繪素材圖示及缺件來源魚圖示懸浮卡。

@@ -203,6 +203,18 @@ def _build_pyinstaller_bundle(base_dir: Path, out_dir: Path, version: str) -> Pa
         raise RuntimeError(f"PyInstaller failed with exit code {res.returncode}")
 
     bundle_dir = out_dir / "pyinstaller_dist" / "LuminaWallpaperTank"
+    # Embed .NET Framework config beside the EXE so downloaded ZIPs / OneDrive
+    # paths can load Python.Runtime.dll without requiring manual Unblock-File.
+    exe_config_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<configuration>\n"
+        "  <runtime>\n"
+        '    <loadFromRemoteSources enabled="true"/>\n'
+        "  </runtime>\n"
+        "</configuration>\n"
+    )
+    (bundle_dir / "LuminaWallpaperTank.exe.config").write_text(exe_config_xml, encoding="utf-8")
+
     # Copy runtime assets & docs directly beside LuminaWallpaperTank.exe so
     # BASE_DIR resolves cleanly and updater_trampoline.bat patches in place.
     for dirname in ("frontend", "data", "assets"):

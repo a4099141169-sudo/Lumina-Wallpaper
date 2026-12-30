@@ -206,6 +206,8 @@ class AppCoordinator:
         self.input_listener: GlobalInputListener | None = None
         self.tray: TrayManager | None = None
         self.pending_update: dict[str, Any] | None = None
+        self._update_prompt_auto_interactive = False
+        self._update_prompt_dismissed = False
 
     def attach(self, window: Any, input_listener: GlobalInputListener, tray: TrayManager) -> None:
         self.window = window
@@ -477,10 +479,14 @@ class AppCoordinator:
             res = check_latest_release(base_dir=self.base_dir, timeout_sec=3.0)
             if res.get("available"):
                 self.pending_update = res
-                msg = json.dumps(f"發現新版本 v{res.get('remote_version')}，可至「設定」一鍵安全更新", ensure_ascii=False)
+                self._update_prompt_dismissed = False
+                if not self.is_interactive():
+                    self._update_prompt_auto_interactive = True
+                    self.set_mode(True, show_toast=False)
+                payload = json.dumps(res, ensure_ascii=False)
                 self._eval_js(
-                    "if (window.LuminaBridge && window.LuminaBridge.showToast) "
-                    f"{{ window.LuminaBridge.showToast({msg}); }}"
+                    "if (window.LuminaBridge && window.LuminaBridge.onUpdateAvailable) "
+                    f"{{ window.LuminaBridge.onUpdateAvailable({payload}); }}"
                 )
         except Exception:
             pass
@@ -1123,10 +1129,23 @@ class BridgeApi:
         return {"ok": ok, "msg": msg, "snapshot": snap}
 
     def get_app_info(self) -> dict[str, Any]:
+        pending = (
+            self._c.pending_update
+            if (self._c.pending_update and not self._c._update_prompt_dismissed)
+            else None
+        )
         return {
             "version": read_local_version(self._c.base_dir),
             "startup_enabled": is_startup_enabled(),
+            "pending_update": pending,
         }
+
+    def dismiss_update_prompt(self) -> dict[str, Any]:
+        self._c._update_prompt_dismissed = True
+        if self._c._update_prompt_auto_interactive:
+            self._c._update_prompt_auto_interactive = False
+            self._c.set_mode(False, show_toast=False)
+        return {"ok": True}
 
     def set_startup_enabled(self, enabled: bool) -> dict[str, Any]:
         target = bool(enabled)
@@ -1150,9 +1169,18 @@ class BridgeApi:
             return {"ok": False, "message": info.get("message") or "目前已是最新版本"}
         dl_url = str(info.get("download_url") or "")
         expected_sha = str(info.get("sha256") or "")
-        staged = download_and_stage_update(dl_url, expected_sha)
+
+        def _push_progress(pct: int, text: str) -> None:
+            t_json = json.dumps(str(text), ensure_ascii=False)
+            self._c._eval_js(
+                "if (window.LuminaBridge && window.LuminaBridge.onUpdateProgress) "
+                f"{{ window.LuminaBridge.onUpdateProgress({int(pct)}, {t_json}); }}"
+            )
+
+        staged = download_and_stage_update(dl_url, expected_sha, on_progress=_push_progress)
         if not staged.get("ok"):
             return staged
+        _push_progress(100, f"校驗通過！正在套用更新至 v{info.get('remote_version')} 並自動重啟...")
         with self._c._sim_lock:
             self._c.save_mgr.save(self._c.sim.state)
             self._c.save_mgr.backup_to_appdata(self._c.sim.state)

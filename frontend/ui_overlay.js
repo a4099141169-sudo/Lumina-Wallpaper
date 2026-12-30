@@ -309,6 +309,19 @@
     const offlineBody = document.getElementById("offline-body");
     const offlineDismiss = document.getElementById("offline-dismiss");
 
+    // Startup Auto-Update Prompt Modal (Update / Skip)
+    const updateModal = document.getElementById("update-modal");
+    const updateLocalVer = document.getElementById("update-local-ver");
+    const updateRemoteVer = document.getElementById("update-remote-ver");
+    const updateChangelog = document.getElementById("update-changelog");
+    const updateProgressWrap = document.getElementById("update-progress-wrap");
+    const updateBarFill = document.getElementById("update-bar-fill");
+    const updateProgressText = document.getElementById("update-progress-text");
+    const btnUpdateNow = document.getElementById("btn-update-now");
+    const btnUpdateSkip = document.getElementById("btn-update-skip");
+    let updateInProgress = false;
+    let updatePromptDismissed = false;
+
     let interactive = false;
     let activeTab = null;
     let snapshot = null;
@@ -981,8 +994,51 @@
       return true;
     }
 
+    function openUpdateModal(info) {
+      if (!updateModal || !info || !info.available) return;
+      if (updatePromptDismissed && !updateInProgress) return;
+      if (updateLocalVer) updateLocalVer.textContent = `v${info.local_version || appInfoCache.version || "5.0.0"}`;
+      if (updateRemoteVer) updateRemoteVer.textContent = `v${info.remote_version || ""}`;
+      if (updateChangelog) {
+        const raw = String(info.changelog || "包含最新功能與穩定性優化。").trim();
+        updateChangelog.textContent = raw;
+      }
+      if (!updateInProgress) {
+        if (updateProgressWrap) updateProgressWrap.classList.add("hidden");
+        if (updateBarFill) updateBarFill.style.width = "0%";
+        if (updateProgressText) updateProgressText.textContent = "準備下載...";
+        if (btnUpdateNow) {
+          btnUpdateNow.disabled = false;
+          btnUpdateNow.textContent = "立即下載並更新";
+        }
+        if (btnUpdateSkip) btnUpdateSkip.disabled = false;
+      }
+      updateModal.classList.remove("hidden");
+    }
+
+    function setUpdateProgress(pct, text) {
+      if (!updateModal) return;
+      if (updateProgressWrap) updateProgressWrap.classList.remove("hidden");
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      if (updateBarFill) updateBarFill.style.width = `${clamped}%`;
+      if (updateProgressText && text) updateProgressText.textContent = String(text);
+    }
+
+    function closeUpdateModal(notifyBackend) {
+      if (!updateModal || updateInProgress) return;
+      updateModal.classList.add("hidden");
+      updatePromptDismissed = true;
+      if (notifyBackend && hasPyWebView() && root.pywebview.api.dismiss_update_prompt) {
+        root.pywebview.api.dismiss_update_prompt().catch(() => {});
+      }
+    }
+
     function handleEscapeAction() {
       if (!interactive) return;
+      if (updateModal && !updateModal.classList.contains("hidden")) {
+        if (!updateInProgress) closeUpdateModal(true);
+        return;
+      }
       if (offlineModal && !offlineModal.classList.contains("hidden")) {
         offlineModal.classList.add("hidden");
         if (hasPyWebView()) {
@@ -3012,6 +3068,10 @@
         if (applyBtn) {
           const canApply = Boolean(res && res.available && res.sha256 && res.download_url);
           applyBtn.classList.toggle("hidden", !canApply);
+          if (canApply) {
+            updatePromptDismissed = false;
+            openUpdateModal(res);
+          }
         }
         showToast(updateStatusText);
       });
@@ -3440,6 +3500,46 @@
         });
       }
 
+      if (btnUpdateSkip) {
+        btnUpdateSkip.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (root.LuminaAudio) root.LuminaAudio.playClick();
+          closeUpdateModal(true);
+        });
+      }
+
+      if (btnUpdateNow) {
+        btnUpdateNow.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          if (!hasPyWebView() || updateInProgress) return;
+          updateInProgress = true;
+          btnUpdateNow.disabled = true;
+          btnUpdateNow.textContent = "更新下載中...";
+          if (btnUpdateSkip) btnUpdateSkip.disabled = true;
+          setUpdateProgress(4, "正在連線至 GitHub 下載最新版本...");
+          if (root.LuminaAudio) root.LuminaAudio.playClick();
+          try {
+            const res = await root.pywebview.api.apply_update();
+            if (res && res.ok) {
+              setUpdateProgress(100, res.message || "校驗通過！正在自動重啟進入新版本...");
+              showToast(res.message || "正在更新並重啟...");
+            } else {
+              updateInProgress = false;
+              btnUpdateNow.disabled = false;
+              btnUpdateNow.textContent = "重試更新";
+              if (btnUpdateSkip) btnUpdateSkip.disabled = false;
+              setUpdateProgress(0, (res && res.message) || "下載或校驗失敗，可重試或跳過");
+            }
+          } catch (_err) {
+            updateInProgress = false;
+            btnUpdateNow.disabled = false;
+            btnUpdateNow.textContent = "重試更新";
+            if (btnUpdateSkip) btnUpdateSkip.disabled = false;
+            setUpdateProgress(0, "更新連線中斷，可稍後重試或跳過更新");
+          }
+        });
+      }
+
       btnSnapshot.addEventListener("click", async (ev) => {
         ev.stopPropagation();
         if (!hasPyWebView()) return;
@@ -3531,7 +3631,12 @@
         if (root.pywebview.api.get_app_info) {
           try {
             const info = await root.pywebview.api.get_app_info();
-            if (info) appInfoCache = Object.assign(appInfoCache, info);
+            if (info) {
+              appInfoCache = Object.assign(appInfoCache, info);
+              if (info.pending_update && info.pending_update.available) {
+                openUpdateModal(info.pending_update);
+              }
+            }
           } catch (_e) {}
         }
         const prioritySet = new Set();
@@ -3580,6 +3685,14 @@
       root.LuminaBridge = {
         setInteractionMode(nextInteractive, shouldToast) {
           setInteractionMode(nextInteractive, shouldToast !== false);
+        },
+        onUpdateAvailable(info) {
+          if (!info || !info.available) return;
+          updatePromptDismissed = false;
+          openUpdateModal(info);
+        },
+        onUpdateProgress(pct, text) {
+          setUpdateProgress(pct, text);
         },
         onNativeEscape() {
           if (!interactive) return;

@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 # ==============================================================================
 # 更新設定集中管理區（請將下方 GITHUB_RELEASE_REPO 改為你的公開 Release 倉庫）
@@ -24,7 +24,7 @@ from typing import Any
 GITHUB_RELEASE_REPO = "a4099141169-sudo/Lumina-Wallpaper"
 DEFAULT_REPO = GITHUB_RELEASE_REPO
 UPDATE_CHECK_TIMEOUT_SEC = 3.0
-UPDATE_DOWNLOAD_TIMEOUT_SEC = 45.0
+UPDATE_DOWNLOAD_TIMEOUT_SEC = 180.0
 
 _PLACEHOLDER_REPOS = frozenset({
     "",
@@ -263,8 +263,17 @@ def download_and_stage_update(
     expected_sha256: str,
     staging_root: Path | None = None,
     timeout_sec: float = UPDATE_DOWNLOAD_TIMEOUT_SEC,
+    on_progress: Callable[[int, str], None] | None = None,
 ) -> dict[str, Any]:
     """Download ZIP, verify SHA-256 strictly, and extract safely without player files."""
+    def _emit(pct: int, text: str) -> None:
+        if on_progress is None:
+            return
+        try:
+            on_progress(max(0, min(100, int(pct))), str(text))
+        except Exception:
+            pass
+
     want_sha = str(expected_sha256 or "").strip().lower()
     if len(want_sha) != 64 or not re.fullmatch(r"[0-9a-f]{64}", want_sha):
         return {
@@ -287,14 +296,38 @@ def download_and_stage_update(
         shutil.rmtree(payload_dir, ignore_errors=True)
     payload_dir.mkdir(parents=True, exist_ok=True)
 
+    _emit(4, "正在連線至 GitHub 下載更新包...")
     try:
         req = urllib.request.Request(
             download_url,
             headers={"User-Agent": "LuminaWallpaperTank-Updater"},
         )
         with urllib.request.urlopen(req, timeout=max(3.0, float(timeout_sec))) as resp:
+            raw_len = resp.headers.get("Content-Length") if resp.headers else None
+            total_bytes = int(raw_len) if (raw_len and str(raw_len).isdigit()) else 0
+            downloaded = 0
+            last_pct = 4
+            chunk_size = 262144
             with zip_path.open("wb") as out:
-                shutil.copyfileobj(resp, out)
+                while True:
+                    chunk = resp.read(chunk_size)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    downloaded += len(chunk)
+                    dl_mb = downloaded / (1024 * 1024)
+                    if total_bytes > 0:
+                        tot_mb = total_bytes / (1024 * 1024)
+                        pct = 5 + int((downloaded / float(total_bytes)) * 79.0)
+                        pct = max(5, min(84, pct))
+                        if pct >= last_pct + 2 or downloaded >= total_bytes:
+                            last_pct = pct
+                            _emit(pct, f"正在下載更新包... {dl_mb:.1f} / {tot_mb:.1f} MB")
+                    else:
+                        pct = min(82, 5 + int(dl_mb * 0.25))
+                        if pct >= last_pct + 3:
+                            last_pct = pct
+                            _emit(pct, f"正在下載更新包... {dl_mb:.1f} MB")
     except Exception:
         zip_path.unlink(missing_ok=True)
         return {
@@ -303,6 +336,7 @@ def download_and_stage_update(
             "message": "下載更新檔失敗，請稍後再試",
         }
 
+    _emit(88, "正在進行 SHA-256 安全校驗...")
     if not verify_sha256(zip_path, want_sha):
         zip_path.unlink(missing_ok=True)
         return {
@@ -311,6 +345,7 @@ def download_and_stage_update(
             "message": "更新檔 SHA-256 校驗失敗，已中止更新",
         }
 
+    _emit(94, "校驗通過！正在安全解壓縮更新檔...")
     # Safely extract ZIP (Zip-Slip guard + strip single top wrapper + skip protected files)
     try:
         with zipfile.ZipFile(zip_path, "r") as zf:
@@ -347,6 +382,8 @@ def download_and_stage_update(
             "reason": "extract_failed",
             "message": "解壓更新檔失敗，已中止更新",
         }
+
+    _emit(99, "準備套用更新並自動重啟...")
 
     return {
         "ok": True,

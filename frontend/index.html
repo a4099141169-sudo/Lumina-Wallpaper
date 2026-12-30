@@ -403,6 +403,37 @@
     </div>
   </div>
 
+  <!-- Interactive Mode: Startup Auto-Update Prompt (Update / Skip) -->
+  <div id="update-modal" class="hidden" role="dialog" aria-label="發現新版本">
+    <div class="update-card">
+      <div class="update-header">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.2l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.2l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="#FFE666" stroke="#9A5B06" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        <span>發現微光深海新版本！</span>
+      </div>
+      <div class="update-body">
+        <div class="update-ver-row">
+          <span id="update-local-ver" class="update-ver-pill">v5.0.0</span>
+          <span class="update-ver-arrow">→</span>
+          <span id="update-remote-ver" class="update-ver-pill latest">v5.0.1</span>
+        </div>
+        <div class="update-safe-badge">自動備份並 100% 保留你的魚群、海貝與造景存檔</div>
+        <div id="update-changelog" class="update-changelog"></div>
+        <div id="update-progress-wrap" class="update-progress-wrap hidden">
+          <div class="update-bar-track">
+            <div id="update-bar-fill"></div>
+          </div>
+          <div id="update-progress-text">準備下載...</div>
+        </div>
+      </div>
+      <div class="update-actions">
+        <button id="btn-update-now" type="button" class="card-btn">立即下載並更新</button>
+        <button id="btn-update-skip" type="button" class="card-btn secondary">跳過更新</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Interactive Decor Mode Banner & Selected Instance Action Bar -->
   <div id="decor-mode-banner" class="hidden" role="status" aria-live="polite">
     <span>自由造景模式已開啟：拖曳中景／前景裝飾品自由擺放（點裝飾分頁可重複購買多件）</span>

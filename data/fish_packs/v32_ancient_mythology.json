@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_ancient_mythology",
+  "pack_name": "古神話幻獸包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "mythology_001",
+      "name": "精衛靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 58,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 3600,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_001",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 306,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_001.png"
+    },
+    {
+      "id": "mythology_002",
+      "name": "精衛古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 59,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3991,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_002",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 339,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_002.png"
+    },
+    {
+      "id": "mythology_003",
+      "name": "精衛神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 59,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4381,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_003",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 372,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_003.png"
+    },
+    {
+      "id": "mythology_004",
+      "name": "精衛幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 60,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 4772,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_004",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 406,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_004.png"
+    },
+    {
+      "id": "mythology_005",
+      "name": "精衛天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 60,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5163,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_005",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 439,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_005.png"
+    },
+    {
+      "id": "mythology_006",
+      "name": "精衛聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 61,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5553,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_006",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 472,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_006.png"
+    },
+    {
+      "id": "mythology_007",
+      "name": "精衛潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 62,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5944,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_007",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 505,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_007.png"
+    },
+    {
+      "id": "mythology_008",
+      "name": "精衛星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 62,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 6335,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_008",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 538,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_008.png"
+    },
+    {
+      "id": "mythology_009",
+      "name": "精衛穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 63,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 6726,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_009",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 572,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_009.png"
+    },
+    {
+      "id": "mythology_010",
+      "name": "精衛瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 64,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 7116,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_010",
+        "item_name": "精衛神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 605,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_010.png"
+    },
+    {
+      "id": "mythology_011",
+      "name": "青鸞靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 64,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 7507,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_011",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 638,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_011.png"
+    },
+    {
+      "id": "mythology_012",
+      "name": "青鸞古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 65,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 7898,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_012",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 671,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_012.png"
+    },
+    {
+      "id": "mythology_013",
+      "name": "青鸞神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 65,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 8288,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_013",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 704,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_013.png"
+    },
+    {
+      "id": "mythology_014",
+      "name": "青鸞幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 66,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 8679,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_014",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 738,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_014.png"
+    },
+    {
+      "id": "mythology_015",
+      "name": "青鸞天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 67,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 9070,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_015",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 771,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_015.png"
+    },
+    {
+      "id": "mythology_016",
+      "name": "青鸞聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 67,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 9460,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_016",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 804,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_016.png"
+    },
+    {
+      "id": "mythology_017",
+      "name": "青鸞潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 68,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 9851,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_017",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 837,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_017.png"
+    },
+    {
+      "id": "mythology_018",
+      "name": "青鸞星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 69,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 10242,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_018",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 871,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_018.png"
+    },
+    {
+      "id": "mythology_019",
+      "name": "青鸞穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 69,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 10633,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_019",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 904,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_019.png"
+    },
+    {
+      "id": "mythology_020",
+      "name": "青鸞瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 70,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 11023,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_020",
+        "item_name": "青鸞神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 937,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_020.png"
+    },
+    {
+      "id": "mythology_021",
+      "name": "白澤靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 70,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 11414,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_021",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 970,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_021.png"
+    },
+    {
+      "id": "mythology_022",
+      "name": "白澤古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 71,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 11805,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_022",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1003,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_022.png"
+    },
+    {
+      "id": "mythology_023",
+      "name": "白澤神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 72,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 12195,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_023",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1037,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_023.png"
+    },
+    {
+      "id": "mythology_024",
+      "name": "白澤幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 72,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 12586,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_024",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1070,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_024.png"
+    },
+    {
+      "id": "mythology_025",
+      "name": "白澤天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 73,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 12977,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_025",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1103,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_025.png"
+    },
+    {
+      "id": "mythology_026",
+      "name": "白澤聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 74,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 13367,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_026",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1136,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_026.png"
+    },
+    {
+      "id": "mythology_027",
+      "name": "白澤潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 74,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 13758,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_027",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1169,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_027.png"
+    },
+    {
+      "id": "mythology_028",
+      "name": "白澤星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 75,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 14149,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_028",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1203,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_028.png"
+    },
+    {
+      "id": "mythology_029",
+      "name": "白澤穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 75,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 14540,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_029",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1236,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_029.png"
+    },
+    {
+      "id": "mythology_030",
+      "name": "白澤瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 76,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 14930,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_030",
+        "item_name": "白澤神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1269,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_030.png"
+    },
+    {
+      "id": "mythology_031",
+      "name": "鯤鵬靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 77,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 15321,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_031",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1302,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_031.png"
+    },
+    {
+      "id": "mythology_032",
+      "name": "鯤鵬古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 77,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 15712,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_032",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1336,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_032.png"
+    },
+    {
+      "id": "mythology_033",
+      "name": "鯤鵬神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 78,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 16102,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_033",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1369,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_033.png"
+    },
+    {
+      "id": "mythology_034",
+      "name": "鯤鵬幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 78,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 16493,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_034",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1402,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_034.png"
+    },
+    {
+      "id": "mythology_035",
+      "name": "鯤鵬天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 79,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 16884,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_035",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1435,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_035.png"
+    },
+    {
+      "id": "mythology_036",
+      "name": "鯤鵬聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 80,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 17274,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_036",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1468,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_036.png"
+    },
+    {
+      "id": "mythology_037",
+      "name": "鯤鵬潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 80,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 17665,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_037",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1502,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_037.png"
+    },
+    {
+      "id": "mythology_038",
+      "name": "鯤鵬星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 81,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 18056,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_038",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1535,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_038.png"
+    },
+    {
+      "id": "mythology_039",
+      "name": "鯤鵬穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 82,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 18447,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_039",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1568,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_039.png"
+    },
+    {
+      "id": "mythology_040",
+      "name": "鯤鵬瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 82,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 18837,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_040",
+        "item_name": "鯤鵬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1601,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_040.png"
+    },
+    {
+      "id": "mythology_041",
+      "name": "天馬靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 83,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 19228,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_041",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1634,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_041.png"
+    },
+    {
+      "id": "mythology_042",
+      "name": "天馬古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 83,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 19619,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_042",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1668,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_042.png"
+    },
+    {
+      "id": "mythology_043",
+      "name": "天馬神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 84,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 20009,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_043",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1701,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_043.png"
+    },
+    {
+      "id": "mythology_044",
+      "name": "天馬幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 85,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 20400,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_044",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1734,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_044.png"
+    },
+    {
+      "id": "mythology_045",
+      "name": "天馬天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 85,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 20791,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_045",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1767,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_045.png"
+    },
+    {
+      "id": "mythology_046",
+      "name": "天馬聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 86,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 21181,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_046",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1800,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_046.png"
+    },
+    {
+      "id": "mythology_047",
+      "name": "天馬潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 87,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 21572,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_047",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1834,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_047.png"
+    },
+    {
+      "id": "mythology_048",
+      "name": "天馬星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 87,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 21963,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_048",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1867,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_048.png"
+    },
+    {
+      "id": "mythology_049",
+      "name": "天馬穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 88,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 22353,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_049",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1900,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_049.png"
+    },
+    {
+      "id": "mythology_050",
+      "name": "天馬瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 88,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 22744,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_050",
+        "item_name": "天馬神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1933,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_050.png"
+    },
+    {
+      "id": "mythology_051",
+      "name": "獅鷲靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 89,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 23135,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_051",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 1966,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_051.png"
+    },
+    {
+      "id": "mythology_052",
+      "name": "獅鷲古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 90,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 23526,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_052",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2000,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_052.png"
+    },
+    {
+      "id": "mythology_053",
+      "name": "獅鷲神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 90,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 23916,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_053",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2033,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_053.png"
+    },
+    {
+      "id": "mythology_054",
+      "name": "獅鷲幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 91,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 24307,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_054",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2066,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_054.png"
+    },
+    {
+      "id": "mythology_055",
+      "name": "獅鷲天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 91,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 24698,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_055",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2099,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_055.png"
+    },
+    {
+      "id": "mythology_056",
+      "name": "獅鷲聖輝魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 92,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 25088,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_056",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2132,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_056.png"
+    },
+    {
+      "id": "mythology_057",
+      "name": "獅鷲潮汐魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 93,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 25479,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_057",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2166,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_057.png"
+    },
+    {
+      "id": "mythology_058",
+      "name": "獅鷲星獸魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 93,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 25870,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_058",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2199,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_058.png"
+    },
+    {
+      "id": "mythology_059",
+      "name": "獅鷲穹蒼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 94,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 26260,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_059",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2232,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_059.png"
+    },
+    {
+      "id": "mythology_060",
+      "name": "獅鷲瑞麟魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 95,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 26651,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_060",
+        "item_name": "獅鷲神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2265,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_060.png"
+    },
+    {
+      "id": "mythology_061",
+      "name": "海神戟靈魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 95,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 27042,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_061",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2299,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_061.png"
+    },
+    {
+      "id": "mythology_062",
+      "name": "海神戟古龍魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 96,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 27433,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_062",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2332,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_062.png"
+    },
+    {
+      "id": "mythology_063",
+      "name": "海神戟神使魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 96,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 27823,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_063",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2365,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_063.png"
+    },
+    {
+      "id": "mythology_064",
+      "name": "海神戟幻影魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 97,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 28214,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_064",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2398,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_064.png"
+    },
+    {
+      "id": "mythology_065",
+      "name": "海神戟天翼魚",
+      "tier": 5,
+      "pavilion": "mythology",
+      "unlock_level": 98,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 28605,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_mythology_065",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2431,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_065.png"
+    },
+    {
+      "id": "mythology_066",
+      "name": "海神戟聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 98,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 57991,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_066",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4929,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_066.png"
+    },
+    {
+      "id": "mythology_067",
+      "name": "海神戟潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 99,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 58772,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_067",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4996,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_067.png"
+    },
+    {
+      "id": "mythology_068",
+      "name": "海神戟星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 100,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 59553,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_068",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5062,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_068.png"
+    },
+    {
+      "id": "mythology_069",
+      "name": "海神戟穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 100,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 60335,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_069",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5128,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_069.png"
+    },
+    {
+      "id": "mythology_070",
+      "name": "海神戟瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 101,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 61116,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_070",
+        "item_name": "海神戟神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5195,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_070.png"
+    },
+    {
+      "id": "mythology_071",
+      "name": "月桂靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 101,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 61898,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_071",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5261,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_071.png"
+    },
+    {
+      "id": "mythology_072",
+      "name": "月桂古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 102,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 62679,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_072",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5328,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_072.png"
+    },
+    {
+      "id": "mythology_073",
+      "name": "月桂神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 103,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 63460,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_073",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5394,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_073.png"
+    },
+    {
+      "id": "mythology_074",
+      "name": "月桂幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 103,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 64242,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_074",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5461,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_074.png"
+    },
+    {
+      "id": "mythology_075",
+      "name": "月桂天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 104,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 65023,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_075",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5527,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_075.png"
+    },
+    {
+      "id": "mythology_076",
+      "name": "月桂聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 105,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 65805,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_076",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5593,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_076.png"
+    },
+    {
+      "id": "mythology_077",
+      "name": "月桂潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 105,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 66586,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_077",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5660,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_077.png"
+    },
+    {
+      "id": "mythology_078",
+      "name": "月桂星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 106,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 67367,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_078",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5726,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_078.png"
+    },
+    {
+      "id": "mythology_079",
+      "name": "月桂穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 106,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 68149,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_079",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5793,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_079.png"
+    },
+    {
+      "id": "mythology_080",
+      "name": "月桂瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 107,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 68930,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_080",
+        "item_name": "月桂神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5859,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_080.png"
+    },
+    {
+      "id": "mythology_081",
+      "name": "芬里爾靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 108,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 69712,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_081",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5926,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_081.png"
+    },
+    {
+      "id": "mythology_082",
+      "name": "芬里爾古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 108,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 70493,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_082",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5992,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_082.png"
+    },
+    {
+      "id": "mythology_083",
+      "name": "芬里爾神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 109,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 71274,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_083",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6058,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_083.png"
+    },
+    {
+      "id": "mythology_084",
+      "name": "芬里爾幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 109,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 72056,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_084",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6125,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_084.png"
+    },
+    {
+      "id": "mythology_085",
+      "name": "芬里爾天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 110,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 72837,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_085",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6191,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_085.png"
+    },
+    {
+      "id": "mythology_086",
+      "name": "芬里爾聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 111,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 73619,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_086",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6258,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_086.png"
+    },
+    {
+      "id": "mythology_087",
+      "name": "芬里爾潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 111,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 74400,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_087",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6324,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_087.png"
+    },
+    {
+      "id": "mythology_088",
+      "name": "芬里爾星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 112,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 75181,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_088",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6390,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_088.png"
+    },
+    {
+      "id": "mythology_089",
+      "name": "芬里爾穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 113,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 75963,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_089",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6457,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_089.png"
+    },
+    {
+      "id": "mythology_090",
+      "name": "芬里爾瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 113,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 76744,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_090",
+        "item_name": "芬里爾神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6523,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_090.png"
+    },
+    {
+      "id": "mythology_091",
+      "name": "世界樹靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 114,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 77526,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_091",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6590,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_091.png"
+    },
+    {
+      "id": "mythology_092",
+      "name": "世界樹古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 114,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 78307,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_092",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6656,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_092.png"
+    },
+    {
+      "id": "mythology_093",
+      "name": "世界樹神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 115,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 79088,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_093",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6722,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_093.png"
+    },
+    {
+      "id": "mythology_094",
+      "name": "世界樹幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 116,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 79870,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_094",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6789,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_094.png"
+    },
+    {
+      "id": "mythology_095",
+      "name": "世界樹天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 116,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 80651,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_095",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6855,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_095.png"
+    },
+    {
+      "id": "mythology_096",
+      "name": "世界樹聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 117,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 81433,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_096",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6922,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_096.png"
+    },
+    {
+      "id": "mythology_097",
+      "name": "世界樹潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 118,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 82214,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_097",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6988,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_097.png"
+    },
+    {
+      "id": "mythology_098",
+      "name": "世界樹星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 118,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 82995,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_098",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7055,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_098.png"
+    },
+    {
+      "id": "mythology_099",
+      "name": "世界樹穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 119,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 83777,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_099",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7121,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_099.png"
+    },
+    {
+      "id": "mythology_100",
+      "name": "世界樹瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 119,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 84558,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_100",
+        "item_name": "世界樹神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7187,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_100.png"
+    },
+    {
+      "id": "mythology_101",
+      "name": "朱雀靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 120,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 85340,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_101",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7254,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_101.png"
+    },
+    {
+      "id": "mythology_102",
+      "name": "朱雀古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 121,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 86121,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_102",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7320,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_102.png"
+    },
+    {
+      "id": "mythology_103",
+      "name": "朱雀神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 121,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 86902,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_103",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7387,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_103.png"
+    },
+    {
+      "id": "mythology_104",
+      "name": "朱雀幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 122,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 87684,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_104",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7453,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_104.png"
+    },
+    {
+      "id": "mythology_105",
+      "name": "朱雀天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 122,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 88465,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_105",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7520,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_105.png"
+    },
+    {
+      "id": "mythology_106",
+      "name": "朱雀聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 123,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 89247,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_106",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7586,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_106.png"
+    },
+    {
+      "id": "mythology_107",
+      "name": "朱雀潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 124,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 90028,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_107",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7652,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_107.png"
+    },
+    {
+      "id": "mythology_108",
+      "name": "朱雀星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 124,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 90809,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_108",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7719,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_108.png"
+    },
+    {
+      "id": "mythology_109",
+      "name": "朱雀穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 125,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 91591,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_109",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7785,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_109.png"
+    },
+    {
+      "id": "mythology_110",
+      "name": "朱雀瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 126,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 92372,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_110",
+        "item_name": "朱雀神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7852,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_110.png"
+    },
+    {
+      "id": "mythology_111",
+      "name": "玄武靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 126,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 93153,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_111",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7918,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_111.png"
+    },
+    {
+      "id": "mythology_112",
+      "name": "玄武古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 127,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 93935,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_112",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7984,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_112.png"
+    },
+    {
+      "id": "mythology_113",
+      "name": "玄武神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 127,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 94716,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_113",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8051,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_113.png"
+    },
+    {
+      "id": "mythology_114",
+      "name": "玄武幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 128,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 95498,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_114",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8117,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_114.png"
+    },
+    {
+      "id": "mythology_115",
+      "name": "玄武天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 129,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 96279,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_115",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8184,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_115.png"
+    },
+    {
+      "id": "mythology_116",
+      "name": "玄武聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 129,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 97060,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_116",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8250,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_116.png"
+    },
+    {
+      "id": "mythology_117",
+      "name": "玄武潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 130,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 97842,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_117",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8317,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_117.png"
+    },
+    {
+      "id": "mythology_118",
+      "name": "玄武星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 131,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 98623,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_118",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8383,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_118.png"
+    },
+    {
+      "id": "mythology_119",
+      "name": "玄武穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 131,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 99405,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_119",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8449,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_119.png"
+    },
+    {
+      "id": "mythology_120",
+      "name": "玄武瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 132,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 100186,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_120",
+        "item_name": "玄武神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8516,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_120.png"
+    },
+    {
+      "id": "mythology_121",
+      "name": "蓬萊靈魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 132,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 100967,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_121",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8582,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_121.png"
+    },
+    {
+      "id": "mythology_122",
+      "name": "蓬萊古龍魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 133,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 101749,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_122",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8649,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_122.png"
+    },
+    {
+      "id": "mythology_123",
+      "name": "蓬萊神使魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 134,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 102530,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_123",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8715,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_123.png"
+    },
+    {
+      "id": "mythology_124",
+      "name": "蓬萊幻影魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 134,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 103312,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_124",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8782,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_124.png"
+    },
+    {
+      "id": "mythology_125",
+      "name": "蓬萊天翼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 135,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 104093,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_125",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8848,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_125.png"
+    },
+    {
+      "id": "mythology_126",
+      "name": "蓬萊聖輝魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 136,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 104874,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_126",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8914,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_126.png"
+    },
+    {
+      "id": "mythology_127",
+      "name": "蓬萊潮汐魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 136,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 105656,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_127",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8981,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_127.png"
+    },
+    {
+      "id": "mythology_128",
+      "name": "蓬萊星獸魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 137,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 106437,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_128",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9047,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_128.png"
+    },
+    {
+      "id": "mythology_129",
+      "name": "蓬萊穹蒼魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 137,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 107219,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_129",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9114,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_129.png"
+    },
+    {
+      "id": "mythology_130",
+      "name": "蓬萊瑞麟魚",
+      "tier": 6,
+      "pavilion": "mythology",
+      "unlock_level": 138,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 108000,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_mythology_130",
+        "item_name": "蓬萊神話印",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9180,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank05_nebula",
+      "asset_override": "assets/fish/mythology_130.png"
+    }
+  ]
+}

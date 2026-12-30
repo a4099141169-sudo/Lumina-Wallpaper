@@ -1,0 +1,59 @@
+{
+  "schema_version": 5,
+  "talents": [
+    {
+      "id": "tal_offline_eff",
+      "name": "深海靜眠",
+      "desc": "每級提升離線結算效率 +5%（最高 +30%）",
+      "max_rank": 6,
+      "base_cost": 10,
+      "cost_step": 10,
+      "per_rank": 0.05
+    },
+    {
+      "id": "tal_global_speed",
+      "name": "潮汐共鳴",
+      "desc": "每級提升全缸產出速度 +6%",
+      "max_rank": 10,
+      "base_cost": 12,
+      "cost_step": 12,
+      "per_rank": 0.06
+    },
+    {
+      "id": "tal_shiny_luck",
+      "name": "流光祝福",
+      "desc": "每級提升流光異色與水晶種出現率 +2%",
+      "max_rank": 8,
+      "base_cost": 15,
+      "cost_step": 15,
+      "per_rank": 0.02
+    },
+    {
+      "id": "tal_fusion_speed",
+      "name": "鍊金加速",
+      "desc": "每級提升寶物融合速度 +10%",
+      "max_rank": 6,
+      "base_cost": 12,
+      "cost_step": 12,
+      "per_rank": 0.1
+    },
+    {
+      "id": "tal_enter_crit",
+      "name": "終結震盪",
+      "desc": "每級提升 Enter 暴擊推進機率 +4%",
+      "max_rank": 5,
+      "base_cost": 18,
+      "cost_step": 18,
+      "per_rank": 0.04
+    },
+    {
+      "id": "tal_pearl_yield",
+      "name": "星輝恩賜",
+      "desc": "每級提升全體寶物售價 +8%",
+      "max_rank": 10,
+      "base_cost": 14,
+      "cost_step": 14,
+      "per_rank": 0.08
+    }
+  ]
+}

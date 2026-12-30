@@ -1,0 +1,391 @@
+{
+  "pack_id": "v20_zodiac_12",
+  "pack_name": "十二星座星海館",
+  "schema_version": 6,
+  "fish": [
+    {
+      "id": "v20_zodiac_01",
+      "name": "牡羊座星魚",
+      "tier": 4,
+      "unlock_level": 25,
+      "body_template": "guppy_fan",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 4800
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_01",
+        "item_name": "牡羊座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1680,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_01.png"
+    },
+    {
+      "id": "v20_zodiac_02",
+      "name": "金牛座星魚",
+      "tier": 4,
+      "unlock_level": 30,
+      "body_template": "clown_round",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 4940
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_02",
+        "item_name": "金牛座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1725,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_02.png"
+    },
+    {
+      "id": "v20_zodiac_03",
+      "name": "雙子座星魚",
+      "tier": 4,
+      "unlock_level": 35,
+      "body_template": "butterfly_tall",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 5080
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_03",
+        "item_name": "雙子座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1770,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_03.png"
+    },
+    {
+      "id": "v20_zodiac_04",
+      "name": "巨蟹座星魚",
+      "tier": 4,
+      "unlock_level": 40,
+      "body_template": "angel_ribbon",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 5220
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_04",
+        "item_name": "巨蟹座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1815,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_04.png"
+    },
+    {
+      "id": "v20_zodiac_05",
+      "name": "獅子座星魚",
+      "tier": 4,
+      "unlock_level": 45,
+      "body_template": "puffer_chubby",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 5360
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_05",
+        "item_name": "獅子座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1860,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_05.png"
+    },
+    {
+      "id": "v20_zodiac_06",
+      "name": "處女座星魚",
+      "tier": 4,
+      "unlock_level": 50,
+      "body_template": "tetra_sleek",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 5500
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_06",
+        "item_name": "處女座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1905,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_06.png"
+    },
+    {
+      "id": "v20_zodiac_07",
+      "name": "天秤座星魚",
+      "tier": 4,
+      "unlock_level": 55,
+      "body_template": "goldfish_veil",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 5640
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_07",
+        "item_name": "天秤座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1950,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_07.png"
+    },
+    {
+      "id": "v20_zodiac_08",
+      "name": "天蠍座星魚",
+      "tier": 4,
+      "unlock_level": 60,
+      "body_template": "ryukin_arch",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 5780
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_08",
+        "item_name": "天蠍座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 1995,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_08.png"
+    },
+    {
+      "id": "v20_zodiac_09",
+      "name": "射手座星魚",
+      "tier": 4,
+      "unlock_level": 65,
+      "body_template": "danio_stripe",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 5920
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_09",
+        "item_name": "射手座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 2040,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_09.png"
+    },
+    {
+      "id": "v20_zodiac_10",
+      "name": "摩羯座星魚",
+      "tier": 4,
+      "unlock_level": 70,
+      "body_template": "damselfish_oval",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 6060
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_10",
+        "item_name": "摩羯座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 2085,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_10.png"
+    },
+    {
+      "id": "v20_zodiac_11",
+      "name": "水瓶座星魚",
+      "tier": 4,
+      "unlock_level": 75,
+      "body_template": "guppy_fan",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 6200
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_11",
+        "item_name": "水瓶座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 2130,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_11.png"
+    },
+    {
+      "id": "v20_zodiac_12",
+      "name": "雙魚座星魚",
+      "tier": 4,
+      "unlock_level": 80,
+      "body_template": "clown_round",
+      "scale": 1.2000000000000002,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 6340
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_v20_zodiac_12",
+        "item_name": "雙魚座星魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 2175,
+        "exp_reward": 112,
+        "crown_pearl_chance": 0.30000000000000004
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "zodiac",
+      "asset_override": "assets/fish/v20_zodiac_12.png"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 5,
+  "tanks": [
+    {
+      "id": "tank01_reef",
+      "name": "晨光淺海礁",
+      "unlock_level": 1,
+      "cost": {
+        "shells": 0,
+        "star_pearls": 0
+      },
+      "growth_bonus": 0.1,
+      "value_bonus": 0.0,
+      "base_fish_cap": 8,
+      "base_pet_cap": 2,
+      "water_palette": {
+        "top": "#4FD1C5",
+        "upper": "#2398B8",
+        "mid": "#15648A",
+        "deep": "#0F294A",
+        "ray_rgb": "238, 248, 212",
+        "ray_alpha": 0.14
+      },
+      "asset_override": "assets/tanks/tank01_reef_bg.png"
+    },
+    {
+      "id": "tank02_abyss",
+      "name": "幽光水母深淵",
+      "unlock_level": 15,
+      "cost": {
+        "shells": 25000,
+        "star_pearls": 15
+      },
+      "growth_bonus": 0.0,
+      "value_bonus": 0.25,
+      "night_ie_bonus": 0.15,
+      "base_fish_cap": 8,
+      "base_pet_cap": 2,
+      "water_palette": {
+        "top": "#2E5E96",
+        "upper": "#1E3C70",
+        "mid": "#15264D",
+        "deep": "#0E1832",
+        "ray_rgb": "148, 224, 255",
+        "ray_alpha": 0.12
+      },
+      "asset_override": "assets/tanks/tank02_abyss_bg.png"
+    },
+    {
+      "id": "tank03_atlantis",
+      "name": "沉沒亞特蘭提斯遺跡",
+      "unlock_level": 28,
+      "cost": {
+        "shells": 68000,
+        "star_pearls": 35
+      },
+      "growth_bonus": 0.15,
+      "value_bonus": 0.45,
+      "base_fish_cap": 30,
+      "base_pet_cap": 4,
+      "water_palette": {
+        "top": "#3FA8B2",
+        "upper": "#26748E",
+        "mid": "#1A4C6B",
+        "deep": "#122B46",
+        "ray_rgb": "214, 248, 242",
+        "ray_alpha": 0.14
+      },
+      "asset_override": "assets/tanks/tank03_atlantis_bg.png"
+    },
+    {
+      "id": "tank04_sakura",
+      "name": "櫻花錦鯉庭園池",
+      "unlock_level": 48,
+      "cost": {
+        "shells": 180000,
+        "star_pearls": 80
+      },
+      "growth_bonus": 0.25,
+      "value_bonus": 0.7,
+      "base_fish_cap": 30,
+      "base_pet_cap": 5,
+      "water_palette": {
+        "top": "#F4C2D2",
+        "upper": "#6EAAB8",
+        "mid": "#3E7692",
+        "deep": "#244462",
+        "ray_rgb": "255, 232, 240",
+        "ray_alpha": 0.16
+      },
+      "asset_override": "assets/tanks/tank04_sakura_bg.png"
+    },
+    {
+      "id": "tank05_nebula",
+      "name": "星雲虛空水族館",
+      "unlock_level": 80,
+      "cost": {
+        "shells": 500000,
+        "star_pearls": 180
+      },
+      "growth_bonus": 0.35,
+      "value_bonus": 1.0,
+      "base_fish_cap": 30,
+      "base_pet_cap": 8,
+      "water_palette": {
+        "top": "#564A9E",
+        "upper": "#363078",
+        "mid": "#221E52",
+        "deep": "#141436",
+        "ray_rgb": "214, 198, 255",
+        "ray_alpha": 0.14
+      },
+      "asset_override": "assets/tanks/tank05_nebula_bg.png"
+    }
+  ]
+}

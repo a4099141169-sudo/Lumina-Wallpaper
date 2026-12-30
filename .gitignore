@@ -1,0 +1,34 @@
+# Player saves, local configs & secrets (NEVER commit)
+save.json
+save.bak
+*.bak
+*.tmp
+config.json
+update_config.json
+.env
+.env.*
+
+# Build outputs & compiled executables
+dist/
+build/
+_internal/
+LuminaWallpaperTank.exe
+*.spec
+*.log
+
+# Python / test caches & virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+
+# Local backups, archives & personal design drafts
+art_backup/
+Lumina_v0.1_assets.zip
+lumina_lv15_01.png
+ART_PROGRESS.md
+《微光深海桌布*藍圖.md

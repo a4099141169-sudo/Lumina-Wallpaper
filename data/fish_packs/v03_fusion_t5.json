@@ -1,0 +1,662 @@
+{
+  "pack_id": "v03_fusion_t5",
+  "pack_name": "T3 深淵與 T5 寶物融合系（v0.3 新增 20 種）",
+  "schema_version": 3,
+  "fish": [
+    {
+      "id": "t3_abyss_lantern",
+      "name": "提燈燈籠魚",
+      "tier": 3,
+      "unlock_level": 26,
+      "body_template": "tetra_sleek",
+      "scale": 1.18,
+      "palette": {
+        "primary": "#4C6AA8",
+        "secondary": "#FFE88E",
+        "fin": "#88B4E8",
+        "line": "#223458",
+        "highlight": "#FFFDF8",
+        "glow": "#88B4E8"
+      },
+      "cost": {
+        "shells": 12800
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "lantern_orb",
+        "item_name": "幽燈晶珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 3100,
+        "exp_reward": 135,
+        "crown_pearl_chance": 0.24
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t3_abyss_lantern.png"
+    },
+    {
+      "id": "t3_abyss_jellyfin",
+      "name": "玻璃水母魚",
+      "tier": 3,
+      "unlock_level": 28,
+      "body_template": "angel_ribbon",
+      "scale": 1.18,
+      "palette": {
+        "primary": "#78C4E8",
+        "secondary": "#E6F8FF",
+        "fin": "#B8EAFF",
+        "line": "#285878",
+        "highlight": "#FFFDF8",
+        "glow": "#B8EAFF"
+      },
+      "cost": {
+        "shells": 15200
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "glass_bell",
+        "item_name": "琉璃鈴珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 3600,
+        "exp_reward": 135,
+        "crown_pearl_chance": 0.24
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t3_abyss_jellyfin.png"
+    },
+    {
+      "id": "t3_abyss_moonray",
+      "name": "銀月魟魚",
+      "tier": 3,
+      "unlock_level": 31,
+      "body_template": "butterfly_tall",
+      "scale": 1.18,
+      "palette": {
+        "primary": "#8CA0C4",
+        "secondary": "#F4F8FF",
+        "fin": "#C8DCF2",
+        "line": "#344462",
+        "highlight": "#FFFDF8",
+        "glow": "#C8DCF2"
+      },
+      "cost": {
+        "shells": 18400
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "moon_scale",
+        "item_name": "銀月鱗片",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 4300,
+        "exp_reward": 135,
+        "crown_pearl_chance": 0.24
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t3_abyss_moonray.png"
+    },
+    {
+      "id": "t3_abyss_crystal",
+      "name": "晶翼深海魚",
+      "tier": 3,
+      "unlock_level": 34,
+      "body_template": "guppy_fan",
+      "scale": 1.18,
+      "palette": {
+        "primary": "#7688DC",
+        "secondary": "#E4D8FF",
+        "fin": "#B4B8FF",
+        "line": "#2E366C",
+        "highlight": "#FFFDF8",
+        "glow": "#B4B8FF"
+      },
+      "cost": {
+        "shells": 21800
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "abyss_prism",
+        "item_name": "深淵棱晶",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 5100,
+        "exp_reward": 135,
+        "crown_pearl_chance": 0.24
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t3_abyss_crystal.png"
+    },
+    {
+      "id": "t3_abyss_ghost",
+      "name": "幽夢長紗魚",
+      "tier": 3,
+      "unlock_level": 37,
+      "body_template": "goldfish_veil",
+      "scale": 1.18,
+      "palette": {
+        "primary": "#64B4AC",
+        "secondary": "#E8FFF8",
+        "fin": "#A8F0E6",
+        "line": "#224E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#A8F0E6"
+      },
+      "cost": {
+        "shells": 25600
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "dream_drop",
+        "item_name": "夢境水滴",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 5900,
+        "exp_reward": 135,
+        "crown_pearl_chance": 0.24
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t3_abyss_ghost.png"
+    },
+    {
+      "id": "t5_fuse_strawberry",
+      "name": "草莓鮮奶油魚",
+      "tier": 5,
+      "unlock_level": 20,
+      "body_template": "clown_round",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F47E96",
+        "secondary": "#FFF4EE",
+        "fin": "#FFB8C6",
+        "line": "#6C2A3A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFB8C6"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "berry_cream_gem",
+        "item_name": "草莓奶霜珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 8200,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_strawberry.png"
+    },
+    {
+      "id": "t5_fuse_mango",
+      "name": "芒果布丁魚",
+      "tier": 5,
+      "unlock_level": 22,
+      "body_template": "puffer_chubby",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F6C24A",
+        "secondary": "#FFF4C8",
+        "fin": "#FFE28A",
+        "line": "#6E4618",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE28A"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "mango_amber",
+        "item_name": "芒果琥珀",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 8800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_mango.png"
+    },
+    {
+      "id": "t5_fuse_matcha",
+      "name": "抹茶大福魚",
+      "tier": 5,
+      "unlock_level": 24,
+      "body_template": "puffer_chubby",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#74B878",
+        "secondary": "#F4FBE8",
+        "fin": "#B4E2A8",
+        "line": "#2E5432",
+        "highlight": "#FFFDF8",
+        "glow": "#B4E2A8"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "matcha_pearl",
+        "item_name": "抹茶翡翠珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 9400,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_matcha.png"
+    },
+    {
+      "id": "t5_fuse_blueberry",
+      "name": "藍莓塔魚",
+      "tier": 5,
+      "unlock_level": 26,
+      "body_template": "damselfish_oval",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#6478CC",
+        "secondary": "#F6E8D2",
+        "fin": "#9CB0EE",
+        "line": "#283462",
+        "highlight": "#FFFDF8",
+        "glow": "#9CB0EE"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "berry_tart_gem",
+        "item_name": "藍莓果晶",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 10200,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_blueberry.png"
+    },
+    {
+      "id": "t5_fuse_peach",
+      "name": "白桃慕斯魚",
+      "tier": 5,
+      "unlock_level": 28,
+      "body_template": "guppy_fan",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F8B2AA",
+        "secondary": "#FFF6F2",
+        "fin": "#FFD6D0",
+        "line": "#6C3E3A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6D0"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "peach_opal",
+        "item_name": "白桃蛋白石",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 11000,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_peach.png"
+    },
+    {
+      "id": "t5_fuse_lemon",
+      "name": "檸檬蜂蜜魚",
+      "tier": 5,
+      "unlock_level": 30,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F8E05C",
+        "secondary": "#FFFBE2",
+        "fin": "#FFF0A2",
+        "line": "#68561A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "lemon_honey_gem",
+        "item_name": "蜜檸晶滴",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 11800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_lemon.png"
+    },
+    {
+      "id": "t5_fuse_macaron",
+      "name": "馬卡龍蝶魚",
+      "tier": 5,
+      "unlock_level": 32,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#E89EC4",
+        "secondary": "#A8E8DC",
+        "fin": "#FFD4EC",
+        "line": "#5C3652",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD4EC"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "macaron_shell",
+        "item_name": "馬卡龍幻貝",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 12600,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_macaron.png"
+    },
+    {
+      "id": "t5_fuse_caramel",
+      "name": "焦糖舒芙蕾魚",
+      "tier": 5,
+      "unlock_level": 34,
+      "body_template": "ryukin_arch",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#D8924C",
+        "secondary": "#FFF2D6",
+        "fin": "#F2C482",
+        "line": "#5A3418",
+        "highlight": "#FFFDF8",
+        "glow": "#F2C482"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "caramel_amber",
+        "item_name": "焦糖晶塊",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 13400,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_caramel.png"
+    },
+    {
+      "id": "t5_fuse_ruby",
+      "name": "紅寶石琉璃魚",
+      "tier": 5,
+      "unlock_level": 36,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#E0586E",
+        "secondary": "#FFD4DC",
+        "fin": "#F896A6",
+        "line": "#5E1E2E",
+        "highlight": "#FFFDF8",
+        "glow": "#F896A6"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "ruby_drop",
+        "item_name": "深海紅寶",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 14800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_ruby.png"
+    },
+    {
+      "id": "t5_fuse_sapphire",
+      "name": "藍寶石星輝魚",
+      "tier": 5,
+      "unlock_level": 38,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#487AD8",
+        "secondary": "#D4EAFF",
+        "fin": "#88B6F8",
+        "line": "#1E366A",
+        "highlight": "#FFFDF8",
+        "glow": "#88B6F8"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "sapphire_drop",
+        "item_name": "潮汐藍寶",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 15600,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_sapphire.png"
+    },
+    {
+      "id": "t5_fuse_emerald",
+      "name": "祖母綠珊瑚魚",
+      "tier": 5,
+      "unlock_level": 40,
+      "body_template": "goldfish_veil",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#3EAE86",
+        "secondary": "#D2FFE8",
+        "fin": "#80E2BC",
+        "line": "#1A4E3C",
+        "highlight": "#FFFDF8",
+        "glow": "#80E2BC"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "emerald_drop",
+        "item_name": "海心祖母綠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 16800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_emerald.png"
+    },
+    {
+      "id": "t5_fuse_amethyst",
+      "name": "紫水晶夢魚",
+      "tier": 5,
+      "unlock_level": 41,
+      "body_template": "guppy_fan",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#9C72D8",
+        "secondary": "#F0E2FF",
+        "fin": "#C8A8F8",
+        "line": "#3E2662",
+        "highlight": "#FFFDF8",
+        "glow": "#C8A8F8"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "amethyst_drop",
+        "item_name": "星夜紫晶",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 17800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_amethyst.png"
+    },
+    {
+      "id": "t5_fuse_opal",
+      "name": "彩虹蛋白石魚",
+      "tier": 5,
+      "unlock_level": 42,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#A8E2F2",
+        "secondary": "#FFE6EC",
+        "fin": "#D8F6C8",
+        "line": "#3A5462",
+        "highlight": "#FFFDF8",
+        "glow": "#D8F6C8"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "opal_prism",
+        "item_name": "幻彩蛋白石",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 18800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_opal.png"
+    },
+    {
+      "id": "t5_fuse_citrine",
+      "name": "黃水晶暖陽魚",
+      "tier": 5,
+      "unlock_level": 44,
+      "body_template": "clown_round",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F2B842",
+        "secondary": "#FFF8DC",
+        "fin": "#FFE48A",
+        "line": "#684814",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE48A"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "citrine_sun",
+        "item_name": "暖陽黃晶",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 19800,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_citrine.png"
+    },
+    {
+      "id": "t5_fuse_moonstone",
+      "name": "月長石天使魚",
+      "tier": 5,
+      "unlock_level": 45,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#DCE8F6",
+        "secondary": "#F6F0FF",
+        "fin": "#B8D2EE",
+        "line": "#3E4E68",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D2EE"
+      },
+      "cost": {
+        "shells": 0
+      },
+      "fusion_only": true,
+      "growth_food_needed": 10,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "moonstone_tear",
+        "item_name": "月長石之淚",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 21500,
+        "exp_reward": 240,
+        "crown_pearl_chance": 0.3
+      },
+      "synergy_tank": "tank03_atlantis",
+      "pavilion": "abyss_fusion",
+      "asset_override": "assets/fish/t5_fuse_moonstone.png"
+    }
+  ]
+}

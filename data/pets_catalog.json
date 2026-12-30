@@ -1,0 +1,966 @@
+{
+  "schema_version": 5,
+  "pets": [
+    {
+      "id": "pet_snail_stinky",
+      "name": "小蝸牛史丁基",
+      "archetype": "logistics",
+      "unlock_level": 1,
+      "cost": {
+        "shells": 160,
+        "star_pearls": 0
+      },
+      "passive_desc": "在缸底慢爬，自動撿取所有掉落珍珠與產物",
+      "input_trigger": "scroll",
+      "skill_desc": "滑鼠滾輪滾動時啟動渦輪殼，移動速度 x2.5",
+      "params": {
+        "base_speed": 46,
+        "turbo_mult": 2.5,
+        "pickup_radius": 52
+      },
+      "palette": {
+        "shell": "#E0844A",
+        "shell_light": "#F8D0A2",
+        "body": "#F6E2BE",
+        "line": "#6C3B22",
+        "glow": "#FFCE8A"
+      },
+      "asset_override": "assets/pets/pet_snail_stinky.png"
+    },
+    {
+      "id": "pet_crab_clank",
+      "name": "機械寄居蟹",
+      "archetype": "keyboard",
+      "unlock_level": 3,
+      "cost": {
+        "shells": 420,
+        "star_pearls": 0
+      },
+      "passive_desc": "強化 Enter 終結技效果強度與範圍",
+      "input_trigger": "enter",
+      "skill_desc": "每次 Enter 發射聲納波，全缸縮減 1% 冷卻並有 10% 機率雙倍產出",
+      "params": {
+        "cdr_percent": 0.01,
+        "double_drop_chance": 0.1,
+        "base_speed": 34
+      },
+      "palette": {
+        "shell": "#C8984C",
+        "shell_light": "#F2D492",
+        "body": "#EC7A62",
+        "line": "#5A3222",
+        "glow": "#78F0EA"
+      },
+      "asset_override": "assets/pets/pet_crab_clank.png"
+    },
+    {
+      "id": "pet_jelly_volt",
+      "name": "電光水母",
+      "archetype": "keyboard",
+      "unlock_level": 5,
+      "cost": {
+        "shells": 680,
+        "star_pearls": 1
+      },
+      "passive_desc": "延長 Fever 黃金飼料雨持續時間 +3 秒",
+      "input_trigger": "combo_50",
+      "skill_desc": "達 50 Combo 釋放連鎖閃電，隨機讓 2 條魚推進 10 分鐘冷卻",
+      "params": {
+        "fever_bonus_sec": 3.0,
+        "combo_trigger": 50,
+        "lightning_targets": 2,
+        "lightning_cdr_sec": 600
+      },
+      "palette": {
+        "shell": "#8AD8F8",
+        "shell_light": "#E6F8FF",
+        "body": "#FAD86E",
+        "line": "#2B5678",
+        "glow": "#FFE882"
+      },
+      "asset_override": "assets/pets/pet_jelly_volt.png"
+    },
+    {
+      "id": "pet_shrimp_bubbles",
+      "name": "清潔蝦小隊",
+      "archetype": "keyboard",
+      "unlock_level": 7,
+      "cost": {
+        "shells": 980,
+        "star_pearls": 2
+      },
+      "passive_desc": "自動清潔缸壁，減緩水質下降速度",
+      "input_trigger": "backspace",
+      "skill_desc": "每次 Backspace/Delete 噴射淨化氣泡，水質 90%+ 時產值 +15%",
+      "params": {
+        "clean_bonus": 4.0,
+        "clean_decay_mult": 0.45,
+        "value_bonus_pct": 0.15
+      },
+      "palette": {
+        "shell": "#F07B68",
+        "shell_light": "#FFF2E8",
+        "body": "#F8A492",
+        "line": "#6C2E28",
+        "glow": "#B8FFF0"
+      },
+      "asset_override": "assets/pets/pet_shrimp_bubbles.png"
+    },
+    {
+      "id": "pet_starfish_magnet",
+      "name": "磁力海星",
+      "archetype": "logistics",
+      "unlock_level": 11,
+      "cost": {
+        "shells": 2400,
+        "star_pearls": 2
+      },
+      "passive_desc": "定時釋放磁力場吸附全缸散落產物",
+      "input_trigger": "mouse_move",
+      "skill_desc": "每 35 秒一鍵吸附全缸掉落物",
+      "params": {
+        "pull_interval_sec": 35
+      },
+      "palette": {
+        "shell": "#7AD4F0",
+        "shell_light": "#E0F8FF",
+        "body": "#6A8EE0",
+        "line": "#26466E",
+        "glow": "#8CE8FF"
+      },
+      "asset_override": "assets/pets/pet_starfish_magnet.png"
+    },
+    {
+      "id": "pet_seahorse_feeder",
+      "name": "投餵海馬",
+      "archetype": "logistics",
+      "unlock_level": 13,
+      "cost": {
+        "shells": 3200,
+        "star_pearls": 3
+      },
+      "passive_desc": "自動灑落微光飼料並協助維持魚群活力",
+      "input_trigger": "key",
+      "skill_desc": "定期自動灑出營養顆粒，讓魚群穩定吃飽成長",
+      "params": {
+        "auto_feed_interval_sec": 45
+      },
+      "palette": {
+        "shell": "#F8B2D8",
+        "shell_light": "#FFF0F8",
+        "body": "#FFD6EC",
+        "line": "#6E3A58",
+        "glow": "#FFC4E8"
+      },
+      "asset_override": "assets/pets/pet_seahorse_feeder.png"
+    },
+    {
+      "id": "pet_crab_porter",
+      "name": "搬運蟹",
+      "archetype": "logistics",
+      "unlock_level": 15,
+      "cost": {
+        "shells": 4400,
+        "star_pearls": 4
+      },
+      "passive_desc": "自動撿取珍珠並增加 8% 訂單獎勵",
+      "input_trigger": "click",
+      "skill_desc": "在沙地快速往返運送掉落寶物",
+      "params": {
+        "base_speed": 52,
+        "order_bonus_pct": 0.08
+      },
+      "palette": {
+        "shell": "#E88A62",
+        "shell_light": "#FFE0C4",
+        "body": "#C86246",
+        "line": "#5A2C22",
+        "glow": "#FFD098"
+      },
+      "asset_override": "assets/pets/pet_crab_porter.png"
+    },
+    {
+      "id": "pet_turtle_chrono",
+      "name": "時光海龜",
+      "archetype": "mouse",
+      "unlock_level": 17,
+      "cost": {
+        "shells": 5800,
+        "star_pearls": 5
+      },
+      "passive_desc": "減緩全缸魚隻飢餓速率，提升離線產出效率",
+      "input_trigger": "scroll",
+      "skill_desc": "全缸冷卻穩定推進 +10%",
+      "params": {
+        "global_speed_bonus": 0.1
+      },
+      "palette": {
+        "shell": "#6EC29E",
+        "shell_light": "#DDFBF0",
+        "body": "#489278",
+        "line": "#1E4C3E",
+        "glow": "#98F8D8"
+      },
+      "asset_override": "assets/pets/pet_turtle_chrono.png"
+    },
+    {
+      "id": "pet_dolphin_echo",
+      "name": "海豚領航員",
+      "archetype": "keyboard",
+      "unlock_level": 19,
+      "cost": {
+        "shells": 7600,
+        "star_pearls": 6
+      },
+      "passive_desc": "陪伴專注打字，每滿 25 分鐘空投深海寶箱",
+      "input_trigger": "focus_25m",
+      "skill_desc": "持續活躍打字累積專注度，達標噴出海貝幣與星輝珍珠",
+      "params": {
+        "focus_goal_sec": 1500,
+        "chest_shells": 2200,
+        "chest_pearls": 2
+      },
+      "palette": {
+        "shell": "#8EC2E8",
+        "shell_light": "#ECF6FF",
+        "body": "#5C98CC",
+        "line": "#264468",
+        "glow": "#BCE6FF"
+      },
+      "asset_override": "assets/pets/pet_dolphin_echo.png"
+    },
+    {
+      "id": "pet_anglerfish_lumen",
+      "name": "深海鮟鱇魚",
+      "archetype": "mouse",
+      "unlock_level": 21,
+      "cost": {
+        "shells": 9800,
+        "star_pearls": 8
+      },
+      "passive_desc": "夜間時段（20:00-06:00）自動點亮誘魚燈",
+      "input_trigger": "night_aura",
+      "skill_desc": "夜間所有鍵鼠輸入能量 +30%，稀有掉落率提升",
+      "params": {
+        "night_ie_bonus": 0.3
+      },
+      "palette": {
+        "shell": "#4D6496",
+        "shell_light": "#FFE88E",
+        "body": "#3B4A78",
+        "line": "#222E4E",
+        "glow": "#FFE678"
+      },
+      "asset_override": "assets/pets/pet_anglerfish_lumen.png"
+    },
+    {
+      "id": "pet_clam_niko",
+      "name": "珍珠蚌媽媽",
+      "archetype": "alchemy",
+      "unlock_level": 23,
+      "cost": {
+        "shells": 12800,
+        "star_pearls": 10
+      },
+      "passive_desc": "每 4 小時獨立孕育一顆高價母貝巨珠",
+      "input_trigger": "key",
+      "skill_desc": "日常打字敲擊大幅縮短母貝孕育倒數",
+      "params": {
+        "giant_pearl_cd_sec": 14400,
+        "giant_pearl_value": 2400
+      },
+      "palette": {
+        "shell": "#E8CAD4",
+        "shell_light": "#FFF6F8",
+        "body": "#F8E0E8",
+        "line": "#6C4656",
+        "glow": "#FFF2CC"
+      },
+      "asset_override": "assets/pets/pet_clam_niko.png"
+    },
+    {
+      "id": "pet_swordfish_blade",
+      "name": "劍魚守衛",
+      "archetype": "guardian",
+      "unlock_level": 24,
+      "cost": {
+        "shells": 15600,
+        "star_pearls": 12
+      },
+      "passive_desc": "自動衝刺驅趕淘氣小章魚與海盜蟹並奪取金幣",
+      "input_trigger": "event_guard",
+      "skill_desc": "互動點擊合擊隨機事件可獲 3 倍奪寶獎勵",
+      "params": {
+        "bonus_mult": 3
+      },
+      "palette": {
+        "shell": "#5892CC",
+        "shell_light": "#DCEFFF",
+        "body": "#3B6C9E",
+        "line": "#1E3858",
+        "glow": "#9EE8FF"
+      },
+      "asset_override": "assets/pets/pet_swordfish_blade.png"
+    },
+    {
+      "id": "pet_seahorse_alche",
+      "name": "鍊金海馬",
+      "archetype": "alchemy",
+      "unlock_level": 26,
+      "cost": {
+        "shells": 22000,
+        "star_pearls": 14
+      },
+      "passive_desc": "融合孵化期間，日常打字加速 1.5 倍",
+      "input_trigger": "key",
+      "skill_desc": "融合孵化期間，日常打字加速 1.5 倍",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_seahorse_alche.png"
+    },
+    {
+      "id": "pet_anemone_catalyst",
+      "name": "催化海葵",
+      "archetype": "alchemy",
+      "unlock_level": 29,
+      "cost": {
+        "shells": 26000,
+        "star_pearls": 16
+      },
+      "passive_desc": "融合槽孵化基礎速度 +25%",
+      "input_trigger": "passive",
+      "skill_desc": "融合槽孵化基礎速度 +25%",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_anemone_catalyst.png"
+    },
+    {
+      "id": "pet_otter_trader",
+      "name": "海獺商販",
+      "archetype": "economy",
+      "unlock_level": 32,
+      "cost": {
+        "shells": 30000,
+        "star_pearls": 18
+      },
+      "passive_desc": "每日訂單額外 +1 筆高報酬委託",
+      "input_trigger": "daily",
+      "skill_desc": "每日訂單額外 +1 筆高報酬委託",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_otter_trader.png"
+    },
+    {
+      "id": "pet_turtle_master",
+      "name": "鍊金龜長老",
+      "archetype": "alchemy",
+      "unlock_level": 35,
+      "cost": {
+        "shells": 34000,
+        "star_pearls": 20
+      },
+      "passive_desc": "所有寶物融合結果 15% 機率直出雙生",
+      "input_trigger": "fusion",
+      "skill_desc": "所有寶物融合結果 15% 機率直出雙生",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_turtle_master.png"
+    },
+    {
+      "id": "pet_octo_post",
+      "name": "章魚郵差",
+      "archetype": "economy",
+      "unlock_level": 38,
+      "cost": {
+        "shells": 38000,
+        "star_pearls": 22
+      },
+      "passive_desc": "自動交付已集滿素材的商人訂單",
+      "input_trigger": "auto",
+      "skill_desc": "自動交付已集滿素材的商人訂單",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_octo_post.png"
+    },
+    {
+      "id": "pet_jelly_prism",
+      "name": "棱鏡水母",
+      "archetype": "synergy",
+      "unlock_level": 40,
+      "cost": {
+        "shells": 42000,
+        "star_pearls": 24
+      },
+      "passive_desc": "與電光水母共存啟動【超導電網】光環",
+      "input_trigger": "combo_50",
+      "skill_desc": "與電光水母共存啟動【超導電網】光環",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_jelly_prism.png"
+    },
+    {
+      "id": "pet_coral_scribe",
+      "name": "珊瑚書吏",
+      "archetype": "alchemy",
+      "unlock_level": 42,
+      "cost": {
+        "shells": 46000,
+        "star_pearls": 26
+      },
+      "passive_desc": "提升每日訂單經驗值 +25%",
+      "input_trigger": "daily",
+      "skill_desc": "提升每日訂單經驗值 +25%",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_coral_scribe.png"
+    },
+    {
+      "id": "pet_nautilus_sage",
+      "name": "鸚鵡螺智者",
+      "archetype": "synergy",
+      "unlock_level": 45,
+      "cost": {
+        "shells": 52000,
+        "star_pearls": 28
+      },
+      "passive_desc": "提升全缸產值 +10%",
+      "input_trigger": "passive",
+      "skill_desc": "提升全缸產值 +10%",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_nautilus_sage.png"
+    },
+    {
+      "id": "pet_koi_spirit",
+      "name": "錦鯉花靈",
+      "archetype": "sakura",
+      "unlock_level": 48,
+      "cost": {
+        "shells": 58000,
+        "star_pearls": 30
+      },
+      "passive_desc": "櫻花庭園內所有魚種成長 +20%",
+      "input_trigger": "passive",
+      "skill_desc": "櫻花庭園內所有魚種成長 +20%",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_koi_spirit.png"
+    },
+    {
+      "id": "pet_tanuki_shell",
+      "name": "狸貓貝師",
+      "archetype": "economy",
+      "unlock_level": 51,
+      "cost": {
+        "shells": 64000,
+        "star_pearls": 32
+      },
+      "passive_desc": "商店購魚享有 10% 折扣",
+      "input_trigger": "shop",
+      "skill_desc": "商店購魚享有 10% 折扣",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_tanuki_shell.png"
+    },
+    {
+      "id": "pet_crane_shrine",
+      "name": "白鶴水靈",
+      "archetype": "sakura",
+      "unlock_level": 54,
+      "cost": {
+        "shells": 70000,
+        "star_pearls": 35
+      },
+      "passive_desc": "流光異色（Shiny）出現機率翻倍",
+      "input_trigger": "shiny",
+      "skill_desc": "流光異色（Shiny）出現機率翻倍",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_crane_shrine.png"
+    },
+    {
+      "id": "pet_fox_lantern",
+      "name": "狐燈水獺",
+      "archetype": "sakura",
+      "unlock_level": 57,
+      "cost": {
+        "shells": 76000,
+        "star_pearls": 38
+      },
+      "passive_desc": "夜間打字同時累積雙倍專注進度",
+      "input_trigger": "focus_25m",
+      "skill_desc": "夜間打字同時累積雙倍專注進度",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_fox_lantern.png"
+    },
+    {
+      "id": "pet_butterfly_sakura",
+      "name": "櫻翼海蝴蝶",
+      "archetype": "sakura",
+      "unlock_level": 60,
+      "cost": {
+        "shells": 82000,
+        "star_pearls": 40
+      },
+      "passive_desc": "櫻庭內飄落花瓣轉為微量海貝幣",
+      "input_trigger": "passive",
+      "skill_desc": "櫻庭內飄落花瓣轉為微量海貝幣",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_butterfly_sakura.png"
+    },
+    {
+      "id": "pet_frog_lotus",
+      "name": "蓮葉小蛙",
+      "archetype": "sakura",
+      "unlock_level": 63,
+      "cost": {
+        "shells": 88000,
+        "star_pearls": 42
+      },
+      "passive_desc": "自動保持水質 92% 以上",
+      "input_trigger": "clean",
+      "skill_desc": "自動保持水質 92% 以上",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_frog_lotus.png"
+    },
+    {
+      "id": "pet_dragonfly_dew",
+      "name": "露珠蜻蜓靈",
+      "archetype": "sakura",
+      "unlock_level": 66,
+      "cost": {
+        "shells": 94000,
+        "star_pearls": 45
+      },
+      "passive_desc": "滾輪深海洋流延長 +5 秒",
+      "input_trigger": "scroll",
+      "skill_desc": "滾輪深海洋流延長 +5 秒",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_dragonfly_dew.png"
+    },
+    {
+      "id": "pet_shrimp_artisan",
+      "name": "工匠櫻花蝦",
+      "archetype": "alchemy",
+      "unlock_level": 69,
+      "cost": {
+        "shells": 102000,
+        "star_pearls": 48
+      },
+      "passive_desc": "放歸星輝精華獲得量 +20%",
+      "input_trigger": "release",
+      "skill_desc": "放歸星輝精華獲得量 +20%",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_shrimp_artisan.png"
+    },
+    {
+      "id": "pet_whale_mini",
+      "name": "迷你星鯨",
+      "archetype": "guardian",
+      "unlock_level": 72,
+      "cost": {
+        "shells": 112000,
+        "star_pearls": 52
+      },
+      "passive_desc": "離線結算效率 +10%",
+      "input_trigger": "offline",
+      "skill_desc": "離線結算效率 +10%",
+      "params": {},
+      "palette": {
+        "shell": "#78B8E2",
+        "shell_light": "#FFF4F8",
+        "body": "#4C7CA8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_whale_mini.png"
+    },
+    {
+      "id": "pet_phoenix_koi",
+      "name": "朱雀錦鯉靈",
+      "archetype": "sakura",
+      "unlock_level": 75,
+      "cost": {
+        "shells": 128000,
+        "star_pearls": 56
+      },
+      "passive_desc": "全圖鑑星等加成額外 +2%",
+      "input_trigger": "passive",
+      "skill_desc": "全圖鑑星等加成額外 +2%",
+      "params": {},
+      "palette": {
+        "shell": "#F2B8CC",
+        "shell_light": "#FFF4F8",
+        "body": "#E8A2B8",
+        "line": "#4A344E",
+        "glow": "#FFE8A8"
+      },
+      "asset_override": "assets/pets/pet_phoenix_koi.png"
+    },
+    {
+      "id": "pet_ray_glide",
+      "name": "滑翔星魟",
+      "archetype": "guardian",
+      "unlock_level": 80,
+      "cost": {
+        "shells": 145000,
+        "star_pearls": 62
+      },
+      "passive_desc": "全缸產出間隔縮短 6%",
+      "input_trigger": "passive",
+      "skill_desc": "全缸產出間隔縮短 6%",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_ray_glide.png"
+    },
+    {
+      "id": "pet_seal_clapper",
+      "name": "拍手小海豹",
+      "archetype": "economy",
+      "unlock_level": 86,
+      "cost": {
+        "shells": 165000,
+        "star_pearls": 68
+      },
+      "passive_desc": "Fever 期間所有產值 +18%",
+      "input_trigger": "passive",
+      "skill_desc": "Fever 期間所有產值 +18%",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_seal_clapper.png"
+    },
+    {
+      "id": "pet_narwhal_lance",
+      "name": "獨角鯨先鋒",
+      "archetype": "guardian",
+      "unlock_level": 92,
+      "cost": {
+        "shells": 185000,
+        "star_pearls": 76
+      },
+      "passive_desc": "Enter 終結技暴擊傷害 x2",
+      "input_trigger": "passive",
+      "skill_desc": "Enter 終結技暴擊傷害 x2",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_narwhal_lance.png"
+    },
+    {
+      "id": "pet_puffin_scout",
+      "name": "海鸚斥候",
+      "archetype": "economy",
+      "unlock_level": 98,
+      "cost": {
+        "shells": 210000,
+        "star_pearls": 84
+      },
+      "passive_desc": "每日訂單自動附贈 1 顆星輝珍珠",
+      "input_trigger": "passive",
+      "skill_desc": "每日訂單自動附贈 1 顆星輝珍珠",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_puffin_scout.png"
+    },
+    {
+      "id": "pet_penguin_punch",
+      "name": "神獸拳擊企鵝",
+      "archetype": "mythic",
+      "unlock_level": 105,
+      "cost": {
+        "shells": 280000,
+        "star_pearls": 110
+      },
+      "passive_desc": "定期擊退一切隨機事件並噴出巨量金幣",
+      "input_trigger": "passive",
+      "skill_desc": "定期擊退一切隨機事件並噴出巨量金幣",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_penguin_punch.png"
+    },
+    {
+      "id": "pet_elephant_astral",
+      "name": "星象幼象靈",
+      "archetype": "mythic",
+      "unlock_level": 112,
+      "cost": {
+        "shells": 320000,
+        "star_pearls": 125
+      },
+      "passive_desc": "全圖鑑魚種星等產值加成翻倍",
+      "input_trigger": "passive",
+      "skill_desc": "全圖鑑魚種星等產值加成翻倍",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_elephant_astral.png"
+    },
+    {
+      "id": "pet_sneezy_prophet",
+      "name": "噴嚏先知魚",
+      "archetype": "mythic",
+      "unlock_level": 120,
+      "cost": {
+        "shells": 360000,
+        "star_pearls": 140
+      },
+      "passive_desc": "打字連擊每 50 下隨機縮短全缸 1% 冷卻",
+      "input_trigger": "passive",
+      "skill_desc": "打字連擊每 50 下隨機縮短全缸 1% 冷卻",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_sneezy_prophet.png"
+    },
+    {
+      "id": "pet_orb_spirit",
+      "name": "潮汐光球靈",
+      "archetype": "mythic",
+      "unlock_level": 126,
+      "cost": {
+        "shells": 400000,
+        "star_pearls": 155
+      },
+      "passive_desc": "水質永遠鎖定 100% 並額外 +12% 產值",
+      "input_trigger": "passive",
+      "skill_desc": "水質永遠鎖定 100% 並額外 +12% 產值",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_orb_spirit.png"
+    },
+    {
+      "id": "pet_wyrm_aurora",
+      "name": "極光幼海龍",
+      "archetype": "mythic",
+      "unlock_level": 132,
+      "cost": {
+        "shells": 460000,
+        "star_pearls": 175
+      },
+      "passive_desc": "流光異色與水晶種出現率大幅提升",
+      "input_trigger": "passive",
+      "skill_desc": "流光異色與水晶種出現率大幅提升",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_wyrm_aurora.png"
+    },
+    {
+      "id": "pet_mecha_octo",
+      "name": "機甲八爪博士",
+      "archetype": "mythic",
+      "unlock_level": 138,
+      "cost": {
+        "shells": 520000,
+        "star_pearls": 195
+      },
+      "passive_desc": "融合槽上限體驗速度 +40%",
+      "input_trigger": "passive",
+      "skill_desc": "融合槽上限體驗速度 +40%",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_mecha_octo.png"
+    },
+    {
+      "id": "pet_lobster_time",
+      "name": "時空龍蝦王",
+      "archetype": "mythic",
+      "unlock_level": 144,
+      "cost": {
+        "shells": 600000,
+        "star_pearls": 220
+      },
+      "passive_desc": "離線結算上限延伸至 48 小時",
+      "input_trigger": "passive",
+      "skill_desc": "離線結算上限延伸至 48 小時",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_lobster_time.png"
+    },
+    {
+      "id": "pet_phoenix_fish",
+      "name": "不死星鳳魚",
+      "archetype": "mythic",
+      "unlock_level": 150,
+      "cost": {
+        "shells": 750000,
+        "star_pearls": 260
+      },
+      "passive_desc": "全缸最終產值永久 +25%",
+      "input_trigger": "passive",
+      "skill_desc": "全缸最終產值永久 +25%",
+      "params": {},
+      "palette": {
+        "shell": "#B8A6F8",
+        "shell_light": "#FFF4FF",
+        "body": "#6A7CE0",
+        "line": "#2E2E5E",
+        "glow": "#FFE8A6"
+      },
+      "asset_override": "assets/pets/pet_phoenix_fish.png"
+    }
+  ]
+}

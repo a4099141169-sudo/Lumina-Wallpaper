@@ -1,0 +1,23 @@
+{
+  "schema_version": 11,
+  "achievements": [
+    { "id": "ach_keys_1k", "name": "鍵盤初聲", "desc": "累計敲擊達 1,000 次", "metric": "total_keys", "target": 1000, "reward_pearls": 2, "reward_essence": 5, "reward_exp": 80, "accent": "#8CE8DF" },
+    { "id": "ach_keys_10k", "name": "節奏書寫者", "desc": "累計敲擊達 10,000 次", "metric": "total_keys", "target": 10000, "reward_pearls": 5, "reward_essence": 15, "reward_exp": 250, "accent": "#76D2F0" },
+    { "id": "ach_keys_100k", "name": "深海鍵盤大師", "desc": "累計敲擊達 100,000 次", "metric": "total_keys", "target": 100000, "reward_pearls": 20, "reward_essence": 60, "reward_exp": 1200, "accent": "#FFE08A" },
+    { "id": "ach_combo_60", "name": "連擊潮汐", "desc": "最高連擊達 60 次", "metric": "best_combo", "target": 60, "reward_pearls": 3, "reward_essence": 10, "reward_exp": 150, "accent": "#9EF6EC" },
+    { "id": "ach_fever_1", "name": "首次黃金雨", "desc": "觸發 1 次 Fever 黃金飼料雨", "metric": "fever_count", "target": 1, "reward_pearls": 2, "reward_essence": 8, "reward_exp": 120, "accent": "#FFD86E" },
+    { "id": "ach_fever_15", "name": "狂熱交響曲", "desc": "累計觸發 15 次 Fever", "metric": "fever_count", "target": 15, "reward_pearls": 10, "reward_essence": 30, "reward_exp": 600, "accent": "#FFBA6E" },
+    { "id": "ach_first_adult", "name": "初次成魚", "desc": "將任一幼魚養育至成魚", "metric": "has_adult", "target": 1, "reward_pearls": 1, "reward_essence": 5, "reward_exp": 60, "accent": "#A6F0C8" },
+    { "id": "ach_first_crown", "name": "加冕時刻", "desc": "培育出 1 隻皇冠魚", "metric": "has_crown", "target": 1, "reward_pearls": 4, "reward_essence": 12, "reward_exp": 200, "accent": "#FFE28A" },
+    { "id": "ach_first_astral", "name": "星輝永恆", "desc": "達成 1 次星輝昇華（留缸或放歸）", "metric": "has_astral", "target": 1, "reward_pearls": 8, "reward_essence": 25, "reward_exp": 500, "accent": "#E0BEFF" },
+    { "id": "ach_first_shiny", "name": "流光奇遇", "desc": "遇見 1 隻流光異色魚", "metric": "has_shiny", "target": 1, "reward_pearls": 4, "reward_essence": 15, "reward_exp": 250, "accent": "#FFEFA2" },
+    { "id": "ach_first_crystal", "name": "冰晶奇蹟", "desc": "獲得 1 隻水晶透明種魚", "metric": "has_crystal", "target": 1, "reward_pearls": 6, "reward_essence": 20, "reward_exp": 350, "accent": "#B4F4FF" },
+    { "id": "ach_first_fusion", "name": "鍊金初試", "desc": "成功孵化 1 次融合魚蛋", "metric": "fusion_count", "target": 1, "reward_pearls": 3, "reward_essence": 12, "reward_exp": 180, "accent": "#F8B4D4" },
+    { "id": "ach_first_evolve", "name": "蛻變分支", "desc": "完成 1 次魚隻分支進化", "metric": "evolve_count", "target": 1, "reward_pearls": 5, "reward_essence": 18, "reward_exp": 300, "accent": "#C8A8FF" },
+    { "id": "ach_codex_25", "name": "淺海圖鑑家", "desc": "圖鑑收錄達 25 種魚", "metric": "codex_count", "target": 25, "reward_pearls": 4, "reward_essence": 15, "reward_exp": 240, "accent": "#8EE6DC" },
+    { "id": "ach_codex_100", "name": "百魚收藏家", "desc": "圖鑑收錄達 100 種魚", "metric": "codex_count", "target": 100, "reward_pearls": 12, "reward_essence": 45, "reward_exp": 900, "accent": "#98D0FA" },
+    { "id": "ach_codex_500", "name": "深海博物宗師", "desc": "圖鑑收錄達 500 種魚", "metric": "codex_count", "target": 500, "reward_pearls": 30, "reward_essence": 120, "reward_exp": 3000, "accent": "#FFE694" },
+    { "id": "ach_tanks_3", "name": "多館策展人", "desc": "解鎖 3 個主題水箱", "metric": "unlocked_tanks", "target": 3, "reward_pearls": 8, "reward_essence": 25, "reward_exp": 450, "accent": "#8CE4F4" },
+    { "id": "ach_beauty_200", "name": "珊瑚造景大師", "desc": "單缸景觀美感值達 200", "metric": "beauty_score", "target": 200, "reward_pearls": 6, "reward_essence": 20, "reward_exp": 320, "accent": "#FFC8A8" }
+  ]
+}

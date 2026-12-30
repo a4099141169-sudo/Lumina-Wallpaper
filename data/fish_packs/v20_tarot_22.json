@@ -1,0 +1,711 @@
+{
+  "pack_id": "v20_tarot_22",
+  "pack_name": "大阿爾克那塔羅館",
+  "schema_version": 6,
+  "fish": [
+    {
+      "id": "v20_tarot_01",
+      "name": "愚者塔羅魚",
+      "tier": 5,
+      "unlock_level": 45,
+      "body_template": "danio_stripe",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 12720
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_01",
+        "item_name": "愚者塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4260,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_01.png"
+    },
+    {
+      "id": "v20_tarot_02",
+      "name": "魔術師塔羅魚",
+      "tier": 5,
+      "unlock_level": 49,
+      "body_template": "damselfish_oval",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 12860
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_02",
+        "item_name": "魔術師塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4305,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_02.png"
+    },
+    {
+      "id": "v20_tarot_03",
+      "name": "女祭司塔羅魚",
+      "tier": 5,
+      "unlock_level": 53,
+      "body_template": "guppy_fan",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 13000
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_03",
+        "item_name": "女祭司塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4350,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_03.png"
+    },
+    {
+      "id": "v20_tarot_04",
+      "name": "女皇塔羅魚",
+      "tier": 5,
+      "unlock_level": 57,
+      "body_template": "clown_round",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 13140
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_04",
+        "item_name": "女皇塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4395,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_04.png"
+    },
+    {
+      "id": "v20_tarot_05",
+      "name": "皇帝塔羅魚",
+      "tier": 5,
+      "unlock_level": 61,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 13280
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_05",
+        "item_name": "皇帝塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4440,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_05.png"
+    },
+    {
+      "id": "v20_tarot_06",
+      "name": "教皇塔羅魚",
+      "tier": 5,
+      "unlock_level": 65,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 13420
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_06",
+        "item_name": "教皇塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4485,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_06.png"
+    },
+    {
+      "id": "v20_tarot_07",
+      "name": "戀人塔羅魚",
+      "tier": 5,
+      "unlock_level": 69,
+      "body_template": "puffer_chubby",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 13560
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_07",
+        "item_name": "戀人塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4530,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_07.png"
+    },
+    {
+      "id": "v20_tarot_08",
+      "name": "戰車塔羅魚",
+      "tier": 5,
+      "unlock_level": 73,
+      "body_template": "tetra_sleek",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 13700
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_08",
+        "item_name": "戰車塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4575,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_08.png"
+    },
+    {
+      "id": "v20_tarot_09",
+      "name": "力量塔羅魚",
+      "tier": 5,
+      "unlock_level": 77,
+      "body_template": "goldfish_veil",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 13840
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_09",
+        "item_name": "力量塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4620,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_09.png"
+    },
+    {
+      "id": "v20_tarot_10",
+      "name": "隱者塔羅魚",
+      "tier": 5,
+      "unlock_level": 81,
+      "body_template": "ryukin_arch",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 13980
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_10",
+        "item_name": "隱者塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4665,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_10.png"
+    },
+    {
+      "id": "v20_tarot_11",
+      "name": "命運之輪塔羅魚",
+      "tier": 5,
+      "unlock_level": 85,
+      "body_template": "danio_stripe",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 14120
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_11",
+        "item_name": "命運之輪塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4710,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_11.png"
+    },
+    {
+      "id": "v20_tarot_12",
+      "name": "正義塔羅魚",
+      "tier": 5,
+      "unlock_level": 89,
+      "body_template": "damselfish_oval",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 14260
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_12",
+        "item_name": "正義塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4755,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_12.png"
+    },
+    {
+      "id": "v20_tarot_13",
+      "name": "倒吊人塔羅魚",
+      "tier": 5,
+      "unlock_level": 93,
+      "body_template": "guppy_fan",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 14400
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_13",
+        "item_name": "倒吊人塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4800,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_13.png"
+    },
+    {
+      "id": "v20_tarot_14",
+      "name": "死神塔羅魚",
+      "tier": 5,
+      "unlock_level": 97,
+      "body_template": "clown_round",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 14540
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_14",
+        "item_name": "死神塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4845,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_14.png"
+    },
+    {
+      "id": "v20_tarot_15",
+      "name": "節制塔羅魚",
+      "tier": 5,
+      "unlock_level": 101,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 14680
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_15",
+        "item_name": "節制塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4890,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_15.png"
+    },
+    {
+      "id": "v20_tarot_16",
+      "name": "惡魔塔羅魚",
+      "tier": 5,
+      "unlock_level": 105,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 14820
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_16",
+        "item_name": "惡魔塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4935,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_16.png"
+    },
+    {
+      "id": "v20_tarot_17",
+      "name": "高塔塔羅魚",
+      "tier": 5,
+      "unlock_level": 109,
+      "body_template": "puffer_chubby",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 14960
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_17",
+        "item_name": "高塔塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4980,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_17.png"
+    },
+    {
+      "id": "v20_tarot_18",
+      "name": "星星塔羅魚",
+      "tier": 5,
+      "unlock_level": 113,
+      "body_template": "tetra_sleek",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 15100
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_18",
+        "item_name": "星星塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5025,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_18.png"
+    },
+    {
+      "id": "v20_tarot_19",
+      "name": "月亮塔羅魚",
+      "tier": 5,
+      "unlock_level": 117,
+      "body_template": "goldfish_veil",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 15240
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_19",
+        "item_name": "月亮塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5070,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_19.png"
+    },
+    {
+      "id": "v20_tarot_20",
+      "name": "太陽塔羅魚",
+      "tier": 5,
+      "unlock_level": 121,
+      "body_template": "ryukin_arch",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 15380
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_20",
+        "item_name": "太陽塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5115,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_20.png"
+    },
+    {
+      "id": "v20_tarot_21",
+      "name": "審判塔羅魚",
+      "tier": 5,
+      "unlock_level": 125,
+      "body_template": "danio_stripe",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 15520
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_21",
+        "item_name": "審判塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5160,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_21.png"
+    },
+    {
+      "id": "v20_tarot_22",
+      "name": "世界塔羅魚",
+      "tier": 5,
+      "unlock_level": 129,
+      "body_template": "damselfish_oval",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 15660
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 17,
+      "drop": {
+        "item_id": "drop_v20_tarot_22",
+        "item_name": "世界塔羅魚之珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5205,
+        "exp_reward": 140,
+        "crown_pearl_chance": 0.35
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "tarot",
+      "asset_override": "assets/fish/v20_tarot_22.png"
+    }
+  ]
+}

@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_deep_bioluminescence",
+  "pack_name": "極地深海發光包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "biolum_001",
+      "name": "冰晶水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 28,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 800,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_001",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 68,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_001.png"
+    },
+    {
+      "id": "biolum_002",
+      "name": "冰晶幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 29,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 887,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_002",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 75,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_002.png"
+    },
+    {
+      "id": "biolum_003",
+      "name": "冰晶晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 29,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 974,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_003",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 83,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_003.png"
+    },
+    {
+      "id": "biolum_004",
+      "name": "冰晶流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 30,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1060,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_004",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 90,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_004.png"
+    },
+    {
+      "id": "biolum_005",
+      "name": "冰晶幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 31,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1147,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_005",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 97,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_005.png"
+    },
+    {
+      "id": "biolum_006",
+      "name": "冰晶霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 31,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1234,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_006",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 105,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_006.png"
+    },
+    {
+      "id": "biolum_007",
+      "name": "冰晶星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 32,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1321,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_007",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 112,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_007.png"
+    },
+    {
+      "id": "biolum_008",
+      "name": "冰晶電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 33,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 1408,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_008",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 120,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_008.png"
+    },
+    {
+      "id": "biolum_009",
+      "name": "冰晶微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 33,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 1495,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_009",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 127,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_009.png"
+    },
+    {
+      "id": "biolum_010",
+      "name": "冰晶深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 34,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 1581,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_010",
+        "item_name": "冰晶極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 134,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_010.png"
+    },
+    {
+      "id": "biolum_011",
+      "name": "極夜水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 35,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1668,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_011",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 142,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_011.png"
+    },
+    {
+      "id": "biolum_012",
+      "name": "極夜幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 35,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1755,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_012",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 149,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_012.png"
+    },
+    {
+      "id": "biolum_013",
+      "name": "極夜晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 36,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1842,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_013",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 157,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_013.png"
+    },
+    {
+      "id": "biolum_014",
+      "name": "極夜流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 37,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1929,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_014",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 164,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_014.png"
+    },
+    {
+      "id": "biolum_015",
+      "name": "極夜幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 37,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2016,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_015",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 171,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_015.png"
+    },
+    {
+      "id": "biolum_016",
+      "name": "極夜霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 38,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2102,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_016",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 179,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_016.png"
+    },
+    {
+      "id": "biolum_017",
+      "name": "極夜星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 39,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2189,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_017",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 186,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_017.png"
+    },
+    {
+      "id": "biolum_018",
+      "name": "極夜電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 39,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2276,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_018",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 193,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_018.png"
+    },
+    {
+      "id": "biolum_019",
+      "name": "極夜微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 40,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2363,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_019",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 201,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_019.png"
+    },
+    {
+      "id": "biolum_020",
+      "name": "極夜深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 41,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 2450,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_020",
+        "item_name": "極夜極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 208,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_020.png"
+    },
+    {
+      "id": "biolum_021",
+      "name": "深淵螢水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 41,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 2536,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_021",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 216,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_021.png"
+    },
+    {
+      "id": "biolum_022",
+      "name": "深淵螢幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 42,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2623,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_022",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 223,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_022.png"
+    },
+    {
+      "id": "biolum_023",
+      "name": "深淵螢晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 43,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2710,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_023",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 230,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_023.png"
+    },
+    {
+      "id": "biolum_024",
+      "name": "深淵螢流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 44,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2797,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_024",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 238,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_024.png"
+    },
+    {
+      "id": "biolum_025",
+      "name": "深淵螢幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 44,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2884,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_025",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 245,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_025.png"
+    },
+    {
+      "id": "biolum_026",
+      "name": "深淵螢霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 45,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2971,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_026",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 253,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_026.png"
+    },
+    {
+      "id": "biolum_027",
+      "name": "深淵螢星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 46,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3057,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_027",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 260,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_027.png"
+    },
+    {
+      "id": "biolum_028",
+      "name": "深淵螢電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 46,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3144,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_028",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 267,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_028.png"
+    },
+    {
+      "id": "biolum_029",
+      "name": "深淵螢微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 47,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3231,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_029",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 275,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_029.png"
+    },
+    {
+      "id": "biolum_030",
+      "name": "深淵螢深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 48,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3318,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_030",
+        "item_name": "深淵螢極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 282,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_030.png"
+    },
+    {
+      "id": "biolum_031",
+      "name": "電漿水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 48,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3405,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_031",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 289,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_031.png"
+    },
+    {
+      "id": "biolum_032",
+      "name": "電漿幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 49,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 3491,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_032",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 297,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_032.png"
+    },
+    {
+      "id": "biolum_033",
+      "name": "電漿晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 50,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 3578,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_033",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 304,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_033.png"
+    },
+    {
+      "id": "biolum_034",
+      "name": "電漿流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 50,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3665,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_034",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 312,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_034.png"
+    },
+    {
+      "id": "biolum_035",
+      "name": "電漿幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 51,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3752,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_035",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 319,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_035.png"
+    },
+    {
+      "id": "biolum_036",
+      "name": "電漿霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 52,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3839,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_036",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 326,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_036.png"
+    },
+    {
+      "id": "biolum_037",
+      "name": "電漿星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 52,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3926,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_037",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 334,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_037.png"
+    },
+    {
+      "id": "biolum_038",
+      "name": "電漿電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 53,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4012,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_038",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 341,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_038.png"
+    },
+    {
+      "id": "biolum_039",
+      "name": "電漿微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 54,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4099,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_039",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 348,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_039.png"
+    },
+    {
+      "id": "biolum_040",
+      "name": "電漿深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 54,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4186,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_040",
+        "item_name": "電漿極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 356,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_040.png"
+    },
+    {
+      "id": "biolum_041",
+      "name": "星環水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 55,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4273,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_041",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 363,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_041.png"
+    },
+    {
+      "id": "biolum_042",
+      "name": "星環幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 56,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 4360,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_042",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 371,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_042.png"
+    },
+    {
+      "id": "biolum_043",
+      "name": "星環晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 56,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 4447,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_043",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 378,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_043.png"
+    },
+    {
+      "id": "biolum_044",
+      "name": "星環流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 57,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 4533,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_044",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 385,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_044.png"
+    },
+    {
+      "id": "biolum_045",
+      "name": "星環幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 58,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4620,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_045",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 393,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_045.png"
+    },
+    {
+      "id": "biolum_046",
+      "name": "星環霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 58,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4707,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_046",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 400,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_046.png"
+    },
+    {
+      "id": "biolum_047",
+      "name": "星環星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 59,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4794,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_047",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 407,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_047.png"
+    },
+    {
+      "id": "biolum_048",
+      "name": "星環電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 60,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 4881,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_048",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 415,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_048.png"
+    },
+    {
+      "id": "biolum_049",
+      "name": "星環微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 60,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4967,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_049",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 422,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_049.png"
+    },
+    {
+      "id": "biolum_050",
+      "name": "星環深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 61,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5054,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_050",
+        "item_name": "星環極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 430,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_050.png"
+    },
+    {
+      "id": "biolum_051",
+      "name": "海溝水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 62,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5141,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_051",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 437,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_051.png"
+    },
+    {
+      "id": "biolum_052",
+      "name": "海溝幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 62,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5228,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_052",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 444,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_052.png"
+    },
+    {
+      "id": "biolum_053",
+      "name": "海溝晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 63,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 5315,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_053",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 452,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_053.png"
+    },
+    {
+      "id": "biolum_054",
+      "name": "海溝流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 64,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 5402,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_054",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 459,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_054.png"
+    },
+    {
+      "id": "biolum_055",
+      "name": "海溝幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 64,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 5488,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_055",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 466,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_055.png"
+    },
+    {
+      "id": "biolum_056",
+      "name": "海溝霜尾魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 65,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5575,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_056",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 474,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_056.png"
+    },
+    {
+      "id": "biolum_057",
+      "name": "海溝星塵魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 66,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5662,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_057",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 481,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_057.png"
+    },
+    {
+      "id": "biolum_058",
+      "name": "海溝電光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 66,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5749,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_058",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 489,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_058.png"
+    },
+    {
+      "id": "biolum_059",
+      "name": "海溝微光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 67,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5836,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_059",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 496,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_059.png"
+    },
+    {
+      "id": "biolum_060",
+      "name": "海溝深海鯛",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 68,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5922,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_060",
+        "item_name": "海溝極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 503,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_060.png"
+    },
+    {
+      "id": "biolum_061",
+      "name": "珊瑚光水母魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 68,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 6009,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_061",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 511,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_061.png"
+    },
+    {
+      "id": "biolum_062",
+      "name": "珊瑚光幽燈魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 69,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 6096,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_062",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 518,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_062.png"
+    },
+    {
+      "id": "biolum_063",
+      "name": "珊瑚光晶核魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 70,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 6183,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_063",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 526,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_063.png"
+    },
+    {
+      "id": "biolum_064",
+      "name": "珊瑚光流光魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 70,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 6270,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_064",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 533,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_064.png"
+    },
+    {
+      "id": "biolum_065",
+      "name": "珊瑚光幻翼魚",
+      "tier": 3,
+      "pavilion": "biolum",
+      "unlock_level": 71,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 6357,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_biolum_065",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 540,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_065.png"
+    },
+    {
+      "id": "biolum_066",
+      "name": "珊瑚光霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 72,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 57991,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_066",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4929,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_066.png"
+    },
+    {
+      "id": "biolum_067",
+      "name": "珊瑚光星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 73,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 58772,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_067",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4996,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_067.png"
+    },
+    {
+      "id": "biolum_068",
+      "name": "珊瑚光電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 73,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 59553,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_068",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5062,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_068.png"
+    },
+    {
+      "id": "biolum_069",
+      "name": "珊瑚光微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 74,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 60335,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_069",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5128,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_069.png"
+    },
+    {
+      "id": "biolum_070",
+      "name": "珊瑚光深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 75,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 61116,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_070",
+        "item_name": "珊瑚光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5195,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_070.png"
+    },
+    {
+      "id": "biolum_071",
+      "name": "藍眼淚水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 75,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 61898,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_071",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5261,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_071.png"
+    },
+    {
+      "id": "biolum_072",
+      "name": "藍眼淚幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 76,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 62679,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_072",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5328,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_072.png"
+    },
+    {
+      "id": "biolum_073",
+      "name": "藍眼淚晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 77,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 63460,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_073",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5394,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_073.png"
+    },
+    {
+      "id": "biolum_074",
+      "name": "藍眼淚流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 77,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 64242,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_074",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5461,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_074.png"
+    },
+    {
+      "id": "biolum_075",
+      "name": "藍眼淚幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 78,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 65023,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_075",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5527,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_075.png"
+    },
+    {
+      "id": "biolum_076",
+      "name": "藍眼淚霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 79,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 65805,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_076",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5593,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_076.png"
+    },
+    {
+      "id": "biolum_077",
+      "name": "藍眼淚星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 79,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 66586,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_077",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5660,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_077.png"
+    },
+    {
+      "id": "biolum_078",
+      "name": "藍眼淚電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 80,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 67367,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_078",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5726,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_078.png"
+    },
+    {
+      "id": "biolum_079",
+      "name": "藍眼淚微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 81,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 68149,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_079",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5793,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_079.png"
+    },
+    {
+      "id": "biolum_080",
+      "name": "藍眼淚深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 81,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 68930,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_080",
+        "item_name": "藍眼淚極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5859,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_080.png"
+    },
+    {
+      "id": "biolum_081",
+      "name": "月暈水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 82,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 69712,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_081",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5926,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_081.png"
+    },
+    {
+      "id": "biolum_082",
+      "name": "月暈幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 83,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 70493,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_082",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5992,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_082.png"
+    },
+    {
+      "id": "biolum_083",
+      "name": "月暈晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 83,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 71274,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_083",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6058,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_083.png"
+    },
+    {
+      "id": "biolum_084",
+      "name": "月暈流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 84,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 72056,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_084",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6125,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_084.png"
+    },
+    {
+      "id": "biolum_085",
+      "name": "月暈幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 85,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 72837,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_085",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6191,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_085.png"
+    },
+    {
+      "id": "biolum_086",
+      "name": "月暈霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 85,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 73619,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_086",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6258,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_086.png"
+    },
+    {
+      "id": "biolum_087",
+      "name": "月暈星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 86,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 74400,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_087",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6324,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_087.png"
+    },
+    {
+      "id": "biolum_088",
+      "name": "月暈電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 87,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 75181,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_088",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6390,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_088.png"
+    },
+    {
+      "id": "biolum_089",
+      "name": "月暈微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 87,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 75963,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_089",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6457,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_089.png"
+    },
+    {
+      "id": "biolum_090",
+      "name": "月暈深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 88,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 76744,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_090",
+        "item_name": "月暈極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6523,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_090.png"
+    },
+    {
+      "id": "biolum_091",
+      "name": "磷火水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 89,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 77526,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_091",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6590,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_091.png"
+    },
+    {
+      "id": "biolum_092",
+      "name": "磷火幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 89,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 78307,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_092",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6656,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_092.png"
+    },
+    {
+      "id": "biolum_093",
+      "name": "磷火晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 90,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 79088,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_093",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6722,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_093.png"
+    },
+    {
+      "id": "biolum_094",
+      "name": "磷火流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 91,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 79870,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_094",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6789,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_094.png"
+    },
+    {
+      "id": "biolum_095",
+      "name": "磷火幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 91,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 80651,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_095",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6855,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_095.png"
+    },
+    {
+      "id": "biolum_096",
+      "name": "磷火霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 92,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 81433,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_096",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6922,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_096.png"
+    },
+    {
+      "id": "biolum_097",
+      "name": "磷火星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 93,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 82214,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_097",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6988,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_097.png"
+    },
+    {
+      "id": "biolum_098",
+      "name": "磷火電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 93,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 82995,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_098",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7055,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_098.png"
+    },
+    {
+      "id": "biolum_099",
+      "name": "磷火微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 94,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 83777,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_099",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7121,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_099.png"
+    },
+    {
+      "id": "biolum_100",
+      "name": "磷火深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 95,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 84558,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_100",
+        "item_name": "磷火極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7187,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_100.png"
+    },
+    {
+      "id": "biolum_101",
+      "name": "霧冰水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 95,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 85340,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_101",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7254,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_101.png"
+    },
+    {
+      "id": "biolum_102",
+      "name": "霧冰幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 96,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 86121,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_102",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7320,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_102.png"
+    },
+    {
+      "id": "biolum_103",
+      "name": "霧冰晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 97,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 86902,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_103",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7387,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_103.png"
+    },
+    {
+      "id": "biolum_104",
+      "name": "霧冰流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 97,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 87684,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_104",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7453,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_104.png"
+    },
+    {
+      "id": "biolum_105",
+      "name": "霧冰幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 98,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 88465,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_105",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7520,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_105.png"
+    },
+    {
+      "id": "biolum_106",
+      "name": "霧冰霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 99,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 89247,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_106",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7586,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_106.png"
+    },
+    {
+      "id": "biolum_107",
+      "name": "霧冰星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 99,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 90028,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_107",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7652,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_107.png"
+    },
+    {
+      "id": "biolum_108",
+      "name": "霧冰電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 100,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 90809,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_108",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7719,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_108.png"
+    },
+    {
+      "id": "biolum_109",
+      "name": "霧冰微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 101,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 91591,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_109",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7785,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_109.png"
+    },
+    {
+      "id": "biolum_110",
+      "name": "霧冰深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 102,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 92372,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_110",
+        "item_name": "霧冰極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7852,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_110.png"
+    },
+    {
+      "id": "biolum_111",
+      "name": "極光水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 102,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 93153,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_111",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7918,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_111.png"
+    },
+    {
+      "id": "biolum_112",
+      "name": "極光幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 103,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 93935,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_112",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7984,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_112.png"
+    },
+    {
+      "id": "biolum_113",
+      "name": "極光晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 104,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 94716,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_113",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8051,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_113.png"
+    },
+    {
+      "id": "biolum_114",
+      "name": "極光流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 104,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 95498,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_114",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8117,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_114.png"
+    },
+    {
+      "id": "biolum_115",
+      "name": "極光幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 105,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 96279,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_115",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8184,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_115.png"
+    },
+    {
+      "id": "biolum_116",
+      "name": "極光霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 106,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 97060,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_116",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8250,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_116.png"
+    },
+    {
+      "id": "biolum_117",
+      "name": "極光星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 106,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 97842,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_117",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8317,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_117.png"
+    },
+    {
+      "id": "biolum_118",
+      "name": "極光電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 107,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 98623,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_118",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8383,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_118.png"
+    },
+    {
+      "id": "biolum_119",
+      "name": "極光微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 108,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 99405,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_119",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8449,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_119.png"
+    },
+    {
+      "id": "biolum_120",
+      "name": "極光深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 108,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 100186,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_120",
+        "item_name": "極光極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8516,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_120.png"
+    },
+    {
+      "id": "biolum_121",
+      "name": "霜羽水母魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 109,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 100967,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_121",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8582,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_121.png"
+    },
+    {
+      "id": "biolum_122",
+      "name": "霜羽幽燈魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 110,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 101749,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_122",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8649,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_122.png"
+    },
+    {
+      "id": "biolum_123",
+      "name": "霜羽晶核魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 110,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 102530,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_123",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8715,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_123.png"
+    },
+    {
+      "id": "biolum_124",
+      "name": "霜羽流光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 111,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 103312,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_124",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8782,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_124.png"
+    },
+    {
+      "id": "biolum_125",
+      "name": "霜羽幻翼魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 112,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 104093,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_125",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8848,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_125.png"
+    },
+    {
+      "id": "biolum_126",
+      "name": "霜羽霜尾魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 112,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 104874,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_126",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8914,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_126.png"
+    },
+    {
+      "id": "biolum_127",
+      "name": "霜羽星塵魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 113,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 105656,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_127",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8981,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_127.png"
+    },
+    {
+      "id": "biolum_128",
+      "name": "霜羽電光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 114,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 106437,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_128",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9047,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_128.png"
+    },
+    {
+      "id": "biolum_129",
+      "name": "霜羽微光魚",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 114,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 107219,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_129",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9114,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_129.png"
+    },
+    {
+      "id": "biolum_130",
+      "name": "霜羽深海鯛",
+      "tier": 6,
+      "pavilion": "biolum",
+      "unlock_level": 115,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 108000,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_biolum_130",
+        "item_name": "霜羽極光核",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9180,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank02_abyss",
+      "asset_override": "assets/fish/biolum_130.png"
+    }
+  ]
+}

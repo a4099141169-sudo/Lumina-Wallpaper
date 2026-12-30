@@ -1,0 +1,775 @@
+{
+  "pack_id": "v20_solar_terms_24",
+  "pack_name": "二十四節氣時光館",
+  "schema_version": 6,
+  "fish": [
+    {
+      "id": "v20_solar_01",
+      "name": "立春節氣魚",
+      "tier": 3,
+      "unlock_level": 20,
+      "body_template": "puffer_chubby",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 6960
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_01",
+        "item_name": "立春節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2340,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_01.png"
+    },
+    {
+      "id": "v20_solar_02",
+      "name": "雨水節氣魚",
+      "tier": 3,
+      "unlock_level": 24,
+      "body_template": "tetra_sleek",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 7100
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_02",
+        "item_name": "雨水節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2385,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_02.png"
+    },
+    {
+      "id": "v20_solar_03",
+      "name": "驚蟄節氣魚",
+      "tier": 3,
+      "unlock_level": 28,
+      "body_template": "goldfish_veil",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 7240
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_03",
+        "item_name": "驚蟄節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2430,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_03.png"
+    },
+    {
+      "id": "v20_solar_04",
+      "name": "春分節氣魚",
+      "tier": 3,
+      "unlock_level": 32,
+      "body_template": "ryukin_arch",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 7380
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_04",
+        "item_name": "春分節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2475,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_04.png"
+    },
+    {
+      "id": "v20_solar_05",
+      "name": "清明節氣魚",
+      "tier": 3,
+      "unlock_level": 36,
+      "body_template": "danio_stripe",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 7520
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_05",
+        "item_name": "清明節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2520,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_05.png"
+    },
+    {
+      "id": "v20_solar_06",
+      "name": "穀雨節氣魚",
+      "tier": 3,
+      "unlock_level": 40,
+      "body_template": "damselfish_oval",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 7660
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_06",
+        "item_name": "穀雨節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2565,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_06.png"
+    },
+    {
+      "id": "v20_solar_07",
+      "name": "立夏節氣魚",
+      "tier": 3,
+      "unlock_level": 44,
+      "body_template": "guppy_fan",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 7800
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_07",
+        "item_name": "立夏節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2610,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_07.png"
+    },
+    {
+      "id": "v20_solar_08",
+      "name": "小滿節氣魚",
+      "tier": 3,
+      "unlock_level": 48,
+      "body_template": "clown_round",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 7940
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_08",
+        "item_name": "小滿節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2655,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_08.png"
+    },
+    {
+      "id": "v20_solar_09",
+      "name": "芒種節氣魚",
+      "tier": 3,
+      "unlock_level": 52,
+      "body_template": "butterfly_tall",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 8080
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_09",
+        "item_name": "芒種節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2700,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_09.png"
+    },
+    {
+      "id": "v20_solar_10",
+      "name": "夏至節氣魚",
+      "tier": 3,
+      "unlock_level": 56,
+      "body_template": "angel_ribbon",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 8220
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_10",
+        "item_name": "夏至節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2745,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_10.png"
+    },
+    {
+      "id": "v20_solar_11",
+      "name": "小暑節氣魚",
+      "tier": 3,
+      "unlock_level": 60,
+      "body_template": "puffer_chubby",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 8360
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_11",
+        "item_name": "小暑節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2790,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_11.png"
+    },
+    {
+      "id": "v20_solar_12",
+      "name": "大暑節氣魚",
+      "tier": 3,
+      "unlock_level": 64,
+      "body_template": "tetra_sleek",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 8500
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_12",
+        "item_name": "大暑節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2835,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_12.png"
+    },
+    {
+      "id": "v20_solar_13",
+      "name": "立秋節氣魚",
+      "tier": 3,
+      "unlock_level": 68,
+      "body_template": "goldfish_veil",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 8640
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_13",
+        "item_name": "立秋節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2880,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_13.png"
+    },
+    {
+      "id": "v20_solar_14",
+      "name": "處暑節氣魚",
+      "tier": 3,
+      "unlock_level": 72,
+      "body_template": "ryukin_arch",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 8780
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_14",
+        "item_name": "處暑節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2925,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_14.png"
+    },
+    {
+      "id": "v20_solar_15",
+      "name": "白露節氣魚",
+      "tier": 3,
+      "unlock_level": 76,
+      "body_template": "danio_stripe",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 8920
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_15",
+        "item_name": "白露節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 2970,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_15.png"
+    },
+    {
+      "id": "v20_solar_16",
+      "name": "秋分節氣魚",
+      "tier": 3,
+      "unlock_level": 80,
+      "body_template": "damselfish_oval",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 9060
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_16",
+        "item_name": "秋分節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3015,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_16.png"
+    },
+    {
+      "id": "v20_solar_17",
+      "name": "寒露節氣魚",
+      "tier": 3,
+      "unlock_level": 84,
+      "body_template": "guppy_fan",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FF9A56",
+        "secondary": "#F26E48",
+        "fin": "#FFD49B",
+        "line": "#6C321E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD49B"
+      },
+      "cost": {
+        "shells": 9200
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_17",
+        "item_name": "寒露節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3060,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_17.png"
+    },
+    {
+      "id": "v20_solar_18",
+      "name": "霜降節氣魚",
+      "tier": 3,
+      "unlock_level": 88,
+      "body_template": "clown_round",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#2E789E",
+        "fin": "#9CE8F0",
+        "line": "#1E465E",
+        "highlight": "#FFFDF8",
+        "glow": "#9CE8F0"
+      },
+      "cost": {
+        "shells": 9340
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_18",
+        "item_name": "霜降節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3105,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_18.png"
+    },
+    {
+      "id": "v20_solar_19",
+      "name": "立冬節氣魚",
+      "tier": 3,
+      "unlock_level": 92,
+      "body_template": "butterfly_tall",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#D8628E",
+        "fin": "#FFD6E8",
+        "line": "#6C2E4A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6E8"
+      },
+      "cost": {
+        "shells": 9480
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_19",
+        "item_name": "立冬節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3150,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_19.png"
+    },
+    {
+      "id": "v20_solar_20",
+      "name": "小雪節氣魚",
+      "tier": 3,
+      "unlock_level": 96,
+      "body_template": "angel_ribbon",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#D89A32",
+        "fin": "#FFF0A2",
+        "line": "#68481A",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0A2"
+      },
+      "cost": {
+        "shells": 9620
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_20",
+        "item_name": "小雪節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3195,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_20.png"
+    },
+    {
+      "id": "v20_solar_21",
+      "name": "大雪節氣魚",
+      "tier": 3,
+      "unlock_level": 100,
+      "body_template": "puffer_chubby",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#74C498",
+        "secondary": "#36866A",
+        "fin": "#B8F2D0",
+        "line": "#1E4E3E",
+        "highlight": "#FFFDF8",
+        "glow": "#B8F2D0"
+      },
+      "cost": {
+        "shells": 9760
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_21",
+        "item_name": "大雪節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3240,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_21.png"
+    },
+    {
+      "id": "v20_solar_22",
+      "name": "冬至節氣魚",
+      "tier": 3,
+      "unlock_level": 104,
+      "body_template": "tetra_sleek",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#9C78DC",
+        "secondary": "#5E449E",
+        "fin": "#D4C2F8",
+        "line": "#382664",
+        "highlight": "#FFFDF8",
+        "glow": "#D4C2F8"
+      },
+      "cost": {
+        "shells": 9900
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_22",
+        "item_name": "冬至節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3285,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_22.png"
+    },
+    {
+      "id": "v20_solar_23",
+      "name": "小寒節氣魚",
+      "tier": 3,
+      "unlock_level": 108,
+      "body_template": "goldfish_veil",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#6E98D8",
+        "secondary": "#3A5EA4",
+        "fin": "#B8D6FA",
+        "line": "#223664",
+        "highlight": "#FFFDF8",
+        "glow": "#B8D6FA"
+      },
+      "cost": {
+        "shells": 10040
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_23",
+        "item_name": "小寒節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3330,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_23.png"
+    },
+    {
+      "id": "v20_solar_24",
+      "name": "大寒節氣魚",
+      "tier": 3,
+      "unlock_level": 112,
+      "body_template": "ryukin_arch",
+      "scale": 1.1600000000000001,
+      "palette": {
+        "primary": "#E8C678",
+        "secondary": "#A87E38",
+        "fin": "#FFF0C2",
+        "line": "#5C401E",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF0C2"
+      },
+      "cost": {
+        "shells": 10180
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "drop_v20_solar_24",
+        "item_name": "大寒節氣魚之珠",
+        "base_cooldown_sec": 9900,
+        "base_value_shells": 3375,
+        "exp_reward": 84,
+        "crown_pearl_chance": 0.25
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "solar_terms",
+      "asset_override": "assets/fish/v20_solar_24.png"
+    }
+  ]
+}

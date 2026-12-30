@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_botanical_floriography",
+  "pack_name": "花語植物典藏包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "botanical_001",
+      "name": "鈴蘭露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 24,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 800,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_001",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 68,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_001.png"
+    },
+    {
+      "id": "botanical_002",
+      "name": "鈴蘭蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 24,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 887,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_002",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 75,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_002.png"
+    },
+    {
+      "id": "botanical_003",
+      "name": "鈴蘭燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 25,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 974,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_003",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 83,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_003.png"
+    },
+    {
+      "id": "botanical_004",
+      "name": "鈴蘭古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 25,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1060,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_004",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 90,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_004.png"
+    },
+    {
+      "id": "botanical_005",
+      "name": "鈴蘭錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 25,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1147,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_005",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 97,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_005.png"
+    },
+    {
+      "id": "botanical_006",
+      "name": "鈴蘭神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 25,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1234,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_006",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 105,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_006.png"
+    },
+    {
+      "id": "botanical_007",
+      "name": "鈴蘭紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 26,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1321,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_007",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 112,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_007.png"
+    },
+    {
+      "id": "botanical_008",
+      "name": "鈴蘭圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 26,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 1408,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_008",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 120,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_008.png"
+    },
+    {
+      "id": "botanical_009",
+      "name": "鈴蘭雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 26,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 1495,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_009",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 127,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_009.png"
+    },
+    {
+      "id": "botanical_010",
+      "name": "鈴蘭花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 27,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 1581,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_010",
+        "item_name": "鈴蘭花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 134,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_010.png"
+    },
+    {
+      "id": "botanical_011",
+      "name": "山茶露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 27,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1668,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_011",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 142,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_011.png"
+    },
+    {
+      "id": "botanical_012",
+      "name": "山茶蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 27,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1755,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_012",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 149,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_012.png"
+    },
+    {
+      "id": "botanical_013",
+      "name": "山茶燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 28,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1842,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_013",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 157,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_013.png"
+    },
+    {
+      "id": "botanical_014",
+      "name": "山茶古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 28,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1929,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_014",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 164,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_014.png"
+    },
+    {
+      "id": "botanical_015",
+      "name": "山茶錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 28,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2016,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_015",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 171,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_015.png"
+    },
+    {
+      "id": "botanical_016",
+      "name": "山茶神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 28,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2102,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_016",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 179,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_016.png"
+    },
+    {
+      "id": "botanical_017",
+      "name": "山茶紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 29,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2189,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_017",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 186,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_017.png"
+    },
+    {
+      "id": "botanical_018",
+      "name": "山茶圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 29,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2276,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_018",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 193,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_018.png"
+    },
+    {
+      "id": "botanical_019",
+      "name": "山茶雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 29,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2363,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_019",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 201,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_019.png"
+    },
+    {
+      "id": "botanical_020",
+      "name": "山茶花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 30,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 2450,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_020",
+        "item_name": "山茶花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 208,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_020.png"
+    },
+    {
+      "id": "botanical_021",
+      "name": "紫藤露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 30,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 2536,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_021",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 216,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_021.png"
+    },
+    {
+      "id": "botanical_022",
+      "name": "紫藤蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 30,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2623,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_022",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 223,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_022.png"
+    },
+    {
+      "id": "botanical_023",
+      "name": "紫藤燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 30,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2710,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_023",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 230,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_023.png"
+    },
+    {
+      "id": "botanical_024",
+      "name": "紫藤古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 31,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2797,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_024",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 238,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_024.png"
+    },
+    {
+      "id": "botanical_025",
+      "name": "紫藤錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 31,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2884,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_025",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 245,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_025.png"
+    },
+    {
+      "id": "botanical_026",
+      "name": "紫藤神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 31,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2971,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_026",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 253,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_026.png"
+    },
+    {
+      "id": "botanical_027",
+      "name": "紫藤紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 32,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3057,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_027",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 260,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_027.png"
+    },
+    {
+      "id": "botanical_028",
+      "name": "紫藤圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 32,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3144,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_028",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 267,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_028.png"
+    },
+    {
+      "id": "botanical_029",
+      "name": "紫藤雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 32,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3231,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_029",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 275,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_029.png"
+    },
+    {
+      "id": "botanical_030",
+      "name": "紫藤花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 33,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3318,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_030",
+        "item_name": "紫藤花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 282,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_030.png"
+    },
+    {
+      "id": "botanical_031",
+      "name": "藍風鈴露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 33,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3405,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_031",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 289,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_031.png"
+    },
+    {
+      "id": "botanical_032",
+      "name": "藍風鈴蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 33,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 3491,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_032",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 297,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_032.png"
+    },
+    {
+      "id": "botanical_033",
+      "name": "藍風鈴燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 33,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 3578,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_033",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 304,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_033.png"
+    },
+    {
+      "id": "botanical_034",
+      "name": "藍風鈴古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 34,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3665,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_034",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 312,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_034.png"
+    },
+    {
+      "id": "botanical_035",
+      "name": "藍風鈴錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 34,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3752,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_035",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 319,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_035.png"
+    },
+    {
+      "id": "botanical_036",
+      "name": "藍風鈴神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 34,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3839,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_036",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 326,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_036.png"
+    },
+    {
+      "id": "botanical_037",
+      "name": "藍風鈴紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 35,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3926,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_037",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 334,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_037.png"
+    },
+    {
+      "id": "botanical_038",
+      "name": "藍風鈴圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 35,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4012,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_038",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 341,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_038.png"
+    },
+    {
+      "id": "botanical_039",
+      "name": "藍風鈴雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 35,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4099,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_039",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 348,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_039.png"
+    },
+    {
+      "id": "botanical_040",
+      "name": "藍風鈴花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 35,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4186,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_040",
+        "item_name": "藍風鈴花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 356,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_040.png"
+    },
+    {
+      "id": "botanical_041",
+      "name": "向日葵露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 36,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4273,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_041",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 363,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_041.png"
+    },
+    {
+      "id": "botanical_042",
+      "name": "向日葵蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 36,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 4360,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_042",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 371,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_042.png"
+    },
+    {
+      "id": "botanical_043",
+      "name": "向日葵燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 36,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 4447,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_043",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 378,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_043.png"
+    },
+    {
+      "id": "botanical_044",
+      "name": "向日葵古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 37,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 4533,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_044",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 385,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_044.png"
+    },
+    {
+      "id": "botanical_045",
+      "name": "向日葵錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 37,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4620,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_045",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 393,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_045.png"
+    },
+    {
+      "id": "botanical_046",
+      "name": "向日葵神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 37,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4707,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_046",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 400,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_046.png"
+    },
+    {
+      "id": "botanical_047",
+      "name": "向日葵紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 38,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4794,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_047",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 407,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_047.png"
+    },
+    {
+      "id": "botanical_048",
+      "name": "向日葵圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 38,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 4881,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_048",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 415,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_048.png"
+    },
+    {
+      "id": "botanical_049",
+      "name": "向日葵雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 38,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4967,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_049",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 422,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_049.png"
+    },
+    {
+      "id": "botanical_050",
+      "name": "向日葵花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 38,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5054,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_050",
+        "item_name": "向日葵花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 430,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_050.png"
+    },
+    {
+      "id": "botanical_051",
+      "name": "睡蓮露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 39,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5141,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_051",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 437,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_051.png"
+    },
+    {
+      "id": "botanical_052",
+      "name": "睡蓮蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 39,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5228,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_052",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 444,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_052.png"
+    },
+    {
+      "id": "botanical_053",
+      "name": "睡蓮燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 39,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 5315,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_053",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 452,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_053.png"
+    },
+    {
+      "id": "botanical_054",
+      "name": "睡蓮古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 40,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 5402,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_054",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 459,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_054.png"
+    },
+    {
+      "id": "botanical_055",
+      "name": "睡蓮錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 40,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 5488,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_055",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 466,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_055.png"
+    },
+    {
+      "id": "botanical_056",
+      "name": "睡蓮神仙魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 40,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5575,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_056",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 474,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_056.png"
+    },
+    {
+      "id": "botanical_057",
+      "name": "睡蓮紗尾魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 40,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5662,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_057",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 481,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_057.png"
+    },
+    {
+      "id": "botanical_058",
+      "name": "睡蓮圓豚魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 41,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5749,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_058",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 489,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_058.png"
+    },
+    {
+      "id": "botanical_059",
+      "name": "睡蓮雀鯛",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 41,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5836,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_059",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 496,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_059.png"
+    },
+    {
+      "id": "botanical_060",
+      "name": "睡蓮花瓣魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 41,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5922,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_060",
+        "item_name": "睡蓮花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 503,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_060.png"
+    },
+    {
+      "id": "botanical_061",
+      "name": "桔梗露珠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 42,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 6009,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_061",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 511,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_061.png"
+    },
+    {
+      "id": "botanical_062",
+      "name": "桔梗蝶魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 42,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 6096,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_062",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 518,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_062.png"
+    },
+    {
+      "id": "botanical_063",
+      "name": "桔梗燈籠魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 42,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 6183,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_063",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 526,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_063.png"
+    },
+    {
+      "id": "botanical_064",
+      "name": "桔梗古比魚",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 43,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 6270,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_064",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 533,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_064.png"
+    },
+    {
+      "id": "botanical_065",
+      "name": "桔梗錦鯉",
+      "tier": 3,
+      "pavilion": "botanical",
+      "unlock_level": 43,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 6357,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_botanical_065",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 540,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_065.png"
+    },
+    {
+      "id": "botanical_066",
+      "name": "桔梗神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 43,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 14176,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_066",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1205,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_066.png"
+    },
+    {
+      "id": "botanical_067",
+      "name": "桔梗紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 43,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 14367,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_067",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1221,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_067.png"
+    },
+    {
+      "id": "botanical_068",
+      "name": "桔梗圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 44,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 14558,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_068",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1237,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_068.png"
+    },
+    {
+      "id": "botanical_069",
+      "name": "桔梗雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 44,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 14749,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_069",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1254,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_069.png"
+    },
+    {
+      "id": "botanical_070",
+      "name": "桔梗花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 44,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 14940,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_070",
+        "item_name": "桔梗花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1270,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_070.png"
+    },
+    {
+      "id": "botanical_071",
+      "name": "彼岸花露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 45,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 15131,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_071",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1286,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_071.png"
+    },
+    {
+      "id": "botanical_072",
+      "name": "彼岸花蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 45,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 15322,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_072",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1302,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_072.png"
+    },
+    {
+      "id": "botanical_073",
+      "name": "彼岸花燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 45,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 15513,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_073",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1319,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_073.png"
+    },
+    {
+      "id": "botanical_074",
+      "name": "彼岸花古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 46,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 15704,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_074",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1335,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_074.png"
+    },
+    {
+      "id": "botanical_075",
+      "name": "彼岸花錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 46,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 15895,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_075",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1351,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_075.png"
+    },
+    {
+      "id": "botanical_076",
+      "name": "彼岸花神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 46,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 16086,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_076",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1367,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_076.png"
+    },
+    {
+      "id": "botanical_077",
+      "name": "彼岸花紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 46,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 16277,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_077",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1384,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_077.png"
+    },
+    {
+      "id": "botanical_078",
+      "name": "彼岸花圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 47,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 16468,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_078",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1400,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_078.png"
+    },
+    {
+      "id": "botanical_079",
+      "name": "彼岸花雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 47,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 16659,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_079",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1416,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_079.png"
+    },
+    {
+      "id": "botanical_080",
+      "name": "彼岸花花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 47,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 16850,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_080",
+        "item_name": "彼岸花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1432,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_080.png"
+    },
+    {
+      "id": "botanical_081",
+      "name": "桂花露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 48,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 17041,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_081",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1448,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_081.png"
+    },
+    {
+      "id": "botanical_082",
+      "name": "桂花蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 48,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 17232,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_082",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1465,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_082.png"
+    },
+    {
+      "id": "botanical_083",
+      "name": "桂花燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 48,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 17423,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_083",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1481,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_083.png"
+    },
+    {
+      "id": "botanical_084",
+      "name": "桂花古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 48,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 17614,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_084",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1497,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_084.png"
+    },
+    {
+      "id": "botanical_085",
+      "name": "桂花錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 49,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 17805,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_085",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1513,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_085.png"
+    },
+    {
+      "id": "botanical_086",
+      "name": "桂花神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 49,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 17996,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_086",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1530,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_086.png"
+    },
+    {
+      "id": "botanical_087",
+      "name": "桂花紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 49,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 18187,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_087",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1546,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_087.png"
+    },
+    {
+      "id": "botanical_088",
+      "name": "桂花圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 50,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 18378,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_088",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1562,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_088.png"
+    },
+    {
+      "id": "botanical_089",
+      "name": "桂花雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 50,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 18569,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_089",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1578,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_089.png"
+    },
+    {
+      "id": "botanical_090",
+      "name": "桂花花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 50,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 18760,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_090",
+        "item_name": "桂花花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1595,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_090.png"
+    },
+    {
+      "id": "botanical_091",
+      "name": "含羞草露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 51,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 18951,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_091",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1611,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_091.png"
+    },
+    {
+      "id": "botanical_092",
+      "name": "含羞草蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 51,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 19142,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_092",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1627,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_092.png"
+    },
+    {
+      "id": "botanical_093",
+      "name": "含羞草燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 51,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 19333,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_093",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1643,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_093.png"
+    },
+    {
+      "id": "botanical_094",
+      "name": "含羞草古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 51,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 19524,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_094",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1660,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_094.png"
+    },
+    {
+      "id": "botanical_095",
+      "name": "含羞草錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 52,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 19715,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_095",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1676,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_095.png"
+    },
+    {
+      "id": "botanical_096",
+      "name": "含羞草神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 52,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 19906,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_096",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1692,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_096.png"
+    },
+    {
+      "id": "botanical_097",
+      "name": "含羞草紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 52,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 20097,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_097",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1708,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_097.png"
+    },
+    {
+      "id": "botanical_098",
+      "name": "含羞草圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 53,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 20288,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_098",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1724,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_098.png"
+    },
+    {
+      "id": "botanical_099",
+      "name": "含羞草雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 53,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 20479,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_099",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1741,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_099.png"
+    },
+    {
+      "id": "botanical_100",
+      "name": "含羞草花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 53,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 20670,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_100",
+        "item_name": "含羞草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1757,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_100.png"
+    },
+    {
+      "id": "botanical_101",
+      "name": "鬱金香露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 53,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 20861,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_101",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1773,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_101.png"
+    },
+    {
+      "id": "botanical_102",
+      "name": "鬱金香蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 54,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 21052,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_102",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1789,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_102.png"
+    },
+    {
+      "id": "botanical_103",
+      "name": "鬱金香燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 54,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 21243,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_103",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1806,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_103.png"
+    },
+    {
+      "id": "botanical_104",
+      "name": "鬱金香古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 54,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 21434,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_104",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1822,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_104.png"
+    },
+    {
+      "id": "botanical_105",
+      "name": "鬱金香錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 55,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 21625,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_105",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1838,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_105.png"
+    },
+    {
+      "id": "botanical_106",
+      "name": "鬱金香神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 55,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 21816,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_106",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1854,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_106.png"
+    },
+    {
+      "id": "botanical_107",
+      "name": "鬱金香紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 55,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 22007,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_107",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1871,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_107.png"
+    },
+    {
+      "id": "botanical_108",
+      "name": "鬱金香圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 56,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 22198,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_108",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1887,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_108.png"
+    },
+    {
+      "id": "botanical_109",
+      "name": "鬱金香雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 56,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 22389,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_109",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1903,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_109.png"
+    },
+    {
+      "id": "botanical_110",
+      "name": "鬱金香花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 56,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 22580,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_110",
+        "item_name": "鬱金香花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1919,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_110.png"
+    },
+    {
+      "id": "botanical_111",
+      "name": "薰衣草露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 56,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 22771,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_111",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1936,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_111.png"
+    },
+    {
+      "id": "botanical_112",
+      "name": "薰衣草蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 57,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 22962,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_112",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1952,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_112.png"
+    },
+    {
+      "id": "botanical_113",
+      "name": "薰衣草燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 57,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 23153,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_113",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1968,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_113.png"
+    },
+    {
+      "id": "botanical_114",
+      "name": "薰衣草古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 57,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 23344,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_114",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1984,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_114.png"
+    },
+    {
+      "id": "botanical_115",
+      "name": "薰衣草錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 58,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 23535,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_115",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2000,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_115.png"
+    },
+    {
+      "id": "botanical_116",
+      "name": "薰衣草神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 58,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 23726,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_116",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2017,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_116.png"
+    },
+    {
+      "id": "botanical_117",
+      "name": "薰衣草紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 58,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 23917,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_117",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2033,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_117.png"
+    },
+    {
+      "id": "botanical_118",
+      "name": "薰衣草圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 58,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 24108,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_118",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2049,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_118.png"
+    },
+    {
+      "id": "botanical_119",
+      "name": "薰衣草雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 59,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 24299,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_119",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2065,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_119.png"
+    },
+    {
+      "id": "botanical_120",
+      "name": "薰衣草花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 59,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 24490,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_120",
+        "item_name": "薰衣草花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2082,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_120.png"
+    },
+    {
+      "id": "botanical_121",
+      "name": "茉莉露珠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 59,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 24681,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_121",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2098,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_121.png"
+    },
+    {
+      "id": "botanical_122",
+      "name": "茉莉蝶魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 60,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 24872,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_122",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2114,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_122.png"
+    },
+    {
+      "id": "botanical_123",
+      "name": "茉莉燈籠魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 60,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 25063,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_123",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2130,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_123.png"
+    },
+    {
+      "id": "botanical_124",
+      "name": "茉莉古比魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 60,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 25254,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_124",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2147,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_124.png"
+    },
+    {
+      "id": "botanical_125",
+      "name": "茉莉錦鯉",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 61,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 25445,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_125",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2163,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_125.png"
+    },
+    {
+      "id": "botanical_126",
+      "name": "茉莉神仙魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 61,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 25636,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_126",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2179,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_126.png"
+    },
+    {
+      "id": "botanical_127",
+      "name": "茉莉紗尾魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 61,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 25827,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_127",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2195,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_127.png"
+    },
+    {
+      "id": "botanical_128",
+      "name": "茉莉圓豚魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 61,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 26018,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_128",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2212,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_128.png"
+    },
+    {
+      "id": "botanical_129",
+      "name": "茉莉雀鯛",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 62,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 26209,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_129",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2228,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_129.png"
+    },
+    {
+      "id": "botanical_130",
+      "name": "茉莉花瓣魚",
+      "tier": 4,
+      "pavilion": "botanical",
+      "unlock_level": 62,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 26400,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_botanical_130",
+        "item_name": "茉莉花瓣露",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 2244,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/botanical_130.png"
+    }
+  ]
+}

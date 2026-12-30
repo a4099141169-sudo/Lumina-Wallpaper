@@ -1,0 +1,807 @@
+{
+  "pack_id": "v04_rare_t3_t4",
+  "pack_name": "T3–T4 稀有錦鯉與櫻庭系（v0.4 新增 25 種）",
+  "schema_version": 4,
+  "fish": [
+    {
+      "id": "t3_koi_kohaku",
+      "name": "紅白錦鯉",
+      "tier": 3,
+      "unlock_level": 46,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F6F2EC",
+        "secondary": "#EA624C",
+        "fin": "#FFD6C8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD6C8"
+      },
+      "cost": {
+        "shells": 26000
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_kohaku",
+        "item_name": "紅白錦鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 7800,
+        "exp_reward": 260,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_kohaku.png"
+    },
+    {
+      "id": "t3_koi_sanke",
+      "name": "大正三色錦鯉",
+      "tier": 3,
+      "unlock_level": 47,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F8F4EE",
+        "secondary": "#E0684E",
+        "fin": "#4A5268",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#4A5268"
+      },
+      "cost": {
+        "shells": 28400
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_sanke",
+        "item_name": "大正三色錦鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 8520,
+        "exp_reward": 274,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_sanke.png"
+    },
+    {
+      "id": "t3_koi_showa",
+      "name": "昭和緋錦鯉",
+      "tier": 3,
+      "unlock_level": 48,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#485268",
+        "secondary": "#F07852",
+        "fin": "#F8E8D8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#F8E8D8"
+      },
+      "cost": {
+        "shells": 30800
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_showa",
+        "item_name": "昭和緋錦鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 9240,
+        "exp_reward": 288,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_showa.png"
+    },
+    {
+      "id": "t3_koi_yamabuki",
+      "name": "山吹黃金鯉",
+      "tier": 3,
+      "unlock_level": 49,
+      "body_template": "ryukin_arch",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F8CC48",
+        "secondary": "#FFF09E",
+        "fin": "#FFE278",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE278"
+      },
+      "cost": {
+        "shells": 33200
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_yamabuki",
+        "item_name": "山吹黃金鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 9960,
+        "exp_reward": 302,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_yamabuki.png"
+    },
+    {
+      "id": "t3_koi_platinum",
+      "name": "白金雪鯉",
+      "tier": 3,
+      "unlock_level": 50,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F4F6FA",
+        "secondary": "#CFD8E8",
+        "fin": "#FFFFFF",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFFFFF"
+      },
+      "cost": {
+        "shells": 35600
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_platinum",
+        "item_name": "白金雪鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 10680,
+        "exp_reward": 316,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_platinum.png"
+    },
+    {
+      "id": "t3_koi_asagi",
+      "name": "淺蔥藍鯉",
+      "tier": 3,
+      "unlock_level": 51,
+      "body_template": "ryukin_arch",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#6E98C8",
+        "secondary": "#F28C62",
+        "fin": "#B8DCF8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#B8DCF8"
+      },
+      "cost": {
+        "shells": 38000
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_asagi",
+        "item_name": "淺蔥藍鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 11400,
+        "exp_reward": 330,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_asagi.png"
+    },
+    {
+      "id": "t3_koi_sakura",
+      "name": "櫻吹雪錦鯉",
+      "tier": 3,
+      "unlock_level": 52,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F8D2E2",
+        "secondary": "#F0789E",
+        "fin": "#FFF2F8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFF2F8"
+      },
+      "cost": {
+        "shells": 40400
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_sakura",
+        "item_name": "櫻吹雪錦鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 12120,
+        "exp_reward": 344,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_sakura.png"
+    },
+    {
+      "id": "t3_koi_kujaku",
+      "name": "孔雀金鱗鯉",
+      "tier": 3,
+      "unlock_level": 53,
+      "body_template": "ryukin_arch",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#E88E56",
+        "secondary": "#FFE4A2",
+        "fin": "#A8B8C8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#A8B8C8"
+      },
+      "cost": {
+        "shells": 42800
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_kujaku",
+        "item_name": "孔雀金鱗鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 12840,
+        "exp_reward": 358,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_kujaku.png"
+    },
+    {
+      "id": "t3_koi_tancho",
+      "name": "丹頂紅帽鯉",
+      "tier": 3,
+      "unlock_level": 54,
+      "body_template": "goldfish_veil",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#FFFDF8",
+        "secondary": "#E64E4A",
+        "fin": "#FFE4E0",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE4E0"
+      },
+      "cost": {
+        "shells": 45200
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_tancho",
+        "item_name": "丹頂紅帽鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 13560,
+        "exp_reward": 372,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_tancho.png"
+    },
+    {
+      "id": "t3_koi_kikisui",
+      "name": "菊水橙金鯉",
+      "tier": 3,
+      "unlock_level": 55,
+      "body_template": "ryukin_arch",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F8B64C",
+        "secondary": "#FFF4E4",
+        "fin": "#FFD882",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD882"
+      },
+      "cost": {
+        "shells": 47600
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_koi_kikisui",
+        "item_name": "菊水橙金鯉之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 14280,
+        "exp_reward": 386,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_koi_kikisui.png"
+    },
+    {
+      "id": "t3_rare_mandarin",
+      "name": "七彩麒麟魚",
+      "tier": 3,
+      "unlock_level": 56,
+      "body_template": "tetra_sleek",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#4EB6D8",
+        "secondary": "#F28C48",
+        "fin": "#FFE66E",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE66E"
+      },
+      "cost": {
+        "shells": 50000
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_rare_mandarin",
+        "item_name": "七彩麒麟魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 15000,
+        "exp_reward": 400,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_rare_mandarin.png"
+    },
+    {
+      "id": "t3_rare_leafy",
+      "name": "葉海龍",
+      "tier": 3,
+      "unlock_level": 57,
+      "body_template": "angel_ribbon",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#86B868",
+        "secondary": "#E8D284",
+        "fin": "#C6E8A2",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#C6E8A2"
+      },
+      "cost": {
+        "shells": 52400
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_rare_leafy",
+        "item_name": "葉海龍之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 15720,
+        "exp_reward": 414,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_rare_leafy.png"
+    },
+    {
+      "id": "t3_rare_ribbon",
+      "name": "幽藍絲帶鰻",
+      "tier": 3,
+      "unlock_level": 58,
+      "body_template": "danio_stripe",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#4888E0",
+        "secondary": "#F6D45E",
+        "fin": "#A4D4FF",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#A4D4FF"
+      },
+      "cost": {
+        "shells": 54800
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_rare_ribbon",
+        "item_name": "幽藍絲帶鰻之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 16440,
+        "exp_reward": 428,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_rare_ribbon.png"
+    },
+    {
+      "id": "t3_rare_moorish",
+      "name": "神像鐮魚",
+      "tier": 3,
+      "unlock_level": 59,
+      "body_template": "butterfly_tall",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#F4F0E6",
+        "secondary": "#3E4A64",
+        "fin": "#F8D862",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#F8D862"
+      },
+      "cost": {
+        "shells": 57200
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_rare_moorish",
+        "item_name": "神像鐮魚之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 17160,
+        "exp_reward": 442,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_rare_moorish.png"
+    },
+    {
+      "id": "t3_rare_regal",
+      "name": "黃肚藍倒吊",
+      "tier": 3,
+      "unlock_level": 60,
+      "body_template": "clown_round",
+      "scale": 1.22,
+      "palette": {
+        "primary": "#3A72C8",
+        "secondary": "#F8D24A",
+        "fin": "#88C2F8",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#88C2F8"
+      },
+      "cost": {
+        "shells": 59600
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 16,
+      "drop": {
+        "item_id": "drop_t3_rare_regal",
+        "item_name": "黃肚藍倒吊之珠",
+        "base_cooldown_sec": 10800,
+        "base_value_shells": 17880,
+        "exp_reward": 456,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t3_rare_regal.png"
+    },
+    {
+      "id": "t4_sakura_petal",
+      "name": "櫻瓣蝶尾魚",
+      "tier": 4,
+      "unlock_level": 61,
+      "body_template": "butterfly_tall",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#F8B2CC",
+        "secondary": "#FFF0F6",
+        "fin": "#FFD8EA",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD8EA"
+      },
+      "cost": {
+        "shells": 62000
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_petal",
+        "item_name": "櫻瓣蝶尾魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 18600,
+        "exp_reward": 470,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_petal.png"
+    },
+    {
+      "id": "t4_sakura_mist",
+      "name": "朝霞櫻鯉",
+      "tier": 4,
+      "unlock_level": 62,
+      "body_template": "goldfish_veil",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#F28EA8",
+        "secondary": "#F8E0CC",
+        "fin": "#FFE4F0",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFE4F0"
+      },
+      "cost": {
+        "shells": 64400
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_mist",
+        "item_name": "朝霞櫻鯉之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 19320,
+        "exp_reward": 484,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_mist.png"
+    },
+    {
+      "id": "t4_sakura_lantern",
+      "name": "花燈金魚",
+      "tier": 4,
+      "unlock_level": 63,
+      "body_template": "ryukin_arch",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#F89C6E",
+        "secondary": "#FFF2CE",
+        "fin": "#FFCE9E",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFCE9E"
+      },
+      "cost": {
+        "shells": 66800
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_lantern",
+        "item_name": "花燈金魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 20040,
+        "exp_reward": 498,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_lantern.png"
+    },
+    {
+      "id": "t4_sakura_fan",
+      "name": "和紙摺扇魚",
+      "tier": 4,
+      "unlock_level": 64,
+      "body_template": "angel_ribbon",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#F6E8D8",
+        "secondary": "#DC6878",
+        "fin": "#FFD0D4",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFD0D4"
+      },
+      "cost": {
+        "shells": 69200
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_fan",
+        "item_name": "和紙摺扇魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 20760,
+        "exp_reward": 512,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_fan.png"
+    },
+    {
+      "id": "t4_sakura_jade",
+      "name": "翠竹池畔魚",
+      "tier": 4,
+      "unlock_level": 65,
+      "body_template": "tetra_sleek",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#62B892",
+        "secondary": "#E4FBE8",
+        "fin": "#9EE6BE",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#9EE6BE"
+      },
+      "cost": {
+        "shells": 71600
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_jade",
+        "item_name": "翠竹池畔魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 21480,
+        "exp_reward": 526,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_jade.png"
+    },
+    {
+      "id": "t4_sakura_wisteria",
+      "name": "紫藤垂柳魚",
+      "tier": 4,
+      "unlock_level": 66,
+      "body_template": "angel_ribbon",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#A888DC",
+        "secondary": "#F0E6FF",
+        "fin": "#D2BAFA",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#D2BAFA"
+      },
+      "cost": {
+        "shells": 74000
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_wisteria",
+        "item_name": "紫藤垂柳魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 22200,
+        "exp_reward": 540,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_wisteria.png"
+    },
+    {
+      "id": "t4_sakura_maple",
+      "name": "紅葉秋鯉",
+      "tier": 4,
+      "unlock_level": 67,
+      "body_template": "ryukin_arch",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#DC6244",
+        "secondary": "#F8BE68",
+        "fin": "#FFA072",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#FFA072"
+      },
+      "cost": {
+        "shells": 76400
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_maple",
+        "item_name": "紅葉秋鯉之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 22920,
+        "exp_reward": 554,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_maple.png"
+    },
+    {
+      "id": "t4_sakura_matcha",
+      "name": "茶庭露水魚",
+      "tier": 4,
+      "unlock_level": 68,
+      "body_template": "puffer_chubby",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#88BE7A",
+        "secondary": "#EBF8DE",
+        "fin": "#C6E8B2",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#C6E8B2"
+      },
+      "cost": {
+        "shells": 78800
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_matcha",
+        "item_name": "茶庭露水魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 23640,
+        "exp_reward": 568,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_matcha.png"
+    },
+    {
+      "id": "t4_sakura_moon",
+      "name": "池月映櫻魚",
+      "tier": 4,
+      "unlock_level": 69,
+      "body_template": "butterfly_tall",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#DCE6F8",
+        "secondary": "#F8B8D0",
+        "fin": "#F6E8FF",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#F6E8FF"
+      },
+      "cost": {
+        "shells": 81200
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_moon",
+        "item_name": "池月映櫻魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 24360,
+        "exp_reward": 582,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_moon.png"
+    },
+    {
+      "id": "t4_sakura_crane",
+      "name": "丹鶴仙鱗魚",
+      "tier": 4,
+      "unlock_level": 70,
+      "body_template": "angel_ribbon",
+      "scale": 1.28,
+      "palette": {
+        "primary": "#FFFDF6",
+        "secondary": "#E86464",
+        "fin": "#D8E4F2",
+        "line": "#583E46",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E4F2"
+      },
+      "cost": {
+        "shells": 83600
+      },
+      "growth_food_needed": 11,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_t4_sakura_crane",
+        "item_name": "丹鶴仙鱗魚之珠",
+        "base_cooldown_sec": 12600,
+        "base_value_shells": 25080,
+        "exp_reward": 596,
+        "crown_pearl_chance": 0.28
+      },
+      "synergy_tank": "tank04_sakura",
+      "pavilion": "sakura_koi",
+      "asset_override": "assets/fish/t4_sakura_crane.png"
+    }
+  ]
+}

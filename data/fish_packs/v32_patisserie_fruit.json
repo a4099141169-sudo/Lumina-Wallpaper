@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_patisserie_fruit",
+  "pack_name": "法式甜點果園包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "patisserie_001",
+      "name": "可頌慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 22,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 800,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_001",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 68,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_001.png"
+    },
+    {
+      "id": "patisserie_002",
+      "name": "可頌奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 22,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 887,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_002",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 75,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_002.png"
+    },
+    {
+      "id": "patisserie_003",
+      "name": "可頌糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 23,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 974,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_003",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 83,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_003.png"
+    },
+    {
+      "id": "patisserie_004",
+      "name": "可頌果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 23,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1060,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_004",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 90,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_004.png"
+    },
+    {
+      "id": "patisserie_005",
+      "name": "可頌蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 23,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1147,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_005",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 97,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_005.png"
+    },
+    {
+      "id": "patisserie_006",
+      "name": "可頌小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 24,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1234,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_006",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 105,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_006.png"
+    },
+    {
+      "id": "patisserie_007",
+      "name": "可頌薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 24,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1321,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_007",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 112,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_007.png"
+    },
+    {
+      "id": "patisserie_008",
+      "name": "可頌舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 24,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 1408,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_008",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 120,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_008.png"
+    },
+    {
+      "id": "patisserie_009",
+      "name": "可頌奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 25,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 1495,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_009",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 127,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_009.png"
+    },
+    {
+      "id": "patisserie_010",
+      "name": "可頌酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 25,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 1581,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_010",
+        "item_name": "可頌秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 134,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_010.png"
+    },
+    {
+      "id": "patisserie_011",
+      "name": "千層慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 25,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 1668,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_011",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 142,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_011.png"
+    },
+    {
+      "id": "patisserie_012",
+      "name": "千層奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 26,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 1755,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_012",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 149,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_012.png"
+    },
+    {
+      "id": "patisserie_013",
+      "name": "千層糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 26,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 1842,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_013",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 157,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_013.png"
+    },
+    {
+      "id": "patisserie_014",
+      "name": "千層果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 26,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 1929,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_014",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 164,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_014.png"
+    },
+    {
+      "id": "patisserie_015",
+      "name": "千層蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 27,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2016,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_015",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 171,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_015.png"
+    },
+    {
+      "id": "patisserie_016",
+      "name": "千層小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 27,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2102,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_016",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 179,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_016.png"
+    },
+    {
+      "id": "patisserie_017",
+      "name": "千層薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 27,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2189,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_017",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 186,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_017.png"
+    },
+    {
+      "id": "patisserie_018",
+      "name": "千層舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 28,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2276,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_018",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 193,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_018.png"
+    },
+    {
+      "id": "patisserie_019",
+      "name": "千層奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 28,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2363,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_019",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 201,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_019.png"
+    },
+    {
+      "id": "patisserie_020",
+      "name": "千層酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 28,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 2450,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_020",
+        "item_name": "千層秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 208,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_020.png"
+    },
+    {
+      "id": "patisserie_021",
+      "name": "泡芙慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 29,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 2536,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_021",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 216,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_021.png"
+    },
+    {
+      "id": "patisserie_022",
+      "name": "泡芙奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 29,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 2623,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_022",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 223,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_022.png"
+    },
+    {
+      "id": "patisserie_023",
+      "name": "泡芙糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 29,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 2710,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_023",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 230,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_023.png"
+    },
+    {
+      "id": "patisserie_024",
+      "name": "泡芙果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 30,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 2797,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_024",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 238,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_024.png"
+    },
+    {
+      "id": "patisserie_025",
+      "name": "泡芙蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 30,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2884,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_025",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 245,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_025.png"
+    },
+    {
+      "id": "patisserie_026",
+      "name": "泡芙小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 30,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2971,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_026",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 253,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_026.png"
+    },
+    {
+      "id": "patisserie_027",
+      "name": "泡芙薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 31,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3057,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_027",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 260,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_027.png"
+    },
+    {
+      "id": "patisserie_028",
+      "name": "泡芙舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 31,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3144,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_028",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 267,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_028.png"
+    },
+    {
+      "id": "patisserie_029",
+      "name": "泡芙奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 31,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3231,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_029",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 275,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_029.png"
+    },
+    {
+      "id": "patisserie_030",
+      "name": "泡芙酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 32,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3318,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_030",
+        "item_name": "泡芙秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 282,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_030.png"
+    },
+    {
+      "id": "patisserie_031",
+      "name": "提拉米蘇慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 32,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3405,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_031",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 289,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_031.png"
+    },
+    {
+      "id": "patisserie_032",
+      "name": "提拉米蘇奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 32,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 3491,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_032",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 297,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_032.png"
+    },
+    {
+      "id": "patisserie_033",
+      "name": "提拉米蘇糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 33,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 3578,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_033",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 304,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_033.png"
+    },
+    {
+      "id": "patisserie_034",
+      "name": "提拉米蘇果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 33,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3665,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_034",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 312,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_034.png"
+    },
+    {
+      "id": "patisserie_035",
+      "name": "提拉米蘇蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 33,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 3752,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_035",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 319,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_035.png"
+    },
+    {
+      "id": "patisserie_036",
+      "name": "提拉米蘇小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 34,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 3839,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_036",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 326,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_036.png"
+    },
+    {
+      "id": "patisserie_037",
+      "name": "提拉米蘇薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 34,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3926,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_037",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 334,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_037.png"
+    },
+    {
+      "id": "patisserie_038",
+      "name": "提拉米蘇舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 34,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4012,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_038",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 341,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_038.png"
+    },
+    {
+      "id": "patisserie_039",
+      "name": "提拉米蘇奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 35,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4099,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_039",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 348,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_039.png"
+    },
+    {
+      "id": "patisserie_040",
+      "name": "提拉米蘇酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 35,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4186,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_040",
+        "item_name": "提拉米蘇秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 356,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_040.png"
+    },
+    {
+      "id": "patisserie_041",
+      "name": "蜜瓜慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 35,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4273,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_041",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 363,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_041.png"
+    },
+    {
+      "id": "patisserie_042",
+      "name": "蜜瓜奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 36,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 4360,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_042",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 371,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_042.png"
+    },
+    {
+      "id": "patisserie_043",
+      "name": "蜜瓜糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 36,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 4447,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_043",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 378,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_043.png"
+    },
+    {
+      "id": "patisserie_044",
+      "name": "蜜瓜果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 36,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 4533,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_044",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 385,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_044.png"
+    },
+    {
+      "id": "patisserie_045",
+      "name": "蜜瓜蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 37,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4620,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_045",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 393,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_045.png"
+    },
+    {
+      "id": "patisserie_046",
+      "name": "蜜瓜小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 37,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4707,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_046",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 400,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_046.png"
+    },
+    {
+      "id": "patisserie_047",
+      "name": "蜜瓜薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 37,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 4794,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_047",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 407,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_047.png"
+    },
+    {
+      "id": "patisserie_048",
+      "name": "蜜瓜舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 38,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 4881,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_048",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 415,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_048.png"
+    },
+    {
+      "id": "patisserie_049",
+      "name": "蜜瓜奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 38,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 4967,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_049",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 422,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_049.png"
+    },
+    {
+      "id": "patisserie_050",
+      "name": "蜜瓜酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 38,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5054,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_050",
+        "item_name": "蜜瓜秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 430,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_050.png"
+    },
+    {
+      "id": "patisserie_051",
+      "name": "無花果慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 39,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5141,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_051",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 437,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_051.png"
+    },
+    {
+      "id": "patisserie_052",
+      "name": "無花果奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 39,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5228,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_052",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 444,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_052.png"
+    },
+    {
+      "id": "patisserie_053",
+      "name": "無花果糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 39,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 5315,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_053",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 452,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_053.png"
+    },
+    {
+      "id": "patisserie_054",
+      "name": "無花果果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 40,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 5402,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_054",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 459,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_054.png"
+    },
+    {
+      "id": "patisserie_055",
+      "name": "無花果蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 40,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 5488,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_055",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 466,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_055.png"
+    },
+    {
+      "id": "patisserie_056",
+      "name": "無花果小圓魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 40,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5575,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_056",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 474,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_056.png"
+    },
+    {
+      "id": "patisserie_057",
+      "name": "無花果薄紗魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 41,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 5662,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_057",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 481,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_057.png"
+    },
+    {
+      "id": "patisserie_058",
+      "name": "無花果舒芙魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 41,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5749,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_058",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 489,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_058.png"
+    },
+    {
+      "id": "patisserie_059",
+      "name": "無花果奶泡魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 41,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5836,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_059",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 496,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_059.png"
+    },
+    {
+      "id": "patisserie_060",
+      "name": "無花果酥皮魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 42,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5922,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_060",
+        "item_name": "無花果秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 503,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_060.png"
+    },
+    {
+      "id": "patisserie_061",
+      "name": "覆盆子慕斯魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 42,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 6009,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_061",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 511,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_061.png"
+    },
+    {
+      "id": "patisserie_062",
+      "name": "覆盆子奶霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 42,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 6096,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_062",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 518,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_062.png"
+    },
+    {
+      "id": "patisserie_063",
+      "name": "覆盆子糖霜魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 43,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 6183,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_063",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 526,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_063.png"
+    },
+    {
+      "id": "patisserie_064",
+      "name": "覆盆子果凍魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 43,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 6270,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_064",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 533,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_064.png"
+    },
+    {
+      "id": "patisserie_065",
+      "name": "覆盆子蜜桃魚",
+      "tier": 3,
+      "pavilion": "patisserie",
+      "unlock_level": 43,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 6357,
+        "star_pearls": 0
+      },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 18,
+      "drop": {
+        "item_id": "drop_patisserie_065",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 6840,
+        "base_value_shells": 540,
+        "exp_reward": 46,
+        "crown_pearl_chance": 0.17
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_065.png"
+    },
+    {
+      "id": "patisserie_066",
+      "name": "覆盆子小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 44,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 28995,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_066",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2465,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_066.png"
+    },
+    {
+      "id": "patisserie_067",
+      "name": "覆盆子薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 44,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 29386,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_067",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2498,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_067.png"
+    },
+    {
+      "id": "patisserie_068",
+      "name": "覆盆子舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 44,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 29777,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_068",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2531,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_068.png"
+    },
+    {
+      "id": "patisserie_069",
+      "name": "覆盆子奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 45,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 30167,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_069",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2564,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_069.png"
+    },
+    {
+      "id": "patisserie_070",
+      "name": "覆盆子酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 45,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 30558,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_070",
+        "item_name": "覆盆子秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2597,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_070.png"
+    },
+    {
+      "id": "patisserie_071",
+      "name": "焦糖布蕾慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 45,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 30949,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_071",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2631,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_071.png"
+    },
+    {
+      "id": "patisserie_072",
+      "name": "焦糖布蕾奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 46,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 31340,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_072",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2664,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_072.png"
+    },
+    {
+      "id": "patisserie_073",
+      "name": "焦糖布蕾糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 46,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 31730,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_073",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2697,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_073.png"
+    },
+    {
+      "id": "patisserie_074",
+      "name": "焦糖布蕾果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 46,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 32121,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_074",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2730,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_074.png"
+    },
+    {
+      "id": "patisserie_075",
+      "name": "焦糖布蕾蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 47,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 32512,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_075",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2764,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_075.png"
+    },
+    {
+      "id": "patisserie_076",
+      "name": "焦糖布蕾小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 47,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 32902,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_076",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2797,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_076.png"
+    },
+    {
+      "id": "patisserie_077",
+      "name": "焦糖布蕾薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 47,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 33293,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_077",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2830,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_077.png"
+    },
+    {
+      "id": "patisserie_078",
+      "name": "焦糖布蕾舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 48,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 33684,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_078",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2863,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_078.png"
+    },
+    {
+      "id": "patisserie_079",
+      "name": "焦糖布蕾奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 48,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 34074,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_079",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2896,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_079.png"
+    },
+    {
+      "id": "patisserie_080",
+      "name": "焦糖布蕾酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 48,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 34465,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_080",
+        "item_name": "焦糖布蕾秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2930,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_080.png"
+    },
+    {
+      "id": "patisserie_081",
+      "name": "瑪德蓮慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 49,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 34856,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_081",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2963,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_081.png"
+    },
+    {
+      "id": "patisserie_082",
+      "name": "瑪德蓮奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 49,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 35247,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_082",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2996,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_082.png"
+    },
+    {
+      "id": "patisserie_083",
+      "name": "瑪德蓮糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 49,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 35637,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_083",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3029,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_083.png"
+    },
+    {
+      "id": "patisserie_084",
+      "name": "瑪德蓮果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 50,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 36028,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_084",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3062,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_084.png"
+    },
+    {
+      "id": "patisserie_085",
+      "name": "瑪德蓮蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 50,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 36419,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_085",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3096,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_085.png"
+    },
+    {
+      "id": "patisserie_086",
+      "name": "瑪德蓮小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 50,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 36809,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_086",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3129,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_086.png"
+    },
+    {
+      "id": "patisserie_087",
+      "name": "瑪德蓮薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 51,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 37200,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_087",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3162,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_087.png"
+    },
+    {
+      "id": "patisserie_088",
+      "name": "瑪德蓮舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 51,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 37591,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_088",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3195,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_088.png"
+    },
+    {
+      "id": "patisserie_089",
+      "name": "瑪德蓮奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 51,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 37981,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_089",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3228,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_089.png"
+    },
+    {
+      "id": "patisserie_090",
+      "name": "瑪德蓮酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 52,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 38372,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_090",
+        "item_name": "瑪德蓮秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3262,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_090.png"
+    },
+    {
+      "id": "patisserie_091",
+      "name": "生乳捲慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 52,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 38763,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_091",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3295,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_091.png"
+    },
+    {
+      "id": "patisserie_092",
+      "name": "生乳捲奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 52,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 39153,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_092",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3328,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_092.png"
+    },
+    {
+      "id": "patisserie_093",
+      "name": "生乳捲糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 53,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 39544,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_093",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3361,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_093.png"
+    },
+    {
+      "id": "patisserie_094",
+      "name": "生乳捲果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 53,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 39935,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_094",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3394,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_094.png"
+    },
+    {
+      "id": "patisserie_095",
+      "name": "生乳捲蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 53,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 40326,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_095",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3428,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_095.png"
+    },
+    {
+      "id": "patisserie_096",
+      "name": "生乳捲小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 54,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 40716,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_096",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3461,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_096.png"
+    },
+    {
+      "id": "patisserie_097",
+      "name": "生乳捲薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 54,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 41107,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_097",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3494,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_097.png"
+    },
+    {
+      "id": "patisserie_098",
+      "name": "生乳捲舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 54,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 41498,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_098",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3527,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_098.png"
+    },
+    {
+      "id": "patisserie_099",
+      "name": "生乳捲奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 55,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 41888,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_099",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3560,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_099.png"
+    },
+    {
+      "id": "patisserie_100",
+      "name": "生乳捲酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 55,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 42279,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_100",
+        "item_name": "生乳捲秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3594,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_100.png"
+    },
+    {
+      "id": "patisserie_101",
+      "name": "栗子塔慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 55,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 42670,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_101",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3627,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_101.png"
+    },
+    {
+      "id": "patisserie_102",
+      "name": "栗子塔奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 56,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 43060,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_102",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3660,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_102.png"
+    },
+    {
+      "id": "patisserie_103",
+      "name": "栗子塔糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 56,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 43451,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_103",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3693,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_103.png"
+    },
+    {
+      "id": "patisserie_104",
+      "name": "栗子塔果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 56,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 43842,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_104",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3727,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_104.png"
+    },
+    {
+      "id": "patisserie_105",
+      "name": "栗子塔蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 57,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 44233,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_105",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3760,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_105.png"
+    },
+    {
+      "id": "patisserie_106",
+      "name": "栗子塔小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 57,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 44623,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_106",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3793,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_106.png"
+    },
+    {
+      "id": "patisserie_107",
+      "name": "栗子塔薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 57,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 45014,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_107",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3826,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_107.png"
+    },
+    {
+      "id": "patisserie_108",
+      "name": "栗子塔舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 58,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 45405,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_108",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3859,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_108.png"
+    },
+    {
+      "id": "patisserie_109",
+      "name": "栗子塔奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 58,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 45795,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_109",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3893,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_109.png"
+    },
+    {
+      "id": "patisserie_110",
+      "name": "栗子塔酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 58,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 46186,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_110",
+        "item_name": "栗子塔秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3926,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_110.png"
+    },
+    {
+      "id": "patisserie_111",
+      "name": "藍莓派慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 59,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 46577,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_111",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3959,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_111.png"
+    },
+    {
+      "id": "patisserie_112",
+      "name": "藍莓派奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 59,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 46967,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_112",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3992,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_112.png"
+    },
+    {
+      "id": "patisserie_113",
+      "name": "藍莓派糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 59,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 47358,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_113",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4025,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_113.png"
+    },
+    {
+      "id": "patisserie_114",
+      "name": "藍莓派果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 60,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 47749,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_114",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4059,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_114.png"
+    },
+    {
+      "id": "patisserie_115",
+      "name": "藍莓派蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 60,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 48140,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_115",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4092,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_115.png"
+    },
+    {
+      "id": "patisserie_116",
+      "name": "藍莓派小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 60,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 48530,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_116",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4125,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_116.png"
+    },
+    {
+      "id": "patisserie_117",
+      "name": "藍莓派薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 61,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 48921,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_117",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4158,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_117.png"
+    },
+    {
+      "id": "patisserie_118",
+      "name": "藍莓派舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 61,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 49312,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_118",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4192,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_118.png"
+    },
+    {
+      "id": "patisserie_119",
+      "name": "藍莓派奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 61,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 49702,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_119",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4225,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_119.png"
+    },
+    {
+      "id": "patisserie_120",
+      "name": "藍莓派酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 62,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 50093,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_120",
+        "item_name": "藍莓派秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4258,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_120.png"
+    },
+    {
+      "id": "patisserie_121",
+      "name": "玫瑰糖慕斯魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 62,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 50484,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_121",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4291,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_121.png"
+    },
+    {
+      "id": "patisserie_122",
+      "name": "玫瑰糖奶霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 62,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 50874,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_122",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4324,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_122.png"
+    },
+    {
+      "id": "patisserie_123",
+      "name": "玫瑰糖糖霜魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 63,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 51265,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_123",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4358,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_123.png"
+    },
+    {
+      "id": "patisserie_124",
+      "name": "玫瑰糖果凍魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 63,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 51656,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_124",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4391,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_124.png"
+    },
+    {
+      "id": "patisserie_125",
+      "name": "玫瑰糖蜜桃魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 63,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 52047,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_125",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4424,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_125.png"
+    },
+    {
+      "id": "patisserie_126",
+      "name": "玫瑰糖小圓魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 64,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 52437,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_126",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4457,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_126.png"
+    },
+    {
+      "id": "patisserie_127",
+      "name": "玫瑰糖薄紗魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 64,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 52828,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_127",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4490,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_127.png"
+    },
+    {
+      "id": "patisserie_128",
+      "name": "玫瑰糖舒芙魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 64,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 53219,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_128",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4524,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_128.png"
+    },
+    {
+      "id": "patisserie_129",
+      "name": "玫瑰糖奶泡魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 65,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 53609,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_129",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4557,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_129.png"
+    },
+    {
+      "id": "patisserie_130",
+      "name": "玫瑰糖酥皮魚",
+      "tier": 5,
+      "pavilion": "patisserie",
+      "unlock_level": 65,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 54000,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_patisserie_130",
+        "item_name": "玫瑰糖秘糖晶",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4590,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/patisserie_130.png"
+    }
+  ]
+}

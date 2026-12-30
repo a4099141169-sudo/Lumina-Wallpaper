@@ -1,0 +1,442 @@
+{
+  "pack_id": "v01_base_t1",
+  "pack_name": "T1 淺海入門系（v0.1 首發 15 種）",
+  "schema_version": 1,
+  "fish": [
+    {
+      "id": "t1_guppy_sun",
+      "name": "陽光古比魚",
+      "tier": 1,
+      "unlock_level": 1,
+      "body_template": "guppy_fan",
+      "scale": 1.0,
+      "palette": {
+        "primary": "#FFA55A",
+        "secondary": "#FF7552",
+        "fin": "#FFD49B",
+        "line": "#6E3524",
+        "highlight": "#FFF2DC",
+        "glow": "#FFCA7D"
+      },
+      "cost": { "shells": 80 },
+      "growth_food_needed": 4,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "pearl_silver_mini",
+        "item_name": "銀白小珍珠",
+        "base_cooldown_sec": 3600,
+        "base_value_shells": 45,
+        "exp_reward": 8,
+        "crown_pearl_chance": 0.08
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_guppy_sun.png"
+    },
+    {
+      "id": "t1_guppy_sakura",
+      "name": "櫻粉古比魚",
+      "tier": 1,
+      "unlock_level": 1,
+      "body_template": "guppy_fan",
+      "scale": 1.0,
+      "palette": {
+        "primary": "#F8A4C4",
+        "secondary": "#FFF0EA",
+        "fin": "#FFD2E5",
+        "line": "#7A3D58",
+        "highlight": "#FFF7FA",
+        "glow": "#FFC4DF"
+      },
+      "cost": { "shells": 90 },
+      "growth_food_needed": 4,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "pearl_sakura_dew",
+        "item_name": "晨露粉珠",
+        "base_cooldown_sec": 3900,
+        "base_value_shells": 52,
+        "exp_reward": 9,
+        "crown_pearl_chance": 0.09
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_guppy_sakura.png"
+    },
+    {
+      "id": "t1_guppy_azure",
+      "name": "蔚藍古比魚",
+      "tier": 1,
+      "unlock_level": 2,
+      "body_template": "guppy_fan",
+      "scale": 1.0,
+      "palette": {
+        "primary": "#6CC5F0",
+        "secondary": "#6FE0C5",
+        "fin": "#B7F0FA",
+        "line": "#284E68",
+        "highlight": "#EEF9FF",
+        "glow": "#90E6FF"
+      },
+      "cost": { "shells": 120 },
+      "growth_food_needed": 4,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "scale_azure_mist",
+        "item_name": "海沫微鱗",
+        "base_cooldown_sec": 4200,
+        "base_value_shells": 68,
+        "exp_reward": 10,
+        "crown_pearl_chance": 0.09
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_guppy_azure.png"
+    },
+    {
+      "id": "t1_neon_tetra",
+      "name": "霓虹藍燈魚",
+      "tier": 1,
+      "unlock_level": 2,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#4FD1E8",
+        "secondary": "#EC6F68",
+        "fin": "#C4F2FC",
+        "line": "#234966",
+        "highlight": "#EDFBFF",
+        "glow": "#78F0FF"
+      },
+      "cost": { "shells": 140 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "scale_neon_spark",
+        "item_name": "螢光微鱗",
+        "base_cooldown_sec": 4200,
+        "base_value_shells": 76,
+        "exp_reward": 11,
+        "crown_pearl_chance": 0.1
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_neon_tetra.png"
+    },
+    {
+      "id": "t1_cardinal_tetra",
+      "name": "紅蓮燈魚",
+      "tier": 1,
+      "unlock_level": 3,
+      "body_template": "tetra_sleek",
+      "scale": 0.94,
+      "palette": {
+        "primary": "#E95D66",
+        "secondary": "#92C8DF",
+        "fin": "#F9C4C8",
+        "line": "#6C2630",
+        "highlight": "#FFF0EE",
+        "glow": "#FF98A0"
+      },
+      "cost": { "shells": 180 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "shell_ruby_tiny",
+        "item_name": "紅玉碎貝",
+        "base_cooldown_sec": 4500,
+        "base_value_shells": 92,
+        "exp_reward": 12,
+        "crown_pearl_chance": 0.1
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_cardinal_tetra.png"
+    },
+    {
+      "id": "t1_sakura_tetra",
+      "name": "櫻花燈魚",
+      "tier": 1,
+      "unlock_level": 3,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD4E0",
+        "secondary": "#F29BB8",
+        "fin": "#FFECF2",
+        "line": "#7C455B",
+        "highlight": "#FFF8FA",
+        "glow": "#FFD0E2"
+      },
+      "cost": { "shells": 210 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 12,
+      "drop": {
+        "item_id": "dew_blossom",
+        "item_name": "花露晶滴",
+        "base_cooldown_sec": 4600,
+        "base_value_shells": 105,
+        "exp_reward": 13,
+        "crown_pearl_chance": 0.11
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_sakura_tetra.png"
+    },
+    {
+      "id": "t1_damselfish_gold",
+      "name": "金絲雀鯛",
+      "tier": 1,
+      "unlock_level": 4,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F9D86A",
+        "secondary": "#F2A84B",
+        "fin": "#FFF0B0",
+        "line": "#6E4B1E",
+        "highlight": "#FFFBE6",
+        "glow": "#FFE68C"
+      },
+      "cost": { "shells": 260 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 13,
+      "drop": {
+        "item_id": "shell_morning_dew",
+        "item_name": "晨露貝",
+        "base_cooldown_sec": 4800,
+        "base_value_shells": 128,
+        "exp_reward": 15,
+        "crown_pearl_chance": 0.11
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_damselfish_gold.png"
+    },
+    {
+      "id": "t1_damselfish_blue",
+      "name": "藍寶石雀鯛",
+      "tier": 1,
+      "unlock_level": 5,
+      "body_template": "damselfish_oval",
+      "scale": 1.05,
+      "palette": {
+        "primary": "#4A96DF",
+        "secondary": "#F8D966",
+        "fin": "#FFE38A",
+        "line": "#1E3E6C",
+        "highlight": "#E4F4FF",
+        "glow": "#82C4FF"
+      },
+      "cost": { "shells": 320 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 13,
+      "drop": {
+        "item_id": "pebble_sapphire",
+        "item_name": "碧藍海石",
+        "base_cooldown_sec": 5000,
+        "base_value_shells": 152,
+        "exp_reward": 16,
+        "crown_pearl_chance": 0.12
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_damselfish_blue.png"
+    },
+    {
+      "id": "t1_damselfish_lemon",
+      "name": "檸檬雀鯛",
+      "tier": 1,
+      "unlock_level": 5,
+      "body_template": "damselfish_oval",
+      "scale": 1.02,
+      "palette": {
+        "primary": "#F7EA78",
+        "secondary": "#FFF6DC",
+        "fin": "#FCF4B6",
+        "line": "#6C5B22",
+        "highlight": "#FFFFEE",
+        "glow": "#FFF09A"
+      },
+      "cost": { "shells": 360 },
+      "growth_food_needed": 5,
+      "crown_drops_needed": 13,
+      "drop": {
+        "item_id": "pearl_citrus",
+        "item_name": "檸光圓珠",
+        "base_cooldown_sec": 5200,
+        "base_value_shells": 168,
+        "exp_reward": 17,
+        "crown_pearl_chance": 0.12
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_damselfish_lemon.png"
+    },
+    {
+      "id": "t1_zebra_danio",
+      "name": "斑馬丹尼魚",
+      "tier": 1,
+      "unlock_level": 6,
+      "body_template": "danio_stripe",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E7EEF2",
+        "secondary": "#435A82",
+        "fin": "#D5E2EE",
+        "line": "#2D3C5C",
+        "highlight": "#FAFDFF",
+        "glow": "#B8D6F0"
+      },
+      "cost": { "shells": 440 },
+      "growth_food_needed": 6,
+      "crown_drops_needed": 14,
+      "drop": {
+        "item_id": "ribbon_silver_sand",
+        "item_name": "銀紋海砂",
+        "base_cooldown_sec": 5400,
+        "base_value_shells": 198,
+        "exp_reward": 19,
+        "crown_pearl_chance": 0.13
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_zebra_danio.png"
+    },
+    {
+      "id": "t1_pearl_molly",
+      "name": "珍珠瑪麗魚",
+      "tier": 1,
+      "unlock_level": 7,
+      "body_template": "molly_plump",
+      "scale": 1.08,
+      "palette": {
+        "primary": "#F6F0EC",
+        "secondary": "#F0D5DC",
+        "fin": "#FFF6F4",
+        "line": "#6C525C",
+        "highlight": "#FFFFFF",
+        "glow": "#FFE6EA"
+      },
+      "cost": { "shells": 540 },
+      "growth_food_needed": 6,
+      "crown_drops_needed": 14,
+      "drop": {
+        "item_id": "pearl_warm_cream",
+        "item_name": "暖玉奶珠",
+        "base_cooldown_sec": 5600,
+        "base_value_shells": 236,
+        "exp_reward": 21,
+        "crown_pearl_chance": 0.14
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_pearl_molly.png"
+    },
+    {
+      "id": "t1_goldfish_redwhite",
+      "name": "紅白小金魚",
+      "tier": 1,
+      "unlock_level": 8,
+      "body_template": "goldfish_veil",
+      "scale": 1.12,
+      "palette": {
+        "primary": "#E9694B",
+        "secondary": "#FFF5E8",
+        "fin": "#F9C4A6",
+        "line": "#6C2B20",
+        "highlight": "#FFF8F0",
+        "glow": "#FFA98C"
+      },
+      "cost": { "shells": 680 },
+      "growth_food_needed": 6,
+      "crown_drops_needed": 14,
+      "drop": {
+        "item_id": "coin_coral_blessing",
+        "item_name": "珊瑚福珠",
+        "base_cooldown_sec": 6000,
+        "base_value_shells": 290,
+        "exp_reward": 24,
+        "crown_pearl_chance": 0.15
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_goldfish_redwhite.png"
+    },
+    {
+      "id": "t1_goldfish_ink",
+      "name": "墨玉小金魚",
+      "tier": 1,
+      "unlock_level": 8,
+      "body_template": "goldfish_veil",
+      "scale": 1.12,
+      "palette": {
+        "primary": "#4A4754",
+        "secondary": "#D69E52",
+        "fin": "#7E6F78",
+        "line": "#2E2630",
+        "highlight": "#C6B6AE",
+        "glow": "#F0BA6B"
+      },
+      "cost": { "shells": 760 },
+      "growth_food_needed": 6,
+      "crown_drops_needed": 14,
+      "drop": {
+        "item_id": "bead_amber_ink",
+        "item_name": "墨珀圓玉",
+        "base_cooldown_sec": 6200,
+        "base_value_shells": 320,
+        "exp_reward": 26,
+        "crown_pearl_chance": 0.15
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_goldfish_ink.png"
+    },
+    {
+      "id": "t1_ryukin_orange",
+      "name": "橘白小琉金",
+      "tier": 1,
+      "unlock_level": 9,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F69148",
+        "secondary": "#FAF2E6",
+        "fin": "#FFD4A6",
+        "line": "#6C3B1C",
+        "highlight": "#FFF6EA",
+        "glow": "#FFC482"
+      },
+      "cost": { "shells": 920 },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "pearl_tangerine",
+        "item_name": "蜜柑琉珠",
+        "base_cooldown_sec": 6400,
+        "base_value_shells": 380,
+        "exp_reward": 29,
+        "crown_pearl_chance": 0.16
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_ryukin_orange.png"
+    },
+    {
+      "id": "t1_guppy_emerald",
+      "name": "翡翠孔雀魚",
+      "tier": 1,
+      "unlock_level": 10,
+      "body_template": "guppy_fan",
+      "scale": 1.06,
+      "palette": {
+        "primary": "#4FD2AE",
+        "secondary": "#28929C",
+        "fin": "#98F0DC",
+        "line": "#1D4C4E",
+        "highlight": "#E8FFF9",
+        "glow": "#78F5D8"
+      },
+      "cost": { "shells": 1150 },
+      "growth_food_needed": 7,
+      "crown_drops_needed": 15,
+      "drop": {
+        "item_id": "feather_emerald",
+        "item_name": "翡翠羽珠",
+        "base_cooldown_sec": 6600,
+        "base_value_shells": 460,
+        "exp_reward": 34,
+        "crown_pearl_chance": 0.18
+      },
+      "synergy_tank": "tank01_reef",
+      "asset_override": "assets/fish/t1_guppy_emerald.png"
+    }
+  ]
+}

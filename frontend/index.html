@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Lumina Wallpaper Tank</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-passthrough">
+  <canvas id="pixi-canvas"></canvas>
+
+  <!-- Interactive Mode: Top-left warm frosted aquarist status pill -->
+  <div id="status-hud" aria-label="飼養員狀態">
+    <div class="level-badge">
+      <span id="hud-level">Lv.1</span>
+    </div>
+    <div class="hud-exp-wrap">
+      <div class="hud-exp-top">
+        <span id="hud-title">初醒水手</span>
+        <span id="hud-exp-text">0/420</span>
+      </div>
+      <div class="hud-exp-track">
+        <div id="hud-exp-fill"></div>
+      </div>
+    </div>
+    <div class="hud-divider"></div>
+    <div class="hud-stat" title="海貝">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4.5c4.5 0 8 3 8 7.5 0 3.2-2.2 6-5.2 7L12 20l-2.8-1C6.2 18 4 15.2 4 12c0-4.5 3.5-7.5 8-7.5z" fill="#F8D298" stroke="#8C5B32" stroke-width="1.5" />
+        <path d="M12 6.5v11.5M8.5 8.5l2.5 9.5M15.5 8.5L13 18" stroke="#A67446" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+      </svg>
+      <span id="hud-shells">150</span>
+    </div>
+    <div class="hud-stat" title="珍珠">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" fill="#FFF3CA" stroke="#A87A32" stroke-width="1.5" />
+        <ellipse cx="9.6" cy="9.4" rx="2.4" ry="1.4" transform="rotate(-28 9.6 9.4)" fill="#FFFFFF" />
+      </svg>
+      <span id="hud-pearls">0</span>
+    </div>
+    <div class="hud-stat" title="水質潔淨度">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4.2c2.8 3.8 6 7.4 6 10.6a6 6 0 1 1-12 0c0-3.2 3.2-6.8 6-10.6z" fill="#98F0E8" stroke="#286E78" stroke-width="1.5" />
+      </svg>
+      <span id="hud-quality">100%</span>
+    </div>
+    <div class="hud-stat" title="深淵精華">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="12,3.5 18.5,11.5 12,20.5 5.5,11.5" fill="#B6E6FF" stroke="#4868A8" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="12,6.2 15.6,11.5 12,17.2 8.4,11.5" fill="#E8F8FF" opacity="0.72" />
+      </svg>
+      <span id="hud-essence">0</span>
+    </div>
+    <div id="hud-combo" class="hud-combo hidden" title="當前連擊 / 狀態">x1.0</div>
+  </div>
+
+  <!-- Interactive Mode: Bright Carnival Bubble-Cartoon Toolbar -->
+  <div id="top-bar-wrap" aria-label="頂部工具列">
+    <nav id="top-nav">
+      <button class="nav-btn nav-shop" type="button" data-tab="shop">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-fish-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE082"/><stop offset="45%" stop-color="#FF7F52"/><stop offset="100%" stop-color="#F2445C"/></linearGradient>
+            <linearGradient id="nic-fish-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFB86C"/><stop offset="100%" stop-color="#FF5272"/></linearGradient>
+          </defs>
+          <g class="ic-body">
+            <g class="ic-tail"><path d="M16.2 12L21.5 7.4c.7-.6 1.6-.1 1.4.8l-.8 3.8.8 3.8c.2.9-.7 1.4-1.4.8z" fill="url(#nic-fish-t)" stroke="#8C2232" stroke-width="1.5" stroke-linejoin="round"/></g>
+            <ellipse cx="10.4" cy="12" rx="7.6" ry="5.6" fill="url(#nic-fish-b)" stroke="#8C2232" stroke-width="1.6"/>
+            <path d="M9.6 6.8c-1 2.2-1 8.2 0 10.4" fill="none" stroke="#FFFDF6" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M5.4 8.6c2.2-1.8 5.2-2.2 7.8-.9" fill="none" stroke="#FFFDF8" stroke-width="1.3" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="6.2" cy="11.2" r="2.2" fill="#FFFDF8" stroke="#8C2232" stroke-width="1"/>
+            <circle cx="5.7" cy="11.2" r="1.1" fill="#3E2A38"/><circle cx="5.3" cy="10.7" r="0.45" fill="#FFFFFF"/>
+            <ellipse cx="7.4" cy="13.8" rx="1.4" ry="0.8" fill="#FF9AA8" opacity="0.8"/>
+          </g>
+        </svg>
+        <span>商店</span>
+      </button>
+      <button class="nav-btn nav-pets" type="button" data-tab="pets">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="nic-snail-s" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFE88A"/><stop offset="55%" stop-color="#FF9636"/><stop offset="100%" stop-color="#DE501E"/></radialGradient>
+            <linearGradient id="nic-snail-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF5D4"/><stop offset="100%" stop-color="#FFCC8A"/></linearGradient>
+          </defs>
+          <g class="ic-feelers">
+            <path d="M18 11.8l1.6-4.2M15.8 11.6l.6-4.4" stroke="#8F3C14" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="19.6" cy="7.1" r="1.7" fill="#FFFDF6" stroke="#8F3C14" stroke-width="1.2"/><circle cx="19.9" cy="7.1" r="0.7" fill="#3E2F2C"/>
+            <circle cx="16.4" cy="6.8" r="1.6" fill="#FFFDF6" stroke="#8F3C14" stroke-width="1.2"/><circle cx="16.7" cy="6.8" r="0.65" fill="#3E2F2C"/>
+          </g>
+          <path d="M3.2 17.8c0-2 2.2-3 5.2-3h8.4c2.4 0 3.8-1.4 3.4-2.8-.2-.7-1.1-.8-1.8-.4l-1.4 1c-1.8 1.2-3.4 1.6-5.6 1.6H7.2c-2.6 0-4 1.4-4 3.6z" fill="url(#nic-snail-b)" stroke="#8F3C14" stroke-width="1.5" stroke-linejoin="round"/>
+          <g class="ic-shell">
+            <circle cx="9.6" cy="11.8" r="5.6" fill="url(#nic-snail-s)" stroke="#8F3C14" stroke-width="1.6"/>
+            <path d="M9.6 8.6a3.2 3.2 0 1 1-3 3.2 1.8 1.8 0 0 1 1.8-1.8" fill="none" stroke="#FFF4C2" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="7.4" cy="8.7" rx="1.6" ry="0.9" transform="rotate(-25 7.4 8.7)" fill="#FFFFFF" opacity="0.9"/>
+          </g>
+        </svg>
+        <span>寵物</span>
+      </button>
+      <button class="nav-btn nav-orders" type="button" data-tab="orders">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-ord-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF5A8"/><stop offset="100%" stop-color="#FFC438"/></linearGradient>
+          </defs>
+          <g class="ic-board">
+            <rect x="4.5" y="4.8" width="15" height="16.4" rx="3.4" fill="url(#nic-ord-b)" stroke="#9A5B06" stroke-width="1.6"/>
+            <rect x="7" y="7.6" width="10" height="11" rx="1.8" fill="#FFFDF6"/>
+            <rect x="8.6" y="2.8" width="6.8" height="3.6" rx="1.6" fill="#FF7B54" stroke="#9A5B06" stroke-width="1.4"/>
+            <path d="M9 11.4l1.5 1.5 3-3" fill="none" stroke="#22C46B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 15.6h5.8" stroke="#FFA838" stroke-width="1.9" stroke-linecap="round"/>
+          </g>
+          <path class="ic-spark" d="M19.5 3.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#FFF6B8" stroke="#B87410" stroke-width="0.6"/>
+        </svg>
+        <span>訂單</span>
+      </button>
+      <button class="nav-btn nav-decor" type="button" data-tab="decor">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-leaf-1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#1E9E46"/><stop offset="100%" stop-color="#A8F552"/></linearGradient>
+            <linearGradient id="nic-leaf-2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#15A872"/><stop offset="100%" stop-color="#7AF5C8"/></linearGradient>
+          </defs>
+          <g class="ic-leaf-l"><path d="M11 20C5.4 18.2 3.2 12.2 6.8 6.4c3 2.6 4.8 7.8 4.2 13.6z" fill="url(#nic-leaf-1)" stroke="#1E6B24" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.2 9.4c1.2 2.4 2.1 5.4 2.2 7.6" fill="none" stroke="#ECFFC2" stroke-width="1.2" stroke-linecap="round" opacity="0.82"/></g>
+          <g class="ic-leaf-r"><path d="M13 20c5.6-1.8 7.8-7.8 4.2-13.6-3 2.6-4.8 7.8-4.2 13.6z" fill="url(#nic-leaf-2)" stroke="#13694C" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.8 9.4c-1.2 2.4-2.1 5.4-2.2 7.6" fill="none" stroke="#D8FFF0" stroke-width="1.2" stroke-linecap="round" opacity="0.82"/></g>
+          <circle cx="12" cy="11.2" r="3.4" fill="#FF79B0" stroke="#9A2258" stroke-width="1.4"/>
+          <ellipse cx="10.9" cy="10" rx="1.1" ry="0.65" transform="rotate(-30 10.9 10)" fill="#FFFFFF" opacity="0.9"/>
+          <path d="M6.4 20h11.2" stroke="#9C6A36" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>裝飾</span>
+      </button>
+      <button class="nav-btn nav-tanks" type="button" data-tab="tanks">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-tank-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#88FAFF"/><stop offset="100%" stop-color="#149CE8"/></linearGradient>
+          </defs>
+          <rect x="2.8" y="5" width="18.4" height="14.2" rx="4" fill="#C4FCFF" stroke="#0C6282" stroke-width="1.7"/>
+          <g class="ic-wave">
+            <path d="M4.2 11.4c2.4-1.6 4.4 1.6 7.8 0s5.4-1.4 7.8 0v5.2a2.2 2.2 0 0 1-2.2 2.2H6.4a2.2 2.2 0 0 1-2.2-2.2z" fill="url(#nic-tank-w)"/>
+          </g>
+          <path d="M5.6 7.8h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.88"/>
+          <circle class="ic-bub" cx="8.6" cy="14.8" r="1.4" fill="#FFFFFF" opacity="0.92"/>
+          <circle class="ic-bub ic-d1" cx="15.2" cy="13.8" r="1.1" fill="#E8FFFF" opacity="0.92"/>
+          <circle cx="12.2" cy="15.8" r="1.7" fill="#FF9256" stroke="#983B0A" stroke-width="0.9"/>
+        </svg>
+        <span>水箱</span>
+      </button>
+      <button class="nav-btn nav-fusion" type="button" data-tab="fusion">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-pot-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF86E8"/><stop offset="50%" stop-color="#A855FF"/><stop offset="100%" stop-color="#5E64FF"/></linearGradient>
+          </defs>
+          <g class="ic-flask">
+            <path d="M9.4 4.2h5.2v4.6l5 8.6a2.8 2.8 0 0 1-2.4 4.2H6.8a2.8 2.8 0 0 1-2.4-4.2l5-8.6z" fill="#F6EEFF" stroke="#5A1C88" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M7.6 12.8h8.8l2.5 4.4a1.6 1.6 0 0 1-1.4 2.4H6.5a1.6 1.6 0 0 1-1.4-2.4z" fill="url(#nic-pot-l)"/>
+            <rect x="8.2" y="2.6" width="7.6" height="2.6" rx="1.3" fill="#FF73B8" stroke="#5A1C88" stroke-width="1.3"/>
+            <ellipse cx="9.6" cy="15.4" rx="1.4" ry="0.8" fill="#FFFFFF" opacity="0.72"/>
+          </g>
+          <circle class="ic-bub" cx="10.4" cy="9.6" r="1.4" fill="#FFD6F6" stroke="#5A1C88" stroke-width="0.9"/>
+          <circle class="ic-bub ic-d1" cx="13.8" cy="7.6" r="1.1" fill="#A6FAFF" stroke="#5A1C88" stroke-width="0.8"/>
+        </svg>
+        <span>融合</span>
+      </button>
+      <button class="nav-btn nav-codex" type="button" data-tab="codex">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-book-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#80CEFF"/><stop offset="100%" stop-color="#2276F0"/></linearGradient>
+          </defs>
+          <g class="ic-book">
+            <rect x="4.2" y="3.2" width="15.6" height="17.6" rx="3.2" fill="url(#nic-book-c)" stroke="#12428C" stroke-width="1.6"/>
+            <rect x="7.6" y="3.2" width="12.2" height="14" rx="2.4" fill="#5CB2FF" stroke="#12428C" stroke-width="1.2"/>
+            <path d="M5.4 17.8h13.2a1.4 1.4 0 0 1 0 2.8H6.8a1.4 1.4 0 0 1-1.4-2.8z" fill="#FFF8E6" stroke="#12428C" stroke-width="1.2"/>
+            <path d="M14.8 3.4v4.4l1.4-1 1.4 1V3.4z" fill="#FF5A78" stroke="#9A203A" stroke-width="0.9"/>
+          </g>
+          <path class="ic-star" d="M12.6 7.8l.85 1.8 1.95.22-1.45 1.32.38 1.92-1.73-.96-1.73.96.38-1.92-1.45-1.32 1.95-.22z" fill="#FFE666" stroke="#9A6100" stroke-width="0.9" stroke-linejoin="round"/>
+        </svg>
+        <span>圖鑑</span>
+      </button>
+      <button class="nav-btn nav-talents" type="button" data-tab="talents">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="nic-star-g" cx="40%" cy="32%" r="72%"><stop offset="0%" stop-color="#FFFBE0"/><stop offset="45%" stop-color="#FFD82E"/><stop offset="100%" stop-color="#F59018"/></radialGradient>
+          </defs>
+          <g class="ic-star">
+            <path d="M12 2.8l2.75 5.75 6.32.84-4.62 4.4 1.16 6.26L12 17.04l-5.61 3.01 1.16-6.26-4.62-4.4 6.32-.84z" fill="url(#nic-star-g)" stroke="#9A5B06" stroke-width="1.6" stroke-linejoin="round"/>
+            <ellipse cx="10.4" cy="9.2" rx="1.9" ry="1" transform="rotate(-25 10.4 9.2)" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+          <circle class="ic-spark" cx="19.6" cy="5.2" r="1.4" fill="#FFF6B8"/>
+          <circle class="ic-spark ic-d1" cx="4.6" cy="18.2" r="1.2" fill="#9CF8EC"/>
+        </svg>
+        <span>天賦</span>
+      </button>
+      <button class="nav-btn nav-stats" type="button" data-tab="stats">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <rect class="ic-bar ic-bar-1" x="3.8" y="11" width="4.4" height="9.2" rx="2.2" fill="#FF6698" stroke="#8F1650" stroke-width="1.4"/>
+          <rect class="ic-bar ic-bar-2" x="9.8" y="4.2" width="4.4" height="16" rx="2.2" fill="#FFD633" stroke="#9A6100" stroke-width="1.4"/>
+          <rect class="ic-bar ic-bar-3" x="15.8" y="7.8" width="4.4" height="12.4" rx="2.2" fill="#2EE898" stroke="#08694B" stroke-width="1.4"/>
+          <path d="M2.6 20.6h18.8" stroke="#4E4276" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>統計</span>
+      </button>
+      <button class="nav-btn nav-settings" type="button" data-tab="settings">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-gear-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A89EFF"/><stop offset="100%" stop-color="#5E56F2"/></linearGradient>
+          </defs>
+          <g class="ic-gear">
+            <path d="M10.2 3.2h3.6l.6 2.5a6.8 6.8 0 0 1 1.7.7l2.2-1.3 2.5 2.5-1.3 2.2c.3.5.5 1.1.7 1.7l2.5.6v3.6l-2.5.6a6.8 6.8 0 0 1-.7 1.7l1.3 2.2-2.5 2.5-2.2-1.3a6.8 6.8 0 0 1-1.7.7l-.6 2.5h-3.6l-.6-2.5a6.8 6.8 0 0 1-1.7-.7l-2.2 1.3-2.5-2.5 1.3-2.2a6.8 6.8 0 0 1-.7-1.7l-2.5-.6v-3.6l2.5-.6c.2-.6.4-1.2.7-1.7L3.2 7.6l2.5-2.5 2.2 1.3c.5-.3 1.1-.5 1.7-.7z" fill="url(#nic-gear-g)" stroke="#2C2388" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3.6" fill="#FFE680" stroke="#2C2388" stroke-width="1.4"/>
+            <circle cx="11" cy="10.9" r="1" fill="#FFFFFF" opacity="0.9"/>
+          </g>
+        </svg>
+        <span>設定</span>
+      </button>
+      <div class="nav-sep"></div>
+      <button id="btn-decor-mode" class="nav-btn nav-decor-mode" type="button" title="進入自由造景模式（拖曳／翻轉／縮放裝飾）">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-pal-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE0EC"/><stop offset="100%" stop-color="#FFA0C6"/></linearGradient>
+          </defs>
+          <path d="M12 3.2a8.8 8.8 0 0 0-1.6 17.5c1.8.3 2.8-.9 2.4-2.2-.3-1 .3-2.1 1.4-2.1h2.4a4.2 4.2 0 0 0 4.2-4.2C20.8 7 16.9 3.2 12 3.2z" fill="url(#nic-pal-g)" stroke="#8F165E" stroke-width="1.5"/>
+          <circle cx="8.2" cy="10.4" r="1.8" fill="#FF4B66"/>
+          <circle cx="11.6" cy="7.2" r="1.7" fill="#FFD230"/>
+          <circle cx="15.8" cy="8.4" r="1.7" fill="#2EE898"/>
+          <circle cx="7.4" cy="14.8" r="1.6" fill="#32A8FF"/>
+          <g class="ic-brush">
+            <path d="M13.6 12.6l5.6-7.6 1.8 1.3-5.6 7.6z" fill="#FFB852" stroke="#8C4214" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M13.6 12.6l-1.9 2.6c1.2.4 2.4-.3 2.9-1.4z" fill="#8D4AFF" stroke="#4D1C8C" stroke-width="1"/>
+          </g>
+        </svg>
+        <span>造景</span>
+      </button>
+      <button id="btn-collect-all" class="nav-btn nav-collect" type="button" title="一鍵收成全缸寶物">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="nic-prl-g" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#FFF0AE"/><stop offset="100%" stop-color="#FFBB52"/></radialGradient>
+          </defs>
+          <path d="M4.2 14.2C3.6 8.4 7.6 4.4 12 4.4s8.4 4 7.8 9.8c-.4 3.4-3.6 5.6-7.8 5.6s-7.4-2.2-7.8-5.6z" fill="#FFB2B8" stroke="#9A3648" stroke-width="1.5"/>
+          <path d="M7 18.2l5 1.8 5-1.8" fill="none" stroke="#9A3648" stroke-width="1.4" stroke-linecap="round"/>
+          <g class="ic-pearl">
+            <circle cx="12" cy="12.6" r="4.6" fill="url(#nic-prl-g)" stroke="#A66A1E" stroke-width="1.4"/>
+            <ellipse cx="10.4" cy="10.8" rx="1.6" ry="0.9" transform="rotate(-25 10.4 10.8)" fill="#FFFFFF" opacity="0.95"/>
+          </g>
+          <circle class="ic-spark" cx="18.6" cy="6.2" r="1.3" fill="#FFF8C4"/>
+        </svg>
+        <span>收成</span>
+        <span id="collect-all-badge" class="nav-count-badge hidden">0</span>
+      </button>
+      <button id="btn-snapshot" class="nav-btn nav-snapshot" type="button" title="拍攝純淨桌布截圖">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="ic-cam">
+            <path d="M3.2 9.4a2.8 2.8 0 0 1 2.8-2.8h1.8l1.2-2.2a1.4 1.4 0 0 1 1.2-.8h3.6a1.4 1.4 0 0 1 1.2.8l1.2 2.2H18a2.8 2.8 0 0 1 2.8 2.8v7.8a2.8 2.8 0 0 1-2.8 2.8H6a2.8 2.8 0 0 1-2.8-2.8z" fill="#4AE8B6" stroke="#08694B" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="12" cy="13.2" r="4.2" fill="#FFFDF6" stroke="#08694B" stroke-width="1.5"/>
+            <circle cx="12" cy="13.2" r="2.5" fill="#2CA8FF"/>
+            <circle cx="11.1" cy="12.2" r="0.9" fill="#FFFFFF"/>
+            <circle cx="17.2" cy="9.6" r="1.2" fill="#FF6E62"/>
+          </g>
+          <circle class="ic-flash" cx="18.6" cy="5.8" r="2.6" fill="#FFF8BE" opacity="0"/>
+        </svg>
+        <span>拍照</span>
+      </button>
+      <button id="btn-clean-algae" class="nav-btn nav-clean" type="button" title="清潔缸壁青苔">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="ic-b1">
+            <circle cx="9.2" cy="13.6" r="5" fill="#7BF5FF" stroke="#0C6578" stroke-width="1.5"/>
+            <ellipse cx="7.4" cy="11.8" rx="1.6" ry="0.9" transform="rotate(-30 7.4 11.8)" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+          <g class="ic-b2">
+            <circle cx="16.4" cy="8.2" r="3.6" fill="#C4B0FF" stroke="#4D2E96" stroke-width="1.4"/>
+            <ellipse cx="15.2" cy="6.8" rx="1.1" ry="0.6" transform="rotate(-30 15.2 6.8)" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+          <g class="ic-b3">
+            <circle cx="16.8" cy="16.8" r="2.8" fill="#8CFFD0" stroke="#0C6B4B" stroke-width="1.3"/>
+            <circle cx="15.8" cy="15.8" r="0.8" fill="#FFFFFF" opacity="0.92"/>
+          </g>
+        </svg>
+        <span>淨化</span>
+      </button>
+      <button id="btn-lock-mode" class="nav-btn nav-lock" type="button" title="鎖定回穿透模式 (Alt+H)">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="nic-lck-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE87C"/><stop offset="100%" stop-color="#FFA62E"/></linearGradient>
+          </defs>
+          <g class="ic-shackle">
+            <path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3" fill="none" stroke="#52C8FF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3" fill="none" stroke="#134A91" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+          </g>
+          <g class="ic-lockbody">
+            <rect x="5" y="10.2" width="14" height="10.4" rx="3.4" fill="url(#nic-lck-g)" stroke="#984B0A" stroke-width="1.6"/>
+            <ellipse cx="8.6" cy="12.6" rx="2.2" ry="0.9" fill="#FFFFFF" opacity="0.72"/>
+            <path d="M12 17.6c-1.8-1.2-2.2-2.6-1.2-3.4.5-.4 1-.2 1.2.2.2-.4.7-.6 1.2-.2 1 .8.6 2.2-1.2 3.4z" fill="#FF588A"/>
+          </g>
+        </svg>
+        <span>穿透</span>
+      </button>
+    </nav>
+
+    <div id="drawer-panel" class="hidden" aria-live="polite">
+      <div id="drawer-header">
+        <span id="drawer-title">商店</span>
+        <div class="drawer-header-right">
+          <span id="drawer-meta"></span>
+          <button id="drawer-close-btn" type="button" aria-label="關閉面板" title="關閉面板 (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="drawer-toolbar" class="hidden"></div>
+      <div id="drawer-body">
+        <div id="drawer-custom" class="hidden"></div>
+        <div id="drawer-grid"></div>
+        <div id="settings-panel" class="hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Mode: Floating Fish Inspector Card (auto-hidden on Alt+H) -->
+  <aside id="fish-inspector" class="hidden" aria-label="魚隻個人檔案">
+    <button id="inspector-close" type="button" aria-label="關閉檔案卡">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+    <div class="inspector-head">
+      <div class="inspector-thumb-wrap">
+        <img id="inspector-img" alt="" />
+      </div>
+      <div class="inspector-title-col">
+        <div class="inspector-name-row">
+          <span id="inspector-name">-</span>
+          <button id="inspector-edit-btn" type="button" title="編輯暱稱">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5L15.8 5.7a1.8 1.8 0 0 1 2.5 2.5L6.5 20H4v-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div id="inspector-nick-form" class="hidden">
+          <input id="inspector-nick-input" type="text" maxlength="16" placeholder="輸入自訂暱稱..." />
+          <button id="inspector-nick-save" type="button">儲存</button>
+        </div>
+        <div class="inspector-badges">
+          <span id="inspector-species" class="insp-tag muted">-</span>
+          <span id="inspector-tier" class="insp-tag tier">T1</span>
+          <span id="inspector-stage" class="insp-tag stage">幼魚</span>
+          <span id="inspector-variant" class="insp-tag variant hidden">流光</span>
+          <span id="inspector-stars" class="insp-tag stars hidden"></span>
+        </div>
+      </div>
+    </div>
+    <div id="inspector-adopted" class="inspector-subline">-</div>
+    <div id="inspector-drop-info" class="inspector-drop-line">-</div>
+    <div class="inspector-section">
+      <div class="insp-row-head">
+        <span id="inspector-growth-label">成長進度</span>
+        <span id="inspector-growth-val">0 / 4</span>
+      </div>
+      <div class="insp-bar-track"><div id="inspector-growth-fill"></div></div>
+    </div>
+    <div class="inspector-kv-grid">
+      <div class="insp-kv">
+        <span class="insp-k">進食狀態</span>
+        <span id="inspector-feed-status" class="insp-v ok">可餵食</span>
+      </div>
+      <div class="insp-kv">
+        <span class="insp-k">下次產出</span>
+        <span id="inspector-drop-timer" class="insp-v mono">成長中</span>
+      </div>
+    </div>
+    <div class="inspector-section insp-history">
+      <div class="insp-hist-title">累計陪伴貢獻履歷</div>
+      <div class="insp-hist-grid">
+        <div class="insp-hist-cell">
+          <span class="insp-k">累計進食</span>
+          <span id="inspector-total-feeds" class="insp-v mono">0 次</span>
+        </div>
+        <div class="insp-hist-cell">
+          <span class="insp-k">累計產出</span>
+          <span id="inspector-total-drops" class="insp-v mono">0 次</span>
+        </div>
+        <div class="insp-hist-cell">
+          <span class="insp-k">累計海貝幣</span>
+          <span id="inspector-total-shells" class="insp-v gold mono">0</span>
+        </div>
+        <div class="insp-hist-cell">
+          <span class="insp-k">累計珍珠</span>
+          <span id="inspector-total-pearls" class="insp-v pearl mono">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="inspector-actions">
+      <button id="inspector-feed-btn" type="button" class="card-btn">手動投餵</button>
+      <button id="inspector-spring-btn" type="button" class="card-btn secondary hidden">發條加速</button>
+      <button id="inspector-ascend-btn" type="button" class="card-btn secondary hidden">星輝昇華</button>
+      <button id="inspector-evolve-btn" type="button" class="card-btn secondary hidden">分支進化</button>
+      <button id="inspector-sell-btn" type="button" class="card-btn danger">販售魚隻</button>
+      <button id="inspector-release-btn" type="button" class="card-btn danger hidden">放歸大海</button>
+    </div>
+    <div id="inspector-transfer-row" class="insp-transfer-row hidden">
+      <select id="inspector-transfer-select"></select>
+      <button id="inspector-transfer-btn" type="button" class="card-btn secondary">移動水箱</button>
+    </div>
+    <div id="inspector-evolve-list" class="insp-evolve-list hidden"></div>
+  </aside>
+
+  <!-- Interactive Mode: Dismissible Offline Settlement Summary -->
+  <div id="offline-modal" class="hidden" role="dialog" aria-label="離線收益總覽">
+    <div class="offline-card">
+      <div class="offline-title">歡迎回到微光深海</div>
+      <div id="offline-body" class="offline-body"></div>
+      <button id="offline-dismiss" type="button" class="card-btn">收下並關閉</button>
+    </div>
+  </div>
+
+  <!-- Interactive Decor Mode Banner & Selected Instance Action Bar -->
+  <div id="decor-mode-banner" class="hidden" role="status" aria-live="polite">
+    <span>自由造景模式已開啟：拖曳中景／前景裝飾品自由擺放（點裝飾分頁可重複購買多件）</span>
+    <button id="btn-decor-exit" type="button" class="card-btn">完成造景</button>
+  </div>
+
+  <div id="decor-action-bar" class="hidden" aria-label="已選取裝飾操作">
+    <span id="decor-sel-name" class="decor-sel-name">裝飾品</span>
+    <span id="decor-sel-scale" class="decor-sel-scale">100%</span>
+    <button id="decor-act-flip" type="button" class="card-btn secondary">水平翻轉</button>
+    <button id="decor-act-smaller" type="button" class="card-btn secondary">縮小</button>
+    <button id="decor-act-larger" type="button" class="card-btn secondary">放大</button>
+    <button id="decor-act-dup" type="button" class="card-btn">再放一件</button>
+    <button id="decor-act-remove" type="button" class="card-btn danger">收回</button>
+  </div>
+
+  <!-- Optional Minimal Desktop Clock Widget (visible in both modes when enabled) -->
+  <div id="desktop-clock" class="hidden" aria-hidden="true">
+    <div id="clock-time">00:00</div>
+    <div id="clock-date">2026/12/29</div>
+  </div>
+
+  <!-- Minimal Translucent Combo Floating Badge (visible in BOTH passthrough & interactive modes) -->
+  <div id="desktop-combo" class="hidden" aria-hidden="true">
+    <div class="dcombo-meta-row">
+      <span id="dcombo-tier">海沫青</span>
+    </div>
+    <div class="dcombo-top">
+      <span id="dcombo-value" class="dcombo-digits"></span>
+      <span id="dcombo-suffix" class="dcombo-suffix">×</span>
+    </div>
+    <div class="dcombo-track">
+      <div id="dcombo-fill"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Mode: Pet Upgrade Preview Hover Tooltip -->
+  <div id="pet-upgrade-tooltip" class="hidden" role="tooltip" aria-live="polite"></div>
+
+  <!-- Interactive Mode: Fusion/Order Missing Ingredient Source-Fish Tooltip -->
+  <div id="item-source-tooltip" class="hidden" role="tooltip" aria-live="polite"></div>
+
+  <!-- Interactive Mode: Center-bottom brief notification -->
+  <div id="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- BOTH Modes: Bottom-right 2-second Alt+H capsule toast -->
+  <div id="mode-toast" role="status" aria-live="polite">
+    <svg id="mode-icon-lock" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="10.5" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.9" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </svg>
+    <svg id="mode-icon-hand" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9.5 13V5.8a1.4 1.4 0 0 1 2.8 0V11m0-3.2a1.4 1.4 0 0 1 2.8 0V11m0-1.6a1.4 1.4 0 0 1 2.8 0v4.8c0 3.3-2.2 5.6-5.6 5.6h-1c-2.2 0-3.8-1.1-5-3L4.7 14a1.4 1.4 0 0 1 2.1-1.8l2.7 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="mode-toast-text">桌布穿透模式 (Alt+H 切換互動)</span>
+  </div>
+
+  <script src="vendor/pixi.min.js"></script>
+  <script src="audio_synth.js"></script>
+  <script src="fish_dna_renderer.js"></script>
+  <script src="pixi_mesh_animator.js"></script>
+  <script src="particles.js"></script>
+  <script src="aquascape.js"></script>
+  <script src="renderer.js"></script>
+  <script src="ui_overlay.js"></script>
+</body>
+</html>

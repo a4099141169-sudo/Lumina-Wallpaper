@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_steampunk_clockwork",
+  "pack_name": "蒸汽龐克齒輪包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "steampunk_001",
+      "name": "黃銅領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 30,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 1760,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_001",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 150,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_001.png"
+    },
+    {
+      "id": "steampunk_002",
+      "name": "黃銅機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 30,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 1951,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_002",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 166,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_002.png"
+    },
+    {
+      "id": "steampunk_003",
+      "name": "黃銅巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 31,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2142,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_003",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 182,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_003.png"
+    },
+    {
+      "id": "steampunk_004",
+      "name": "黃銅蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 31,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2333,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_004",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 198,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_004.png"
+    },
+    {
+      "id": "steampunk_005",
+      "name": "黃銅鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 31,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 2524,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_005",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 215,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_005.png"
+    },
+    {
+      "id": "steampunk_006",
+      "name": "黃銅汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 32,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 2715,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_006",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 231,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_006.png"
+    },
+    {
+      "id": "steampunk_007",
+      "name": "黃銅潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 32,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 2906,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_007",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 247,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_007.png"
+    },
+    {
+      "id": "steampunk_008",
+      "name": "黃銅棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 33,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3097,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_008",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 263,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_008.png"
+    },
+    {
+      "id": "steampunk_009",
+      "name": "黃銅守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 33,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 3288,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_009",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 279,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_009.png"
+    },
+    {
+      "id": "steampunk_010",
+      "name": "黃銅星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 33,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3479,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_010",
+        "item_name": "黃銅齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 296,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_010.png"
+    },
+    {
+      "id": "steampunk_011",
+      "name": "發條領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 34,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 3670,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_011",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 312,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_011.png"
+    },
+    {
+      "id": "steampunk_012",
+      "name": "發條機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 34,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3861,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_012",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 328,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_012.png"
+    },
+    {
+      "id": "steampunk_013",
+      "name": "發條巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 34,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 4052,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_013",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 344,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_013.png"
+    },
+    {
+      "id": "steampunk_014",
+      "name": "發條蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 35,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 4243,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_014",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 361,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_014.png"
+    },
+    {
+      "id": "steampunk_015",
+      "name": "發條鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 35,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 4434,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_015",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 377,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_015.png"
+    },
+    {
+      "id": "steampunk_016",
+      "name": "發條汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 36,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4625,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_016",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 393,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_016.png"
+    },
+    {
+      "id": "steampunk_017",
+      "name": "發條潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 36,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4816,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_017",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 409,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_017.png"
+    },
+    {
+      "id": "steampunk_018",
+      "name": "發條棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 36,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 5007,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_018",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 426,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_018.png"
+    },
+    {
+      "id": "steampunk_019",
+      "name": "發條守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 37,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 5198,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_019",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 442,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_019.png"
+    },
+    {
+      "id": "steampunk_020",
+      "name": "發條星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 37,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5389,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_020",
+        "item_name": "發條齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 458,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_020.png"
+    },
+    {
+      "id": "steampunk_021",
+      "name": "星盤領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 37,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5580,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_021",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 474,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_021.png"
+    },
+    {
+      "id": "steampunk_022",
+      "name": "星盤機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 38,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5771,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_022",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 491,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_022.png"
+    },
+    {
+      "id": "steampunk_023",
+      "name": "星盤巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 38,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5962,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_023",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 507,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_023.png"
+    },
+    {
+      "id": "steampunk_024",
+      "name": "星盤蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 39,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 6153,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_024",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 523,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_024.png"
+    },
+    {
+      "id": "steampunk_025",
+      "name": "星盤鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 39,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 6344,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_025",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 539,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_025.png"
+    },
+    {
+      "id": "steampunk_026",
+      "name": "星盤汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 39,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 6535,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_026",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 555,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_026.png"
+    },
+    {
+      "id": "steampunk_027",
+      "name": "星盤潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 40,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 6726,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_027",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 572,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_027.png"
+    },
+    {
+      "id": "steampunk_028",
+      "name": "星盤棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 40,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 6917,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_028",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 588,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_028.png"
+    },
+    {
+      "id": "steampunk_029",
+      "name": "星盤守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 40,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 7108,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_029",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 604,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_029.png"
+    },
+    {
+      "id": "steampunk_030",
+      "name": "星盤星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 41,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 7299,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_030",
+        "item_name": "星盤齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 620,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_030.png"
+    },
+    {
+      "id": "steampunk_031",
+      "name": "齒輪領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 41,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 7490,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_031",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 637,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_031.png"
+    },
+    {
+      "id": "steampunk_032",
+      "name": "齒輪機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 42,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 7681,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_032",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 653,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_032.png"
+    },
+    {
+      "id": "steampunk_033",
+      "name": "齒輪巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 42,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 7872,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_033",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 669,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_033.png"
+    },
+    {
+      "id": "steampunk_034",
+      "name": "齒輪蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 42,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 8063,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_034",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 685,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_034.png"
+    },
+    {
+      "id": "steampunk_035",
+      "name": "齒輪鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 43,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 8254,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_035",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 702,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_035.png"
+    },
+    {
+      "id": "steampunk_036",
+      "name": "齒輪汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 43,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 8445,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_036",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 718,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_036.png"
+    },
+    {
+      "id": "steampunk_037",
+      "name": "齒輪潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 43,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 8636,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_037",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 734,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_037.png"
+    },
+    {
+      "id": "steampunk_038",
+      "name": "齒輪棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 44,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 8827,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_038",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 750,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_038.png"
+    },
+    {
+      "id": "steampunk_039",
+      "name": "齒輪守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 44,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 9018,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_039",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 767,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_039.png"
+    },
+    {
+      "id": "steampunk_040",
+      "name": "齒輪星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 45,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 9209,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_040",
+        "item_name": "齒輪齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 783,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_040.png"
+    },
+    {
+      "id": "steampunk_041",
+      "name": "指南針領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 45,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 9400,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_041",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 799,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_041.png"
+    },
+    {
+      "id": "steampunk_042",
+      "name": "指南針機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 45,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 9591,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_042",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 815,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_042.png"
+    },
+    {
+      "id": "steampunk_043",
+      "name": "指南針巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 46,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 9782,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_043",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 831,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_043.png"
+    },
+    {
+      "id": "steampunk_044",
+      "name": "指南針蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 46,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 9973,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_044",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 848,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_044.png"
+    },
+    {
+      "id": "steampunk_045",
+      "name": "指南針鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 46,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 10164,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_045",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 864,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_045.png"
+    },
+    {
+      "id": "steampunk_046",
+      "name": "指南針汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 47,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 10355,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_046",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 880,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_046.png"
+    },
+    {
+      "id": "steampunk_047",
+      "name": "指南針潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 47,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 10546,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_047",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 896,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_047.png"
+    },
+    {
+      "id": "steampunk_048",
+      "name": "指南針棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 47,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 10737,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_048",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 913,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_048.png"
+    },
+    {
+      "id": "steampunk_049",
+      "name": "指南針守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 48,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 10928,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_049",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 929,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_049.png"
+    },
+    {
+      "id": "steampunk_050",
+      "name": "指南針星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 48,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 11119,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_050",
+        "item_name": "指南針齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 945,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_050.png"
+    },
+    {
+      "id": "steampunk_051",
+      "name": "氣壓領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 49,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 11310,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_051",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 961,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_051.png"
+    },
+    {
+      "id": "steampunk_052",
+      "name": "氣壓機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 49,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 11501,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_052",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 978,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_052.png"
+    },
+    {
+      "id": "steampunk_053",
+      "name": "氣壓巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 49,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 11692,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_053",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 994,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_053.png"
+    },
+    {
+      "id": "steampunk_054",
+      "name": "氣壓蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 50,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 11883,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_054",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1010,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_054.png"
+    },
+    {
+      "id": "steampunk_055",
+      "name": "氣壓鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 50,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 12074,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_055",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1026,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_055.png"
+    },
+    {
+      "id": "steampunk_056",
+      "name": "氣壓汽笛魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 50,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 12265,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_056",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1043,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_056.png"
+    },
+    {
+      "id": "steampunk_057",
+      "name": "氣壓潛艇魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 51,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 12456,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_057",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1059,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_057.png"
+    },
+    {
+      "id": "steampunk_058",
+      "name": "氣壓棱鏡魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 51,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 12647,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_058",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1075,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_058.png"
+    },
+    {
+      "id": "steampunk_059",
+      "name": "氣壓守護魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 52,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 12838,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_059",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1091,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_059.png"
+    },
+    {
+      "id": "steampunk_060",
+      "name": "氣壓星軌魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 52,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 13029,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_060",
+        "item_name": "氣壓齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1107,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_060.png"
+    },
+    {
+      "id": "steampunk_061",
+      "name": "蒸汽領航魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 52,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 13220,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_061",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1124,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_061.png"
+    },
+    {
+      "id": "steampunk_062",
+      "name": "蒸汽機械鯛",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 53,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 13411,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_062",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1140,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_062.png"
+    },
+    {
+      "id": "steampunk_063",
+      "name": "蒸汽巡弋魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 53,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 13602,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_063",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1156,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_063.png"
+    },
+    {
+      "id": "steampunk_064",
+      "name": "蒸汽蝶翼魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 53,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 13793,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_064",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1172,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_064.png"
+    },
+    {
+      "id": "steampunk_065",
+      "name": "蒸汽鐘擺魚",
+      "tier": 4,
+      "pavilion": "steampunk",
+      "unlock_level": 54,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 13984,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_steampunk_065",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1189,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_065.png"
+    },
+    {
+      "id": "steampunk_066",
+      "name": "蒸汽汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 54,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 28995,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_066",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2465,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_066.png"
+    },
+    {
+      "id": "steampunk_067",
+      "name": "蒸汽潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 55,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 29386,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_067",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2498,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_067.png"
+    },
+    {
+      "id": "steampunk_068",
+      "name": "蒸汽棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 55,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 29777,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_068",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2531,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_068.png"
+    },
+    {
+      "id": "steampunk_069",
+      "name": "蒸汽守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 55,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 30167,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_069",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2564,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_069.png"
+    },
+    {
+      "id": "steampunk_070",
+      "name": "蒸汽星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 56,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 30558,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_070",
+        "item_name": "蒸汽齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2597,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_070.png"
+    },
+    {
+      "id": "steampunk_071",
+      "name": "懷錶領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 56,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 30949,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_071",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2631,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_071.png"
+    },
+    {
+      "id": "steampunk_072",
+      "name": "懷錶機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 56,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 31340,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_072",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2664,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_072.png"
+    },
+    {
+      "id": "steampunk_073",
+      "name": "懷錶巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 57,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 31730,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_073",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2697,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_073.png"
+    },
+    {
+      "id": "steampunk_074",
+      "name": "懷錶蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 57,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 32121,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_074",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2730,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_074.png"
+    },
+    {
+      "id": "steampunk_075",
+      "name": "懷錶鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 58,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 32512,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_075",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2764,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_075.png"
+    },
+    {
+      "id": "steampunk_076",
+      "name": "懷錶汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 58,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 32902,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_076",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2797,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_076.png"
+    },
+    {
+      "id": "steampunk_077",
+      "name": "懷錶潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 58,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 33293,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_077",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2830,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_077.png"
+    },
+    {
+      "id": "steampunk_078",
+      "name": "懷錶棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 59,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 33684,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_078",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2863,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_078.png"
+    },
+    {
+      "id": "steampunk_079",
+      "name": "懷錶守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 59,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 34074,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_079",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2896,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_079.png"
+    },
+    {
+      "id": "steampunk_080",
+      "name": "懷錶星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 59,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 34465,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_080",
+        "item_name": "懷錶齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2930,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_080.png"
+    },
+    {
+      "id": "steampunk_081",
+      "name": "望遠鏡領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 60,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 34856,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_081",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2963,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_081.png"
+    },
+    {
+      "id": "steampunk_082",
+      "name": "望遠鏡機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 60,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 35247,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_082",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 2996,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_082.png"
+    },
+    {
+      "id": "steampunk_083",
+      "name": "望遠鏡巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 61,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 35637,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_083",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3029,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_083.png"
+    },
+    {
+      "id": "steampunk_084",
+      "name": "望遠鏡蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 61,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 36028,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_084",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3062,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_084.png"
+    },
+    {
+      "id": "steampunk_085",
+      "name": "望遠鏡鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 61,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 36419,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_085",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3096,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_085.png"
+    },
+    {
+      "id": "steampunk_086",
+      "name": "望遠鏡汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 62,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 36809,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_086",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3129,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_086.png"
+    },
+    {
+      "id": "steampunk_087",
+      "name": "望遠鏡潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 62,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 37200,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_087",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3162,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_087.png"
+    },
+    {
+      "id": "steampunk_088",
+      "name": "望遠鏡棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 62,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 37591,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_088",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3195,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_088.png"
+    },
+    {
+      "id": "steampunk_089",
+      "name": "望遠鏡守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 63,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 37981,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_089",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3228,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_089.png"
+    },
+    {
+      "id": "steampunk_090",
+      "name": "望遠鏡星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 63,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 38372,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_090",
+        "item_name": "望遠鏡齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3262,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_090.png"
+    },
+    {
+      "id": "steampunk_091",
+      "name": "銅管領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 63,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 38763,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_091",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3295,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_091.png"
+    },
+    {
+      "id": "steampunk_092",
+      "name": "銅管機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 64,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 39153,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_092",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3328,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_092.png"
+    },
+    {
+      "id": "steampunk_093",
+      "name": "銅管巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 64,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 39544,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_093",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3361,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_093.png"
+    },
+    {
+      "id": "steampunk_094",
+      "name": "銅管蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 65,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 39935,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_094",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3394,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_094.png"
+    },
+    {
+      "id": "steampunk_095",
+      "name": "銅管鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 65,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 40326,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_095",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3428,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_095.png"
+    },
+    {
+      "id": "steampunk_096",
+      "name": "銅管汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 65,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 40716,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_096",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3461,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_096.png"
+    },
+    {
+      "id": "steampunk_097",
+      "name": "銅管潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 66,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 41107,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_097",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3494,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_097.png"
+    },
+    {
+      "id": "steampunk_098",
+      "name": "銅管棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 66,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 41498,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_098",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3527,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_098.png"
+    },
+    {
+      "id": "steampunk_099",
+      "name": "銅管守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 66,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 41888,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_099",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3560,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_099.png"
+    },
+    {
+      "id": "steampunk_100",
+      "name": "銅管星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 67,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 42279,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_100",
+        "item_name": "銅管齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3594,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_100.png"
+    },
+    {
+      "id": "steampunk_101",
+      "name": "鍛鐵領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 67,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 42670,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_101",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3627,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_101.png"
+    },
+    {
+      "id": "steampunk_102",
+      "name": "鍛鐵機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 68,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 43060,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_102",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3660,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_102.png"
+    },
+    {
+      "id": "steampunk_103",
+      "name": "鍛鐵巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 68,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 43451,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_103",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3693,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_103.png"
+    },
+    {
+      "id": "steampunk_104",
+      "name": "鍛鐵蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 68,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 43842,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_104",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3727,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_104.png"
+    },
+    {
+      "id": "steampunk_105",
+      "name": "鍛鐵鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 69,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 44233,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_105",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3760,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_105.png"
+    },
+    {
+      "id": "steampunk_106",
+      "name": "鍛鐵汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 69,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 44623,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_106",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3793,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_106.png"
+    },
+    {
+      "id": "steampunk_107",
+      "name": "鍛鐵潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 69,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 45014,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_107",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3826,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_107.png"
+    },
+    {
+      "id": "steampunk_108",
+      "name": "鍛鐵棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 70,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 45405,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_108",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3859,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_108.png"
+    },
+    {
+      "id": "steampunk_109",
+      "name": "鍛鐵守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 70,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 45795,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_109",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3893,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_109.png"
+    },
+    {
+      "id": "steampunk_110",
+      "name": "鍛鐵星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 71,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 46186,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_110",
+        "item_name": "鍛鐵齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3926,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_110.png"
+    },
+    {
+      "id": "steampunk_111",
+      "name": "羅盤領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 71,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 46577,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_111",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3959,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_111.png"
+    },
+    {
+      "id": "steampunk_112",
+      "name": "羅盤機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 71,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 46967,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_112",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 3992,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_112.png"
+    },
+    {
+      "id": "steampunk_113",
+      "name": "羅盤巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 72,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 47358,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_113",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4025,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_113.png"
+    },
+    {
+      "id": "steampunk_114",
+      "name": "羅盤蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 72,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 47749,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_114",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4059,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_114.png"
+    },
+    {
+      "id": "steampunk_115",
+      "name": "羅盤鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 72,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 48140,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_115",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4092,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_115.png"
+    },
+    {
+      "id": "steampunk_116",
+      "name": "羅盤汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 73,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 48530,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_116",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4125,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_116.png"
+    },
+    {
+      "id": "steampunk_117",
+      "name": "羅盤潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 73,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 48921,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_117",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4158,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_117.png"
+    },
+    {
+      "id": "steampunk_118",
+      "name": "羅盤棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 74,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 49312,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_118",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4192,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_118.png"
+    },
+    {
+      "id": "steampunk_119",
+      "name": "羅盤守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 74,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 49702,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_119",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4225,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_119.png"
+    },
+    {
+      "id": "steampunk_120",
+      "name": "羅盤星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 74,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 50093,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_120",
+        "item_name": "羅盤齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4258,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_120.png"
+    },
+    {
+      "id": "steampunk_121",
+      "name": "琉璃鐘領航魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 75,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 50484,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_121",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4291,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_121.png"
+    },
+    {
+      "id": "steampunk_122",
+      "name": "琉璃鐘機械鯛",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 75,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 50874,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_122",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4324,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_122.png"
+    },
+    {
+      "id": "steampunk_123",
+      "name": "琉璃鐘巡弋魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 75,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 51265,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_123",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4358,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_123.png"
+    },
+    {
+      "id": "steampunk_124",
+      "name": "琉璃鐘蝶翼魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 76,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 51656,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_124",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4391,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_124.png"
+    },
+    {
+      "id": "steampunk_125",
+      "name": "琉璃鐘鐘擺魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 76,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 52047,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_125",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4424,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_125.png"
+    },
+    {
+      "id": "steampunk_126",
+      "name": "琉璃鐘汽笛魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 77,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 52437,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_126",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4457,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_126.png"
+    },
+    {
+      "id": "steampunk_127",
+      "name": "琉璃鐘潛艇魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 77,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 52828,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_127",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4490,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_127.png"
+    },
+    {
+      "id": "steampunk_128",
+      "name": "琉璃鐘棱鏡魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 77,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 53219,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_128",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4524,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_128.png"
+    },
+    {
+      "id": "steampunk_129",
+      "name": "琉璃鐘守護魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 78,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 53609,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_129",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4557,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_129.png"
+    },
+    {
+      "id": "steampunk_130",
+      "name": "琉璃鐘星軌魚",
+      "tier": 5,
+      "pavilion": "steampunk",
+      "unlock_level": 78,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 54000,
+        "star_pearls": 3
+      },
+      "growth_food_needed": 9,
+      "crown_drops_needed": 22,
+      "drop": {
+        "item_id": "drop_steampunk_130",
+        "item_name": "琉璃鐘齒輪核",
+        "base_cooldown_sec": 10080,
+        "base_value_shells": 4590,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.23
+      },
+      "synergy_tank": "tank03_atlantis",
+      "asset_override": "assets/fish/steampunk_130.png"
+    }
+  ]
+}

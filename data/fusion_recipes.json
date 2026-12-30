@@ -1,0 +1,185 @@
+{
+  "schema_version": 3,
+  "recipes": [
+    {
+      "id": "rec_t5_fuse_strawberry",
+      "unlock_level": 20,
+      "ingredients": [
+        "pearl_silver_mini",
+        "pearl_sakura_dew",
+        "scale_azure_mist"
+      ],
+      "result_species_id": "t5_fuse_strawberry",
+      "result_name": "草莓鮮奶油魚",
+      "hatch_sec": 1800
+    },
+    {
+      "id": "rec_t5_fuse_mango",
+      "unlock_level": 20,
+      "ingredients": [
+        "pearl_sakura_dew",
+        "scale_azure_mist",
+        "pearl_amber_anemone"
+      ],
+      "result_species_id": "t5_fuse_mango",
+      "result_name": "芒果布丁魚",
+      "hatch_sec": 2100
+    },
+    {
+      "id": "rec_t5_fuse_matcha",
+      "unlock_level": 20,
+      "ingredients": [
+        "scale_azure_mist",
+        "pearl_amber_anemone",
+        "pearl_platinum"
+      ],
+      "result_species_id": "t5_fuse_matcha",
+      "result_name": "抹茶大福魚",
+      "hatch_sec": 2400
+    },
+    {
+      "id": "rec_t5_fuse_blueberry",
+      "unlock_level": 23,
+      "ingredients": [
+        "pearl_amber_anemone",
+        "pearl_platinum",
+        "coral_heart_mini"
+      ],
+      "result_species_id": "t5_fuse_blueberry",
+      "result_name": "藍莓塔魚",
+      "hatch_sec": 2700
+    },
+    {
+      "id": "rec_t5_fuse_peach",
+      "unlock_level": 23,
+      "ingredients": [
+        "pearl_platinum",
+        "coral_heart_mini",
+        "silk_moon_shell"
+      ],
+      "result_species_id": "t5_fuse_peach",
+      "result_name": "白桃慕斯魚",
+      "hatch_sec": 3000
+    },
+    {
+      "id": "rec_t5_fuse_lemon",
+      "unlock_level": 23,
+      "ingredients": [
+        "coral_heart_mini",
+        "silk_moon_shell",
+        "crown_scale_blue"
+      ],
+      "result_species_id": "t5_fuse_lemon",
+      "result_name": "檸檬蜂蜜魚",
+      "hatch_sec": 3300
+    },
+    {
+      "id": "rec_t5_fuse_macaron",
+      "unlock_level": 26,
+      "ingredients": [
+        "silk_moon_shell",
+        "crown_scale_blue",
+        "pearl_silver_mini"
+      ],
+      "result_species_id": "t5_fuse_macaron",
+      "result_name": "馬卡龍蝶魚",
+      "hatch_sec": 3600
+    },
+    {
+      "id": "rec_t5_fuse_caramel",
+      "unlock_level": 26,
+      "ingredients": [
+        "crown_scale_blue",
+        "pearl_silver_mini",
+        "pearl_sakura_dew"
+      ],
+      "result_species_id": "t5_fuse_caramel",
+      "result_name": "焦糖舒芙蕾魚",
+      "hatch_sec": 3900
+    },
+    {
+      "id": "rec_t5_fuse_ruby",
+      "unlock_level": 26,
+      "ingredients": [
+        "shell_ruby_tiny",
+        "coral_heart_mini",
+        "feather_flame"
+      ],
+      "result_species_id": "t5_fuse_ruby",
+      "result_name": "紅寶石琉璃魚",
+      "hatch_sec": 4200
+    },
+    {
+      "id": "rec_t5_fuse_sapphire",
+      "unlock_level": 29,
+      "ingredients": [
+        "pebble_sapphire",
+        "crown_scale_blue",
+        "cobalt_shell"
+      ],
+      "result_species_id": "t5_fuse_sapphire",
+      "result_name": "藍寶石星輝魚",
+      "hatch_sec": 4500
+    },
+    {
+      "id": "rec_t5_fuse_emerald",
+      "unlock_level": 29,
+      "ingredients": [
+        "feather_emerald",
+        "mint_box_bead",
+        "crown_pearl_aqua"
+      ],
+      "result_species_id": "t5_fuse_emerald",
+      "result_name": "祖母綠珊瑚魚",
+      "hatch_sec": 4800
+    },
+    {
+      "id": "rec_t5_fuse_amethyst",
+      "unlock_level": 29,
+      "ingredients": [
+        "pearl_midnight",
+        "silk_moon_dew",
+        "veil_pearl"
+      ],
+      "result_species_id": "t5_fuse_amethyst",
+      "result_name": "紫水晶夢魚",
+      "hatch_sec": 5100
+    },
+    {
+      "id": "rec_t5_fuse_opal",
+      "unlock_level": 32,
+      "ingredients": [
+        "picasso_prism_bead",
+        "pearl_lagoon_glow",
+        "dew_blossom"
+      ],
+      "result_species_id": "t5_fuse_opal",
+      "result_name": "彩虹蛋白石魚",
+      "hatch_sec": 5400
+    },
+    {
+      "id": "rec_t5_fuse_citrine",
+      "unlock_level": 32,
+      "ingredients": [
+        "pearl_citrus",
+        "butter_gold_orb",
+        "polka_amber_pearl"
+      ],
+      "result_species_id": "t5_fuse_citrine",
+      "result_name": "黃水晶暖陽魚",
+      "hatch_sec": 5700
+    },
+    {
+      "id": "rec_t5_fuse_moonstone",
+      "unlock_level": 32,
+      "ingredients": [
+        "silk_moon_shell",
+        "ribbon_silver_sand",
+        "pearl_warm_cream"
+      ],
+      "result_species_id": "t5_fuse_moonstone",
+      "result_name": "月長石天使魚",
+      "hatch_sec": 6000
+    }
+  ]
+}

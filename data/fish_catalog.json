@@ -1,0 +1,10 @@
+{
+  "schema_version": 5,
+  "packs": [
+    "data/fish_packs/v01_base_t1.json",
+    "data/fish_packs/v02_coral_t2.json",
+    "data/fish_packs/v03_fusion_t5.json",
+    "data/fish_packs/v04_rare_t3_t4.json",
+    "data/fish_packs/v05_legend_t6.json"
+  ]
+}

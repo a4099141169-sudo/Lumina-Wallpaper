@@ -1,0 +1,823 @@
+{
+  "schema_version": 2,
+  "version": "v0.2",
+  "count": 68,
+  "assets": [
+    {
+      "id": "tank01_reef_bg",
+      "category": "tank",
+      "path": "assets/tanks/tank01_reef_bg.png",
+      "name": "晨光淺海礁全景背景",
+      "expected_size": [
+        2560,
+        1440
+      ],
+      "requires_alpha": false,
+      "version": "v0.1"
+    },
+    {
+      "id": "tank02_abyss_bg",
+      "category": "tank",
+      "path": "assets/tanks/tank02_abyss_bg.png",
+      "name": "幽光水母深淵全景背景",
+      "expected_size": [
+        2560,
+        1440
+      ],
+      "requires_alpha": false,
+      "version": "v0.2"
+    },
+    {
+      "id": "t1_guppy_sun",
+      "category": "fish",
+      "path": "assets/fish/t1_guppy_sun.png",
+      "name": "陽光古比魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_guppy_sakura",
+      "category": "fish",
+      "path": "assets/fish/t1_guppy_sakura.png",
+      "name": "櫻粉古比魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_guppy_azure",
+      "category": "fish",
+      "path": "assets/fish/t1_guppy_azure.png",
+      "name": "蔚藍古比魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_neon_tetra",
+      "category": "fish",
+      "path": "assets/fish/t1_neon_tetra.png",
+      "name": "霓虹藍燈魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_cardinal_tetra",
+      "category": "fish",
+      "path": "assets/fish/t1_cardinal_tetra.png",
+      "name": "紅蓮燈魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_sakura_tetra",
+      "category": "fish",
+      "path": "assets/fish/t1_sakura_tetra.png",
+      "name": "櫻花燈魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_damselfish_gold",
+      "category": "fish",
+      "path": "assets/fish/t1_damselfish_gold.png",
+      "name": "金絲雀鯛",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_damselfish_blue",
+      "category": "fish",
+      "path": "assets/fish/t1_damselfish_blue.png",
+      "name": "藍寶石雀鯛",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_damselfish_lemon",
+      "category": "fish",
+      "path": "assets/fish/t1_damselfish_lemon.png",
+      "name": "檸檬雀鯛",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_zebra_danio",
+      "category": "fish",
+      "path": "assets/fish/t1_zebra_danio.png",
+      "name": "斑馬丹尼魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_pearl_molly",
+      "category": "fish",
+      "path": "assets/fish/t1_pearl_molly.png",
+      "name": "珍珠瑪麗魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_goldfish_redwhite",
+      "category": "fish",
+      "path": "assets/fish/t1_goldfish_redwhite.png",
+      "name": "紅白小金魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_goldfish_ink",
+      "category": "fish",
+      "path": "assets/fish/t1_goldfish_ink.png",
+      "name": "墨玉小金魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_ryukin_orange",
+      "category": "fish",
+      "path": "assets/fish/t1_ryukin_orange.png",
+      "name": "橘白小琉金",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t1_guppy_emerald",
+      "category": "fish",
+      "path": "assets/fish/t1_guppy_emerald.png",
+      "name": "翡翠孔雀魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "t2_clownfish_apricot",
+      "category": "fish",
+      "path": "assets/fish/t2_clownfish_apricot.png",
+      "name": "杏桃小丑魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_clownfish_midnight",
+      "category": "fish",
+      "path": "assets/fish/t2_clownfish_midnight.png",
+      "name": "午夜小丑魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_clownfish_rose",
+      "category": "fish",
+      "path": "assets/fish/t2_clownfish_rose.png",
+      "name": "玫瑰粉小丑魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_clownfish_snow",
+      "category": "fish",
+      "path": "assets/fish/t2_clownfish_snow.png",
+      "name": "白雪小丑魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_clownfish_lagoon",
+      "category": "fish",
+      "path": "assets/fish/t2_clownfish_lagoon.png",
+      "name": "潟湖藍小丑魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_butterfly_sunray",
+      "category": "fish",
+      "path": "assets/fish/t2_butterfly_sunray.png",
+      "name": "日光蝴蝶魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_butterfly_copper",
+      "category": "fish",
+      "path": "assets/fish/t2_butterfly_copper.png",
+      "name": "銅斑火箭蝶魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_butterfly_moon",
+      "category": "fish",
+      "path": "assets/fish/t2_butterfly_moon.png",
+      "name": "月光絲蝴蝶魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_butterfly_reef",
+      "category": "fish",
+      "path": "assets/fish/t2_butterfly_reef.png",
+      "name": "礁影金紋蝶魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_butterfly_banner",
+      "category": "fish",
+      "path": "assets/fish/t2_butterfly_banner.png",
+      "name": "白旗飄帶蝶魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_angelfish_royal",
+      "category": "fish",
+      "path": "assets/fish/t2_angelfish_royal.png",
+      "name": "皇家藍神仙魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_angelfish_queen",
+      "category": "fish",
+      "path": "assets/fish/t2_angelfish_queen.png",
+      "name": "皇后神仙魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_angelfish_flame",
+      "category": "fish",
+      "path": "assets/fish/t2_angelfish_flame.png",
+      "name": "焰羽神仙魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_angelfish_twilight",
+      "category": "fish",
+      "path": "assets/fish/t2_angelfish_twilight.png",
+      "name": "暮紫紗神仙魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_angelfish_spiral",
+      "category": "fish",
+      "path": "assets/fish/t2_angelfish_spiral.png",
+      "name": "螺旋紋神仙魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_puffer_honey",
+      "category": "fish",
+      "path": "assets/fish/t2_puffer_honey.png",
+      "name": "蜂蜜小河豚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_puffer_mint",
+      "category": "fish",
+      "path": "assets/fish/t2_puffer_mint.png",
+      "name": "薄荷糖河豚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_puffer_porcupine",
+      "category": "fish",
+      "path": "assets/fish/t2_puffer_porcupine.png",
+      "name": "蓬鬆刺河豚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_triggerfish_lagoon",
+      "category": "fish",
+      "path": "assets/fish/t2_triggerfish_lagoon.png",
+      "name": "潟湖砲彈魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "t2_triggerfish_picasso",
+      "category": "fish",
+      "path": "assets/fish/t2_triggerfish_picasso.png",
+      "name": "彩繪畢卡索魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_snail_stinky",
+      "category": "pet",
+      "path": "assets/pets/pet_snail_stinky.png",
+      "name": "小蝸牛史丁基",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "pet_crab_clank",
+      "category": "pet",
+      "path": "assets/pets/pet_crab_clank.png",
+      "name": "機械寄居蟹",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "pet_jelly_volt",
+      "category": "pet",
+      "path": "assets/pets/pet_jelly_volt.png",
+      "name": "電光水母",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "pet_shrimp_bubbles",
+      "category": "pet",
+      "path": "assets/pets/pet_shrimp_bubbles.png",
+      "name": "清潔蝦小隊",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "pet_starfish_magnet",
+      "category": "pet",
+      "path": "assets/pets/pet_starfish_magnet.png",
+      "name": "磁力海星",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_seahorse_feeder",
+      "category": "pet",
+      "path": "assets/pets/pet_seahorse_feeder.png",
+      "name": "投餵海馬",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_crab_porter",
+      "category": "pet",
+      "path": "assets/pets/pet_crab_porter.png",
+      "name": "搬運蟹",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_turtle_chrono",
+      "category": "pet",
+      "path": "assets/pets/pet_turtle_chrono.png",
+      "name": "時光海龜",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_dolphin_echo",
+      "category": "pet",
+      "path": "assets/pets/pet_dolphin_echo.png",
+      "name": "海豚領航員",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_anglerfish_lumen",
+      "category": "pet",
+      "path": "assets/pets/pet_anglerfish_lumen.png",
+      "name": "深海鮟鱇魚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_clam_niko",
+      "category": "pet",
+      "path": "assets/pets/pet_clam_niko.png",
+      "name": "珍珠蚌媽媽",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "pet_swordfish_blade",
+      "category": "pet",
+      "path": "assets/pets/pet_swordfish_blade.png",
+      "name": "劍魚守衛",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_sand_dune",
+      "category": "decor",
+      "path": "assets/decor/dec_sand_dune.png",
+      "name": "白細沙丘",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_coral_staghorn",
+      "category": "decor",
+      "path": "assets/decor/dec_coral_staghorn.png",
+      "name": "暖粉鹿角珊瑚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_kelp_cluster",
+      "category": "decor",
+      "path": "assets/decor/dec_kelp_cluster.png",
+      "name": "翠綠搖曳海草叢",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_moss_pebbles",
+      "category": "decor",
+      "path": "assets/decor/dec_moss_pebbles.png",
+      "name": "青苔圓卵石堆",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_coral_brain",
+      "category": "decor",
+      "path": "assets/decor/dec_coral_brain.png",
+      "name": "橘金腦珊瑚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_anemone_violet",
+      "category": "decor",
+      "path": "assets/decor/dec_anemone_violet.png",
+      "name": "紫光海葵",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_conch_lamp",
+      "category": "decor",
+      "path": "assets/decor/dec_conch_lamp.png",
+      "name": "發光海螺燈",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_giant_clam",
+      "category": "decor",
+      "path": "assets/decor/dec_giant_clam.png",
+      "name": "微開珍珠巨硨磲",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_sunken_chest",
+      "category": "decor",
+      "path": "assets/decor/dec_sunken_chest.png",
+      "name": "沉沒木質小寶箱",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_stone_arch",
+      "category": "decor",
+      "path": "assets/decor/dec_stone_arch.png",
+      "name": "彩繪小石拱門",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.1"
+    },
+    {
+      "id": "dec_abyss_grotto",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_grotto.png",
+      "name": "深淵石窟",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_fan",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_fan.png",
+      "name": "紫霓海扇珊瑚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_tubes",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_tubes.png",
+      "name": "幽藍管珊瑚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_anemone",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_anemone.png",
+      "name": "星夜海葵",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_chimney",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_chimney.png",
+      "name": "深海煙囪噴口",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_kelp",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_kelp.png",
+      "name": "螢光深海海帶",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_crystal",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_crystal.png",
+      "name": "幽淵結晶柱",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_pebbles",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_pebbles.png",
+      "name": "星光卵石堆",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    },
+    {
+      "id": "dec_abyss_coral",
+      "category": "decor",
+      "path": "assets/decor/dec_abyss_coral.png",
+      "name": "幽光鹿角珊瑚",
+      "expected_size": [
+        1024,
+        1024
+      ],
+      "requires_alpha": true,
+      "version": "v0.2"
+    }
+  ]
+}

@@ -1,0 +1,1211 @@
+{
+  "schema_version": 5,
+  "max_level": 150,
+  "formula": {
+    "base": 120,
+    "exponent": 2.15,
+    "linear": 300
+  },
+  "levels": [
+    {
+      "level": 1,
+      "title": "初醒水手",
+      "fish_cap": 30,
+      "pet_cap": 2,
+      "reward_shells": 0,
+      "reward_pearls": 0
+    },
+    {
+      "level": 2,
+      "title": "淺礁見習",
+      "fish_cap": 32,
+      "pet_cap": 2,
+      "reward_shells": 283,
+      "reward_pearls": 0
+    },
+    {
+      "level": 3,
+      "title": "貝殼拾荒",
+      "fish_cap": 34,
+      "pet_cap": 2,
+      "reward_shells": 520,
+      "reward_pearls": 1
+    },
+    {
+      "level": 4,
+      "title": "晨光飼主",
+      "fish_cap": 36,
+      "pet_cap": 2,
+      "reward_shells": 800,
+      "reward_pearls": 2
+    },
+    {
+      "level": 5,
+      "title": "珊瑚園丁",
+      "fish_cap": 38,
+      "pet_cap": 2,
+      "reward_shells": 1118,
+      "reward_pearls": 2
+    },
+    {
+      "level": 6,
+      "title": "潮汐觀測",
+      "fish_cap": 40,
+      "pet_cap": 3,
+      "reward_shells": 1470,
+      "reward_pearls": 3
+    },
+    {
+      "level": 7,
+      "title": "海草詩人",
+      "fish_cap": 42,
+      "pet_cap": 3,
+      "reward_shells": 1852,
+      "reward_pearls": 3
+    },
+    {
+      "level": 8,
+      "title": "珠光收藏",
+      "fish_cap": 44,
+      "pet_cap": 3,
+      "reward_shells": 2263,
+      "reward_pearls": 4
+    },
+    {
+      "level": 9,
+      "title": "微光領航",
+      "fish_cap": 46,
+      "pet_cap": 3,
+      "reward_shells": 2700,
+      "reward_pearls": 4
+    },
+    {
+      "level": 10,
+      "title": "淺海守護者",
+      "fish_cap": 50,
+      "pet_cap": 3,
+      "reward_shells": 3162,
+      "reward_pearls": 5
+    },
+    {
+      "level": 11,
+      "title": "珊瑚旅人",
+      "fish_cap": 52,
+      "pet_cap": 3,
+      "reward_shells": 3648,
+      "reward_pearls": 5
+    },
+    {
+      "level": 12,
+      "title": "海葵調律",
+      "fish_cap": 54,
+      "pet_cap": 3,
+      "reward_shells": 4157,
+      "reward_pearls": 6
+    },
+    {
+      "level": 13,
+      "title": "蝶影鑑賞",
+      "fish_cap": 56,
+      "pet_cap": 3,
+      "reward_shells": 4687,
+      "reward_pearls": 6
+    },
+    {
+      "level": 14,
+      "title": "潮聲畫師",
+      "fish_cap": 58,
+      "pet_cap": 3,
+      "reward_shells": 5238,
+      "reward_pearls": 7
+    },
+    {
+      "level": 15,
+      "title": "深淵敲門人",
+      "fish_cap": 60,
+      "pet_cap": 3,
+      "reward_shells": 5809,
+      "reward_pearls": 7
+    },
+    {
+      "level": 16,
+      "title": "幽光潛行者",
+      "fish_cap": 62,
+      "pet_cap": 4,
+      "reward_shells": 6400,
+      "reward_pearls": 8
+    },
+    {
+      "level": 17,
+      "title": "星貝旅商",
+      "fish_cap": 64,
+      "pet_cap": 4,
+      "reward_shells": 7009,
+      "reward_pearls": 8
+    },
+    {
+      "level": 18,
+      "title": "神仙樂師",
+      "fish_cap": 66,
+      "pet_cap": 4,
+      "reward_shells": 7637,
+      "reward_pearls": 9
+    },
+    {
+      "level": 19,
+      "title": "焰羽收藏家",
+      "fish_cap": 68,
+      "pet_cap": 4,
+      "reward_shells": 8282,
+      "reward_pearls": 9
+    },
+    {
+      "level": 20,
+      "title": "深海博物學者",
+      "fish_cap": 70,
+      "pet_cap": 4,
+      "reward_shells": 8944,
+      "reward_pearls": 10
+    },
+    {
+      "level": 21,
+      "title": "月紗編織者",
+      "fish_cap": 74,
+      "pet_cap": 4,
+      "reward_shells": 9623,
+      "reward_pearls": 10
+    },
+    {
+      "level": 22,
+      "title": "櫻海騎士",
+      "fish_cap": 78,
+      "pet_cap": 4,
+      "reward_shells": 10319,
+      "reward_pearls": 11
+    },
+    {
+      "level": 23,
+      "title": "箱豚領主",
+      "fish_cap": 82,
+      "pet_cap": 4,
+      "reward_shells": 11030,
+      "reward_pearls": 11
+    },
+    {
+      "level": 24,
+      "title": "幽淵燈塔師",
+      "fish_cap": 86,
+      "pet_cap": 4,
+      "reward_shells": 11758,
+      "reward_pearls": 12
+    },
+    {
+      "level": 25,
+      "title": "珊瑚探索宗師",
+      "fish_cap": 90,
+      "pet_cap": 4,
+      "reward_shells": 12500,
+      "reward_pearls": 12
+    },
+    {
+      "level": 26,
+      "title": "深海探索家 Lv.26",
+      "fish_cap": 91,
+      "pet_cap": 4,
+      "reward_shells": 13257,
+      "reward_pearls": 13
+    },
+    {
+      "level": 27,
+      "title": "深海探索家 Lv.27",
+      "fish_cap": 92,
+      "pet_cap": 4,
+      "reward_shells": 14030,
+      "reward_pearls": 13
+    },
+    {
+      "level": 28,
+      "title": "深海探索家 Lv.28",
+      "fish_cap": 93,
+      "pet_cap": 4,
+      "reward_shells": 14816,
+      "reward_pearls": 14
+    },
+    {
+      "level": 29,
+      "title": "深海探索家 Lv.29",
+      "fish_cap": 94,
+      "pet_cap": 4,
+      "reward_shells": 15617,
+      "reward_pearls": 14
+    },
+    {
+      "level": 30,
+      "title": "深海探索家 Lv.30",
+      "fish_cap": 95,
+      "pet_cap": 4,
+      "reward_shells": 16432,
+      "reward_pearls": 15
+    },
+    {
+      "level": 31,
+      "title": "深海探索家 Lv.31",
+      "fish_cap": 96,
+      "pet_cap": 4,
+      "reward_shells": 17260,
+      "reward_pearls": 15
+    },
+    {
+      "level": 32,
+      "title": "深海探索家 Lv.32",
+      "fish_cap": 97,
+      "pet_cap": 4,
+      "reward_shells": 18102,
+      "reward_pearls": 16
+    },
+    {
+      "level": 33,
+      "title": "深海探索家 Lv.33",
+      "fish_cap": 98,
+      "pet_cap": 4,
+      "reward_shells": 18957,
+      "reward_pearls": 16
+    },
+    {
+      "level": 34,
+      "title": "深海探索家 Lv.34",
+      "fish_cap": 99,
+      "pet_cap": 4,
+      "reward_shells": 19825,
+      "reward_pearls": 17
+    },
+    {
+      "level": 35,
+      "title": "深海探索家 Lv.35",
+      "fish_cap": 100,
+      "pet_cap": 5,
+      "reward_shells": 20706,
+      "reward_pearls": 17
+    },
+    {
+      "level": 36,
+      "title": "深海探索家 Lv.36",
+      "fish_cap": 101,
+      "pet_cap": 5,
+      "reward_shells": 21600,
+      "reward_pearls": 18
+    },
+    {
+      "level": 37,
+      "title": "深海探索家 Lv.37",
+      "fish_cap": 102,
+      "pet_cap": 5,
+      "reward_shells": 22506,
+      "reward_pearls": 18
+    },
+    {
+      "level": 38,
+      "title": "深海探索家 Lv.38",
+      "fish_cap": 103,
+      "pet_cap": 5,
+      "reward_shells": 23425,
+      "reward_pearls": 19
+    },
+    {
+      "level": 39,
+      "title": "深海探索家 Lv.39",
+      "fish_cap": 104,
+      "pet_cap": 5,
+      "reward_shells": 24355,
+      "reward_pearls": 19
+    },
+    {
+      "level": 40,
+      "title": "深海探索家 Lv.40",
+      "fish_cap": 105,
+      "pet_cap": 5,
+      "reward_shells": 25298,
+      "reward_pearls": 20
+    },
+    {
+      "level": 41,
+      "title": "深海探索家 Lv.41",
+      "fish_cap": 106,
+      "pet_cap": 5,
+      "reward_shells": 26253,
+      "reward_pearls": 20
+    },
+    {
+      "level": 42,
+      "title": "深海探索家 Lv.42",
+      "fish_cap": 107,
+      "pet_cap": 5,
+      "reward_shells": 27219,
+      "reward_pearls": 21
+    },
+    {
+      "level": 43,
+      "title": "深海探索家 Lv.43",
+      "fish_cap": 108,
+      "pet_cap": 5,
+      "reward_shells": 28197,
+      "reward_pearls": 21
+    },
+    {
+      "level": 44,
+      "title": "深海探索家 Lv.44",
+      "fish_cap": 109,
+      "pet_cap": 5,
+      "reward_shells": 29186,
+      "reward_pearls": 22
+    },
+    {
+      "level": 45,
+      "title": "深海探索家 Lv.45",
+      "fish_cap": 110,
+      "pet_cap": 5,
+      "reward_shells": 30187,
+      "reward_pearls": 22
+    },
+    {
+      "level": 46,
+      "title": "櫻庭收藏家 Lv.46",
+      "fish_cap": 111,
+      "pet_cap": 5,
+      "reward_shells": 31199,
+      "reward_pearls": 23
+    },
+    {
+      "level": 47,
+      "title": "櫻庭收藏家 Lv.47",
+      "fish_cap": 112,
+      "pet_cap": 5,
+      "reward_shells": 32222,
+      "reward_pearls": 23
+    },
+    {
+      "level": 48,
+      "title": "櫻庭收藏家 Lv.48",
+      "fish_cap": 113,
+      "pet_cap": 5,
+      "reward_shells": 33255,
+      "reward_pearls": 24
+    },
+    {
+      "level": 49,
+      "title": "櫻庭收藏家 Lv.49",
+      "fish_cap": 114,
+      "pet_cap": 5,
+      "reward_shells": 34300,
+      "reward_pearls": 24
+    },
+    {
+      "level": 50,
+      "title": "櫻庭收藏家 Lv.50",
+      "fish_cap": 115,
+      "pet_cap": 5,
+      "reward_shells": 35355,
+      "reward_pearls": 25
+    },
+    {
+      "level": 51,
+      "title": "櫻庭收藏家 Lv.51",
+      "fish_cap": 116,
+      "pet_cap": 5,
+      "reward_shells": 36421,
+      "reward_pearls": 25
+    },
+    {
+      "level": 52,
+      "title": "櫻庭收藏家 Lv.52",
+      "fish_cap": 117,
+      "pet_cap": 5,
+      "reward_shells": 37498,
+      "reward_pearls": 26
+    },
+    {
+      "level": 53,
+      "title": "櫻庭收藏家 Lv.53",
+      "fish_cap": 118,
+      "pet_cap": 5,
+      "reward_shells": 38585,
+      "reward_pearls": 26
+    },
+    {
+      "level": 54,
+      "title": "櫻庭收藏家 Lv.54",
+      "fish_cap": 119,
+      "pet_cap": 5,
+      "reward_shells": 39682,
+      "reward_pearls": 27
+    },
+    {
+      "level": 55,
+      "title": "櫻庭收藏家 Lv.55",
+      "fish_cap": 120,
+      "pet_cap": 5,
+      "reward_shells": 40789,
+      "reward_pearls": 27
+    },
+    {
+      "level": 56,
+      "title": "櫻庭收藏家 Lv.56",
+      "fish_cap": 121,
+      "pet_cap": 5,
+      "reward_shells": 41907,
+      "reward_pearls": 28
+    },
+    {
+      "level": 57,
+      "title": "櫻庭收藏家 Lv.57",
+      "fish_cap": 122,
+      "pet_cap": 5,
+      "reward_shells": 43034,
+      "reward_pearls": 28
+    },
+    {
+      "level": 58,
+      "title": "櫻庭收藏家 Lv.58",
+      "fish_cap": 123,
+      "pet_cap": 5,
+      "reward_shells": 44171,
+      "reward_pearls": 29
+    },
+    {
+      "level": 59,
+      "title": "櫻庭收藏家 Lv.59",
+      "fish_cap": 124,
+      "pet_cap": 5,
+      "reward_shells": 45319,
+      "reward_pearls": 29
+    },
+    {
+      "level": 60,
+      "title": "櫻庭收藏家 Lv.60",
+      "fish_cap": 125,
+      "pet_cap": 6,
+      "reward_shells": 46476,
+      "reward_pearls": 30
+    },
+    {
+      "level": 61,
+      "title": "櫻庭收藏家 Lv.61",
+      "fish_cap": 126,
+      "pet_cap": 6,
+      "reward_shells": 47643,
+      "reward_pearls": 30
+    },
+    {
+      "level": 62,
+      "title": "櫻庭收藏家 Lv.62",
+      "fish_cap": 127,
+      "pet_cap": 6,
+      "reward_shells": 48819,
+      "reward_pearls": 31
+    },
+    {
+      "level": 63,
+      "title": "櫻庭收藏家 Lv.63",
+      "fish_cap": 128,
+      "pet_cap": 6,
+      "reward_shells": 50005,
+      "reward_pearls": 31
+    },
+    {
+      "level": 64,
+      "title": "櫻庭收藏家 Lv.64",
+      "fish_cap": 129,
+      "pet_cap": 6,
+      "reward_shells": 51200,
+      "reward_pearls": 32
+    },
+    {
+      "level": 65,
+      "title": "櫻庭收藏家 Lv.65",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 52405,
+      "reward_pearls": 32
+    },
+    {
+      "level": 66,
+      "title": "櫻庭收藏家 Lv.66",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 53619,
+      "reward_pearls": 33
+    },
+    {
+      "level": 67,
+      "title": "櫻庭收藏家 Lv.67",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 54842,
+      "reward_pearls": 33
+    },
+    {
+      "level": 68,
+      "title": "櫻庭收藏家 Lv.68",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 56074,
+      "reward_pearls": 34
+    },
+    {
+      "level": 69,
+      "title": "櫻庭收藏家 Lv.69",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 57316,
+      "reward_pearls": 34
+    },
+    {
+      "level": 70,
+      "title": "櫻庭收藏家 Lv.70",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 58566,
+      "reward_pearls": 35
+    },
+    {
+      "level": 71,
+      "title": "櫻庭收藏家 Lv.71",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 59826,
+      "reward_pearls": 35
+    },
+    {
+      "level": 72,
+      "title": "櫻庭收藏家 Lv.72",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 61094,
+      "reward_pearls": 36
+    },
+    {
+      "level": 73,
+      "title": "櫻庭收藏家 Lv.73",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 62371,
+      "reward_pearls": 36
+    },
+    {
+      "level": 74,
+      "title": "櫻庭收藏家 Lv.74",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 63657,
+      "reward_pearls": 37
+    },
+    {
+      "level": 75,
+      "title": "櫻庭收藏家 Lv.75",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 64952,
+      "reward_pearls": 37
+    },
+    {
+      "level": 76,
+      "title": "星雲傳說 Lv.76",
+      "fish_cap": 120,
+      "pet_cap": 6,
+      "reward_shells": 66255,
+      "reward_pearls": 38
+    },
+    {
+      "level": 77,
+      "title": "星雲傳說 Lv.77",
+      "fish_cap": 121,
+      "pet_cap": 6,
+      "reward_shells": 67567,
+      "reward_pearls": 38
+    },
+    {
+      "level": 78,
+      "title": "星雲傳說 Lv.78",
+      "fish_cap": 121,
+      "pet_cap": 6,
+      "reward_shells": 68888,
+      "reward_pearls": 39
+    },
+    {
+      "level": 79,
+      "title": "星雲傳說 Lv.79",
+      "fish_cap": 122,
+      "pet_cap": 6,
+      "reward_shells": 70217,
+      "reward_pearls": 39
+    },
+    {
+      "level": 80,
+      "title": "星雲傳說 Lv.80",
+      "fish_cap": 122,
+      "pet_cap": 6,
+      "reward_shells": 71554,
+      "reward_pearls": 40
+    },
+    {
+      "level": 81,
+      "title": "星雲傳說 Lv.81",
+      "fish_cap": 123,
+      "pet_cap": 6,
+      "reward_shells": 72900,
+      "reward_pearls": 40
+    },
+    {
+      "level": 82,
+      "title": "星雲傳說 Lv.82",
+      "fish_cap": 123,
+      "pet_cap": 6,
+      "reward_shells": 74254,
+      "reward_pearls": 41
+    },
+    {
+      "level": 83,
+      "title": "星雲傳說 Lv.83",
+      "fish_cap": 124,
+      "pet_cap": 6,
+      "reward_shells": 75617,
+      "reward_pearls": 41
+    },
+    {
+      "level": 84,
+      "title": "星雲傳說 Lv.84",
+      "fish_cap": 124,
+      "pet_cap": 6,
+      "reward_shells": 76987,
+      "reward_pearls": 42
+    },
+    {
+      "level": 85,
+      "title": "星雲傳說 Lv.85",
+      "fish_cap": 125,
+      "pet_cap": 6,
+      "reward_shells": 78366,
+      "reward_pearls": 42
+    },
+    {
+      "level": 86,
+      "title": "星雲傳說 Lv.86",
+      "fish_cap": 125,
+      "pet_cap": 6,
+      "reward_shells": 79753,
+      "reward_pearls": 43
+    },
+    {
+      "level": 87,
+      "title": "星雲傳說 Lv.87",
+      "fish_cap": 126,
+      "pet_cap": 6,
+      "reward_shells": 81148,
+      "reward_pearls": 43
+    },
+    {
+      "level": 88,
+      "title": "星雲傳說 Lv.88",
+      "fish_cap": 126,
+      "pet_cap": 6,
+      "reward_shells": 82551,
+      "reward_pearls": 44
+    },
+    {
+      "level": 89,
+      "title": "星雲傳說 Lv.89",
+      "fish_cap": 127,
+      "pet_cap": 6,
+      "reward_shells": 83962,
+      "reward_pearls": 44
+    },
+    {
+      "level": 90,
+      "title": "星雲傳說 Lv.90",
+      "fish_cap": 127,
+      "pet_cap": 6,
+      "reward_shells": 85381,
+      "reward_pearls": 45
+    },
+    {
+      "level": 91,
+      "title": "星雲傳說 Lv.91",
+      "fish_cap": 128,
+      "pet_cap": 6,
+      "reward_shells": 86808,
+      "reward_pearls": 45
+    },
+    {
+      "level": 92,
+      "title": "星雲傳說 Lv.92",
+      "fish_cap": 128,
+      "pet_cap": 6,
+      "reward_shells": 88243,
+      "reward_pearls": 46
+    },
+    {
+      "level": 93,
+      "title": "星雲傳說 Lv.93",
+      "fish_cap": 129,
+      "pet_cap": 6,
+      "reward_shells": 89686,
+      "reward_pearls": 46
+    },
+    {
+      "level": 94,
+      "title": "星雲傳說 Lv.94",
+      "fish_cap": 129,
+      "pet_cap": 6,
+      "reward_shells": 91136,
+      "reward_pearls": 47
+    },
+    {
+      "level": 95,
+      "title": "星雲傳說 Lv.95",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 92595,
+      "reward_pearls": 47
+    },
+    {
+      "level": 96,
+      "title": "星雲傳說 Lv.96",
+      "fish_cap": 130,
+      "pet_cap": 6,
+      "reward_shells": 94060,
+      "reward_pearls": 48
+    },
+    {
+      "level": 97,
+      "title": "星雲傳說 Lv.97",
+      "fish_cap": 131,
+      "pet_cap": 6,
+      "reward_shells": 95534,
+      "reward_pearls": 48
+    },
+    {
+      "level": 98,
+      "title": "星雲傳說 Lv.98",
+      "fish_cap": 131,
+      "pet_cap": 6,
+      "reward_shells": 97015,
+      "reward_pearls": 49
+    },
+    {
+      "level": 99,
+      "title": "星雲傳說 Lv.99",
+      "fish_cap": 132,
+      "pet_cap": 6,
+      "reward_shells": 98504,
+      "reward_pearls": 49
+    },
+    {
+      "level": 100,
+      "title": "星雲傳說 Lv.100",
+      "fish_cap": 132,
+      "pet_cap": 7,
+      "reward_shells": 100000,
+      "reward_pearls": 50
+    },
+    {
+      "level": 101,
+      "title": "星雲傳說 Lv.101",
+      "fish_cap": 133,
+      "pet_cap": 7,
+      "reward_shells": 101504,
+      "reward_pearls": 50
+    },
+    {
+      "level": 102,
+      "title": "星雲傳說 Lv.102",
+      "fish_cap": 133,
+      "pet_cap": 7,
+      "reward_shells": 103015,
+      "reward_pearls": 51
+    },
+    {
+      "level": 103,
+      "title": "星雲傳說 Lv.103",
+      "fish_cap": 134,
+      "pet_cap": 7,
+      "reward_shells": 104534,
+      "reward_pearls": 51
+    },
+    {
+      "level": 104,
+      "title": "星雲傳說 Lv.104",
+      "fish_cap": 134,
+      "pet_cap": 7,
+      "reward_shells": 106060,
+      "reward_pearls": 52
+    },
+    {
+      "level": 105,
+      "title": "星雲傳說 Lv.105",
+      "fish_cap": 135,
+      "pet_cap": 7,
+      "reward_shells": 107593,
+      "reward_pearls": 52
+    },
+    {
+      "level": 106,
+      "title": "星雲傳說 Lv.106",
+      "fish_cap": 135,
+      "pet_cap": 7,
+      "reward_shells": 109134,
+      "reward_pearls": 53
+    },
+    {
+      "level": 107,
+      "title": "星雲傳說 Lv.107",
+      "fish_cap": 136,
+      "pet_cap": 7,
+      "reward_shells": 110682,
+      "reward_pearls": 53
+    },
+    {
+      "level": 108,
+      "title": "星雲傳說 Lv.108",
+      "fish_cap": 136,
+      "pet_cap": 7,
+      "reward_shells": 112237,
+      "reward_pearls": 54
+    },
+    {
+      "level": 109,
+      "title": "星雲傳說 Lv.109",
+      "fish_cap": 137,
+      "pet_cap": 7,
+      "reward_shells": 113799,
+      "reward_pearls": 54
+    },
+    {
+      "level": 110,
+      "title": "星雲傳說 Lv.110",
+      "fish_cap": 137,
+      "pet_cap": 7,
+      "reward_shells": 115369,
+      "reward_pearls": 55
+    },
+    {
+      "level": 111,
+      "title": "星雲傳說 Lv.111",
+      "fish_cap": 138,
+      "pet_cap": 7,
+      "reward_shells": 116946,
+      "reward_pearls": 55
+    },
+    {
+      "level": 112,
+      "title": "星雲傳說 Lv.112",
+      "fish_cap": 138,
+      "pet_cap": 7,
+      "reward_shells": 118530,
+      "reward_pearls": 56
+    },
+    {
+      "level": 113,
+      "title": "星雲傳說 Lv.113",
+      "fish_cap": 139,
+      "pet_cap": 7,
+      "reward_shells": 120121,
+      "reward_pearls": 56
+    },
+    {
+      "level": 114,
+      "title": "星雲傳說 Lv.114",
+      "fish_cap": 139,
+      "pet_cap": 7,
+      "reward_shells": 121719,
+      "reward_pearls": 57
+    },
+    {
+      "level": 115,
+      "title": "星雲傳說 Lv.115",
+      "fish_cap": 140,
+      "pet_cap": 7,
+      "reward_shells": 123324,
+      "reward_pearls": 57
+    },
+    {
+      "level": 116,
+      "title": "星雲傳說 Lv.116",
+      "fish_cap": 140,
+      "pet_cap": 7,
+      "reward_shells": 124936,
+      "reward_pearls": 58
+    },
+    {
+      "level": 117,
+      "title": "星雲傳說 Lv.117",
+      "fish_cap": 141,
+      "pet_cap": 7,
+      "reward_shells": 126555,
+      "reward_pearls": 58
+    },
+    {
+      "level": 118,
+      "title": "星雲傳說 Lv.118",
+      "fish_cap": 141,
+      "pet_cap": 7,
+      "reward_shells": 128181,
+      "reward_pearls": 59
+    },
+    {
+      "level": 119,
+      "title": "星雲傳說 Lv.119",
+      "fish_cap": 142,
+      "pet_cap": 7,
+      "reward_shells": 129814,
+      "reward_pearls": 59
+    },
+    {
+      "level": 120,
+      "title": "星雲傳說 Lv.120",
+      "fish_cap": 142,
+      "pet_cap": 7,
+      "reward_shells": 131453,
+      "reward_pearls": 60
+    },
+    {
+      "level": 121,
+      "title": "星雲傳說 Lv.121",
+      "fish_cap": 143,
+      "pet_cap": 7,
+      "reward_shells": 133100,
+      "reward_pearls": 60
+    },
+    {
+      "level": 122,
+      "title": "星雲傳說 Lv.122",
+      "fish_cap": 143,
+      "pet_cap": 7,
+      "reward_shells": 134753,
+      "reward_pearls": 61
+    },
+    {
+      "level": 123,
+      "title": "星雲傳說 Lv.123",
+      "fish_cap": 144,
+      "pet_cap": 7,
+      "reward_shells": 136414,
+      "reward_pearls": 61
+    },
+    {
+      "level": 124,
+      "title": "星雲傳說 Lv.124",
+      "fish_cap": 144,
+      "pet_cap": 7,
+      "reward_shells": 138081,
+      "reward_pearls": 62
+    },
+    {
+      "level": 125,
+      "title": "星雲傳說 Lv.125",
+      "fish_cap": 145,
+      "pet_cap": 7,
+      "reward_shells": 139754,
+      "reward_pearls": 62
+    },
+    {
+      "level": 126,
+      "title": "星雲傳說 Lv.126",
+      "fish_cap": 145,
+      "pet_cap": 7,
+      "reward_shells": 141435,
+      "reward_pearls": 63
+    },
+    {
+      "level": 127,
+      "title": "星雲傳說 Lv.127",
+      "fish_cap": 146,
+      "pet_cap": 7,
+      "reward_shells": 143122,
+      "reward_pearls": 63
+    },
+    {
+      "level": 128,
+      "title": "星雲傳說 Lv.128",
+      "fish_cap": 146,
+      "pet_cap": 7,
+      "reward_shells": 144815,
+      "reward_pearls": 64
+    },
+    {
+      "level": 129,
+      "title": "星雲傳說 Lv.129",
+      "fish_cap": 147,
+      "pet_cap": 7,
+      "reward_shells": 146516,
+      "reward_pearls": 64
+    },
+    {
+      "level": 130,
+      "title": "星雲傳說 Lv.130",
+      "fish_cap": 147,
+      "pet_cap": 8,
+      "reward_shells": 148223,
+      "reward_pearls": 65
+    },
+    {
+      "level": 131,
+      "title": "星雲傳說 Lv.131",
+      "fish_cap": 148,
+      "pet_cap": 8,
+      "reward_shells": 149936,
+      "reward_pearls": 65
+    },
+    {
+      "level": 132,
+      "title": "星雲傳說 Lv.132",
+      "fish_cap": 148,
+      "pet_cap": 8,
+      "reward_shells": 151656,
+      "reward_pearls": 66
+    },
+    {
+      "level": 133,
+      "title": "星雲傳說 Lv.133",
+      "fish_cap": 149,
+      "pet_cap": 8,
+      "reward_shells": 153383,
+      "reward_pearls": 66
+    },
+    {
+      "level": 134,
+      "title": "星雲傳說 Lv.134",
+      "fish_cap": 149,
+      "pet_cap": 8,
+      "reward_shells": 155116,
+      "reward_pearls": 67
+    },
+    {
+      "level": 135,
+      "title": "星雲傳說 Lv.135",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 156856,
+      "reward_pearls": 67
+    },
+    {
+      "level": 136,
+      "title": "星雲傳說 Lv.136",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 158602,
+      "reward_pearls": 68
+    },
+    {
+      "level": 137,
+      "title": "星雲傳說 Lv.137",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 160354,
+      "reward_pearls": 68
+    },
+    {
+      "level": 138,
+      "title": "星雲傳說 Lv.138",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 162113,
+      "reward_pearls": 69
+    },
+    {
+      "level": 139,
+      "title": "星雲傳說 Lv.139",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 163879,
+      "reward_pearls": 69
+    },
+    {
+      "level": 140,
+      "title": "星雲傳說 Lv.140",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 165650,
+      "reward_pearls": 70
+    },
+    {
+      "level": 141,
+      "title": "星雲傳說 Lv.141",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 167428,
+      "reward_pearls": 70
+    },
+    {
+      "level": 142,
+      "title": "星雲傳說 Lv.142",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 169213,
+      "reward_pearls": 71
+    },
+    {
+      "level": 143,
+      "title": "星雲傳說 Lv.143",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 171003,
+      "reward_pearls": 71
+    },
+    {
+      "level": 144,
+      "title": "星雲傳說 Lv.144",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 172800,
+      "reward_pearls": 72
+    },
+    {
+      "level": 145,
+      "title": "星雲傳說 Lv.145",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 174603,
+      "reward_pearls": 72
+    },
+    {
+      "level": 146,
+      "title": "星雲傳說 Lv.146",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 176412,
+      "reward_pearls": 73
+    },
+    {
+      "level": 147,
+      "title": "星雲傳說 Lv.147",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 178228,
+      "reward_pearls": 73
+    },
+    {
+      "level": 148,
+      "title": "星雲傳說 Lv.148",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 180050,
+      "reward_pearls": 74
+    },
+    {
+      "level": 149,
+      "title": "星雲傳說 Lv.149",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 181878,
+      "reward_pearls": 74
+    },
+    {
+      "level": 150,
+      "title": "星雲海神",
+      "fish_cap": 150,
+      "pet_cap": 8,
+      "reward_shells": 183712,
+      "reward_pearls": 75
+    }
+  ]
+}

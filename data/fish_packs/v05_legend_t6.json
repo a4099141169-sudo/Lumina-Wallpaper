@@ -1,0 +1,667 @@
+{
+  "pack_id": "v05_legend_t6",
+  "pack_name": "T4/T6 終局傳說系（v0.5 新增 20 種，湊齊 100 種基礎魚）",
+  "schema_version": 5,
+  "fish": [
+    {
+      "id": "t4_legend_01",
+      "name": "極光仙子魚",
+      "tier": 4,
+      "unlock_level": 76,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 138000,
+        "star_pearls": 28
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_01",
+        "item_name": "極光仙子魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 31200,
+        "exp_reward": 660,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_01.png"
+    },
+    {
+      "id": "t4_legend_02",
+      "name": "星塵孔雀魚",
+      "tier": 4,
+      "unlock_level": 80,
+      "body_template": "goldfish_veil",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 156000,
+        "star_pearls": 31
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_02",
+        "item_name": "星塵孔雀魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 34400,
+        "exp_reward": 700,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_02.png"
+    },
+    {
+      "id": "t4_legend_03",
+      "name": "銀河天使魚",
+      "tier": 4,
+      "unlock_level": 84,
+      "body_template": "ryukin_arch",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 174000,
+        "star_pearls": 34
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_03",
+        "item_name": "銀河天使魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 37600,
+        "exp_reward": 740,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_03.png"
+    },
+    {
+      "id": "t4_legend_04",
+      "name": "日蝕龍魚",
+      "tier": 4,
+      "unlock_level": 88,
+      "body_template": "guppy_fan",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 192000,
+        "star_pearls": 37
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_04",
+        "item_name": "日蝕龍魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 40800,
+        "exp_reward": 780,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_04.png"
+    },
+    {
+      "id": "t4_legend_05",
+      "name": "月華鳳尾魚",
+      "tier": 4,
+      "unlock_level": 92,
+      "body_template": "angel_ribbon",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 210000,
+        "star_pearls": 40
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_05",
+        "item_name": "月華鳳尾魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 44000,
+        "exp_reward": 820,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_05.png"
+    },
+    {
+      "id": "t4_legend_06",
+      "name": "琉璃海神魚",
+      "tier": 4,
+      "unlock_level": 96,
+      "body_template": "butterfly_tall",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 228000,
+        "star_pearls": 43
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_06",
+        "item_name": "琉璃海神魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 47200,
+        "exp_reward": 860,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_06.png"
+    },
+    {
+      "id": "t4_legend_07",
+      "name": "翡翠星雲魚",
+      "tier": 4,
+      "unlock_level": 100,
+      "body_template": "goldfish_veil",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 246000,
+        "star_pearls": 46
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_07",
+        "item_name": "翡翠星雲魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 50400,
+        "exp_reward": 900,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_07.png"
+    },
+    {
+      "id": "t4_legend_08",
+      "name": "琥珀太陽魚",
+      "tier": 4,
+      "unlock_level": 104,
+      "body_template": "ryukin_arch",
+      "scale": 1.24,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 264000,
+        "star_pearls": 49
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t4_legend_08",
+        "item_name": "琥珀太陽魚聖珠",
+        "base_cooldown_sec": 14400,
+        "base_value_shells": 53600,
+        "exp_reward": 940,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t4_legend_08.png"
+    },
+    {
+      "id": "t6_legend_09",
+      "name": "霓虹極星魚",
+      "tier": 6,
+      "unlock_level": 108,
+      "body_template": "guppy_fan",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 282000,
+        "star_pearls": 52
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_09",
+        "item_name": "霓虹極星魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 56800,
+        "exp_reward": 980,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_09.png"
+    },
+    {
+      "id": "t6_legend_10",
+      "name": "蒼穹飛翼魚",
+      "tier": 6,
+      "unlock_level": 112,
+      "body_template": "angel_ribbon",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 300000,
+        "star_pearls": 55
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_10",
+        "item_name": "蒼穹飛翼魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 60000,
+        "exp_reward": 1020,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_10.png"
+    },
+    {
+      "id": "t6_legend_11",
+      "name": "紫薇皇冠魚",
+      "tier": 6,
+      "unlock_level": 116,
+      "body_template": "butterfly_tall",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 318000,
+        "star_pearls": 58
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_11",
+        "item_name": "紫薇皇冠魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 63200,
+        "exp_reward": 1060,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_11.png"
+    },
+    {
+      "id": "t6_legend_12",
+      "name": "霜晶蝶翼魚",
+      "tier": 6,
+      "unlock_level": 120,
+      "body_template": "goldfish_veil",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 336000,
+        "star_pearls": 61
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_12",
+        "item_name": "霜晶蝶翼魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 66400,
+        "exp_reward": 1100,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_12.png"
+    },
+    {
+      "id": "t6_legend_13",
+      "name": "熾焰鳳凰魚",
+      "tier": 6,
+      "unlock_level": 124,
+      "body_template": "ryukin_arch",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 354000,
+        "star_pearls": 64
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_13",
+        "item_name": "熾焰鳳凰魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 69600,
+        "exp_reward": 1140,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_13.png"
+    },
+    {
+      "id": "t6_legend_14",
+      "name": "太虛幻光魚",
+      "tier": 6,
+      "unlock_level": 128,
+      "body_template": "guppy_fan",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 372000,
+        "star_pearls": 67
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_14",
+        "item_name": "太虛幻光魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 72800,
+        "exp_reward": 1180,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_14.png"
+    },
+    {
+      "id": "t6_legend_15",
+      "name": "晨曦彩虹魚",
+      "tier": 6,
+      "unlock_level": 132,
+      "body_template": "angel_ribbon",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 390000,
+        "star_pearls": 70
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_15",
+        "item_name": "晨曦彩虹魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 76000,
+        "exp_reward": 1220,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_15.png"
+    },
+    {
+      "id": "t6_legend_16",
+      "name": "永晝金鱗魚",
+      "tier": 6,
+      "unlock_level": 136,
+      "body_template": "butterfly_tall",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 408000,
+        "star_pearls": 73
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_16",
+        "item_name": "永晝金鱗魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 79200,
+        "exp_reward": 1260,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_16.png"
+    },
+    {
+      "id": "t6_legend_17",
+      "name": "星河鯨幼靈",
+      "tier": 6,
+      "unlock_level": 140,
+      "body_template": "goldfish_veil",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 426000,
+        "star_pearls": 76
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_17",
+        "item_name": "星河鯨幼靈聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 82400,
+        "exp_reward": 1300,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_17.png"
+    },
+    {
+      "id": "t6_legend_18",
+      "name": "幻夢水母王",
+      "tier": 6,
+      "unlock_level": 144,
+      "body_template": "ryukin_arch",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 444000,
+        "star_pearls": 79
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_18",
+        "item_name": "幻夢水母王聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 85600,
+        "exp_reward": 1340,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_18.png"
+    },
+    {
+      "id": "t6_legend_19",
+      "name": "潮汐守望龍",
+      "tier": 6,
+      "unlock_level": 148,
+      "body_template": "guppy_fan",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#7AB6F8",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 462000,
+        "star_pearls": 82
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_19",
+        "item_name": "潮汐守望龍聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 88800,
+        "exp_reward": 1380,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_19.png"
+    },
+    {
+      "id": "t6_legend_20",
+      "name": "微光創世魚",
+      "tier": 6,
+      "unlock_level": 150,
+      "body_template": "angel_ribbon",
+      "scale": 1.32,
+      "palette": {
+        "primary": "#F6B8E2",
+        "secondary": "#FFE694",
+        "fin": "#B8F4FF",
+        "line": "#2E3A64",
+        "highlight": "#FFFDF8",
+        "glow": "#D8E8FF"
+      },
+      "cost": {
+        "shells": 480000,
+        "star_pearls": 85
+      },
+      "growth_food_needed": 12,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_t6_legend_20",
+        "item_name": "微光創世魚聖珠",
+        "base_cooldown_sec": 18000,
+        "base_value_shells": 92000,
+        "exp_reward": 1420,
+        "crown_pearl_chance": 0.4
+      },
+      "synergy_tank": "tank05_nebula",
+      "pavilion": "nebula_legend",
+      "asset_override": "assets/fish/t6_legend_20.png"
+    }
+  ]
+}

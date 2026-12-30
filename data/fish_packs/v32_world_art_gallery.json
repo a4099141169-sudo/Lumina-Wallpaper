@@ -1,0 +1,4297 @@
+{
+  "pack_id": "v32_world_art_gallery",
+  "pack_name": "世界名畫美術館包",
+  "schema_version": 9,
+  "fish": [
+    {
+      "id": "art_gallery_001",
+      "name": "星夜畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 42,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 1760,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_001",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 150,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_001.png"
+    },
+    {
+      "id": "art_gallery_002",
+      "name": "星夜金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 42,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 1951,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_002",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 166,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_002.png"
+    },
+    {
+      "id": "art_gallery_003",
+      "name": "星夜彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 43,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 2142,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_003",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 182,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_003.png"
+    },
+    {
+      "id": "art_gallery_004",
+      "name": "星夜油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 43,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 2333,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_004",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 198,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_004.png"
+    },
+    {
+      "id": "art_gallery_005",
+      "name": "星夜筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 44,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 2524,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_005",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 215,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_005.png"
+    },
+    {
+      "id": "art_gallery_006",
+      "name": "星夜印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 44,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 2715,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_006",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 231,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_006.png"
+    },
+    {
+      "id": "art_gallery_007",
+      "name": "星夜光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 45,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 2906,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_007",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 247,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_007.png"
+    },
+    {
+      "id": "art_gallery_008",
+      "name": "星夜琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 45,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 3097,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_008",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 263,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_008.png"
+    },
+    {
+      "id": "art_gallery_009",
+      "name": "星夜詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 45,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 3288,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_009",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 279,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_009.png"
+    },
+    {
+      "id": "art_gallery_010",
+      "name": "星夜典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 46,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 3479,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_010",
+        "item_name": "星夜顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 296,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_010.png"
+    },
+    {
+      "id": "art_gallery_011",
+      "name": "睡蓮池畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 46,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 3670,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_011",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 312,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_011.png"
+    },
+    {
+      "id": "art_gallery_012",
+      "name": "睡蓮池金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 47,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 3861,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_012",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 328,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_012.png"
+    },
+    {
+      "id": "art_gallery_013",
+      "name": "睡蓮池彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 47,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 4052,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_013",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 344,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_013.png"
+    },
+    {
+      "id": "art_gallery_014",
+      "name": "睡蓮池油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 47,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 4243,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_014",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 361,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_014.png"
+    },
+    {
+      "id": "art_gallery_015",
+      "name": "睡蓮池筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 48,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 4434,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_015",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 377,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_015.png"
+    },
+    {
+      "id": "art_gallery_016",
+      "name": "睡蓮池印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 48,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 4625,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_016",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 393,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_016.png"
+    },
+    {
+      "id": "art_gallery_017",
+      "name": "睡蓮池光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 49,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 4816,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_017",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 409,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_017.png"
+    },
+    {
+      "id": "art_gallery_018",
+      "name": "睡蓮池琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 49,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 5007,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_018",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 426,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_018.png"
+    },
+    {
+      "id": "art_gallery_019",
+      "name": "睡蓮池詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 50,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 5198,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_019",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 442,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_019.png"
+    },
+    {
+      "id": "art_gallery_020",
+      "name": "睡蓮池典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 50,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 5389,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_020",
+        "item_name": "睡蓮池顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 458,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_020.png"
+    },
+    {
+      "id": "art_gallery_021",
+      "name": "向日葵畫畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 50,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 5580,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_021",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 474,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_021.png"
+    },
+    {
+      "id": "art_gallery_022",
+      "name": "向日葵畫金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 51,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 5771,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_022",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 491,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_022.png"
+    },
+    {
+      "id": "art_gallery_023",
+      "name": "向日葵畫彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 51,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 5962,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_023",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 507,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_023.png"
+    },
+    {
+      "id": "art_gallery_024",
+      "name": "向日葵畫油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 52,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 6153,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_024",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 523,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_024.png"
+    },
+    {
+      "id": "art_gallery_025",
+      "name": "向日葵畫筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 52,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 6344,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_025",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 539,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_025.png"
+    },
+    {
+      "id": "art_gallery_026",
+      "name": "向日葵畫印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 52,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 6535,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_026",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 555,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_026.png"
+    },
+    {
+      "id": "art_gallery_027",
+      "name": "向日葵畫光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 53,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 6726,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_027",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 572,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_027.png"
+    },
+    {
+      "id": "art_gallery_028",
+      "name": "向日葵畫琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 53,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 6917,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_028",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 588,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_028.png"
+    },
+    {
+      "id": "art_gallery_029",
+      "name": "向日葵畫詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 54,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 7108,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_029",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 604,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_029.png"
+    },
+    {
+      "id": "art_gallery_030",
+      "name": "向日葵畫典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 54,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 7299,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_030",
+        "item_name": "向日葵畫顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 620,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_030.png"
+    },
+    {
+      "id": "art_gallery_031",
+      "name": "日出印象畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 55,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 7490,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_031",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 637,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_031.png"
+    },
+    {
+      "id": "art_gallery_032",
+      "name": "日出印象金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 55,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 7681,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_032",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 653,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_032.png"
+    },
+    {
+      "id": "art_gallery_033",
+      "name": "日出印象彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 55,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 7872,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_033",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 669,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_033.png"
+    },
+    {
+      "id": "art_gallery_034",
+      "name": "日出印象油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 56,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 8063,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_034",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 685,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_034.png"
+    },
+    {
+      "id": "art_gallery_035",
+      "name": "日出印象筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 56,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 8254,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_035",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 702,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_035.png"
+    },
+    {
+      "id": "art_gallery_036",
+      "name": "日出印象印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 57,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 8445,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_036",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 718,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_036.png"
+    },
+    {
+      "id": "art_gallery_037",
+      "name": "日出印象光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 57,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 8636,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_037",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 734,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_037.png"
+    },
+    {
+      "id": "art_gallery_038",
+      "name": "日出印象琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 57,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 8827,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_038",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 750,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_038.png"
+    },
+    {
+      "id": "art_gallery_039",
+      "name": "日出印象詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 58,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 9018,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_039",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 767,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_039.png"
+    },
+    {
+      "id": "art_gallery_040",
+      "name": "日出印象典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 58,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 9209,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_040",
+        "item_name": "日出印象顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 783,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_040.png"
+    },
+    {
+      "id": "art_gallery_041",
+      "name": "珍珠耳環畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 59,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 9400,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_041",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 799,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_041.png"
+    },
+    {
+      "id": "art_gallery_042",
+      "name": "珍珠耳環金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 59,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 9591,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_042",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 815,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_042.png"
+    },
+    {
+      "id": "art_gallery_043",
+      "name": "珍珠耳環彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 60,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 9782,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_043",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 831,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_043.png"
+    },
+    {
+      "id": "art_gallery_044",
+      "name": "珍珠耳環油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 60,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 9973,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_044",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 848,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_044.png"
+    },
+    {
+      "id": "art_gallery_045",
+      "name": "珍珠耳環筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 60,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 10164,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_045",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 864,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_045.png"
+    },
+    {
+      "id": "art_gallery_046",
+      "name": "珍珠耳環印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 61,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 10355,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_046",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 880,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_046.png"
+    },
+    {
+      "id": "art_gallery_047",
+      "name": "珍珠耳環光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 61,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 10546,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_047",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 896,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_047.png"
+    },
+    {
+      "id": "art_gallery_048",
+      "name": "珍珠耳環琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 62,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 10737,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_048",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 913,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_048.png"
+    },
+    {
+      "id": "art_gallery_049",
+      "name": "珍珠耳環詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 62,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 10928,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_049",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 929,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_049.png"
+    },
+    {
+      "id": "art_gallery_050",
+      "name": "珍珠耳環典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 63,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 11119,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_050",
+        "item_name": "珍珠耳環顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 945,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_050.png"
+    },
+    {
+      "id": "art_gallery_051",
+      "name": "浮世浪畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 63,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 11310,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_051",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 961,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_051.png"
+    },
+    {
+      "id": "art_gallery_052",
+      "name": "浮世浪金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 63,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 11501,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_052",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 978,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_052.png"
+    },
+    {
+      "id": "art_gallery_053",
+      "name": "浮世浪彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 64,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 11692,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_053",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 994,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_053.png"
+    },
+    {
+      "id": "art_gallery_054",
+      "name": "浮世浪油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 64,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 11883,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_054",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1010,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_054.png"
+    },
+    {
+      "id": "art_gallery_055",
+      "name": "浮世浪筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 65,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 12074,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_055",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1026,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_055.png"
+    },
+    {
+      "id": "art_gallery_056",
+      "name": "浮世浪印象魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 65,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 12265,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_056",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1043,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_056.png"
+    },
+    {
+      "id": "art_gallery_057",
+      "name": "浮世浪光斑魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 65,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 12456,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_057",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1059,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_057.png"
+    },
+    {
+      "id": "art_gallery_058",
+      "name": "浮世浪琉璃魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 66,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 12647,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_058",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1075,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_058.png"
+    },
+    {
+      "id": "art_gallery_059",
+      "name": "浮世浪詩韻魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 66,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 12838,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_059",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1091,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_059.png"
+    },
+    {
+      "id": "art_gallery_060",
+      "name": "浮世浪典藏魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 67,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 13029,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_060",
+        "item_name": "浮世浪顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1107,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_060.png"
+    },
+    {
+      "id": "art_gallery_061",
+      "name": "金箔吻畫影魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 67,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 13220,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_061",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1124,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_061.png"
+    },
+    {
+      "id": "art_gallery_062",
+      "name": "金箔吻金框魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 68,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 13411,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_062",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1140,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_062.png"
+    },
+    {
+      "id": "art_gallery_063",
+      "name": "金箔吻彩釉魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 68,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 13602,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_063",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1156,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_063.png"
+    },
+    {
+      "id": "art_gallery_064",
+      "name": "金箔吻油畫鯛",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 68,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 13793,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_064",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1172,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_064.png"
+    },
+    {
+      "id": "art_gallery_065",
+      "name": "金箔吻筆觸魚",
+      "tier": 4,
+      "pavilion": "art_gallery",
+      "unlock_level": 69,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 13984,
+        "star_pearls": 1
+      },
+      "growth_food_needed": 8,
+      "crown_drops_needed": 20,
+      "drop": {
+        "item_id": "drop_art_gallery_065",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 8460,
+        "base_value_shells": 1189,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.2
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_065.png"
+    },
+    {
+      "id": "art_gallery_066",
+      "name": "金箔吻印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 69,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 57991,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_066",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4929,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_066.png"
+    },
+    {
+      "id": "art_gallery_067",
+      "name": "金箔吻光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 70,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 58772,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_067",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 4996,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_067.png"
+    },
+    {
+      "id": "art_gallery_068",
+      "name": "金箔吻琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 70,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 59553,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_068",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5062,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_068.png"
+    },
+    {
+      "id": "art_gallery_069",
+      "name": "金箔吻詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 70,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 60335,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_069",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5128,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_069.png"
+    },
+    {
+      "id": "art_gallery_070",
+      "name": "金箔吻典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 71,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 61116,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_070",
+        "item_name": "金箔吻顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5195,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_070.png"
+    },
+    {
+      "id": "art_gallery_071",
+      "name": "夢境鐘畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 71,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 61898,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_071",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5261,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_071.png"
+    },
+    {
+      "id": "art_gallery_072",
+      "name": "夢境鐘金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 72,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 62679,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_072",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5328,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_072.png"
+    },
+    {
+      "id": "art_gallery_073",
+      "name": "夢境鐘彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 72,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 63460,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_073",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5394,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_073.png"
+    },
+    {
+      "id": "art_gallery_074",
+      "name": "夢境鐘油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 73,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 64242,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_074",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5461,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_074.png"
+    },
+    {
+      "id": "art_gallery_075",
+      "name": "夢境鐘筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 73,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 65023,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_075",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5527,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_075.png"
+    },
+    {
+      "id": "art_gallery_076",
+      "name": "夢境鐘印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 73,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 65805,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_076",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5593,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_076.png"
+    },
+    {
+      "id": "art_gallery_077",
+      "name": "夢境鐘光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 74,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 66586,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_077",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5660,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_077.png"
+    },
+    {
+      "id": "art_gallery_078",
+      "name": "夢境鐘琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 74,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 67367,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_078",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5726,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_078.png"
+    },
+    {
+      "id": "art_gallery_079",
+      "name": "夢境鐘詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 75,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 68149,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_079",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5793,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_079.png"
+    },
+    {
+      "id": "art_gallery_080",
+      "name": "夢境鐘典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 75,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 68930,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_080",
+        "item_name": "夢境鐘顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5859,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_080.png"
+    },
+    {
+      "id": "art_gallery_081",
+      "name": "秋林畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 75,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 69712,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_081",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5926,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_081.png"
+    },
+    {
+      "id": "art_gallery_082",
+      "name": "秋林金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 76,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 70493,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_082",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 5992,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_082.png"
+    },
+    {
+      "id": "art_gallery_083",
+      "name": "秋林彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 76,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 71274,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_083",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6058,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_083.png"
+    },
+    {
+      "id": "art_gallery_084",
+      "name": "秋林油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 77,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 72056,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_084",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6125,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_084.png"
+    },
+    {
+      "id": "art_gallery_085",
+      "name": "秋林筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 77,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 72837,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_085",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6191,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_085.png"
+    },
+    {
+      "id": "art_gallery_086",
+      "name": "秋林印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 78,
+      "body_template": "ryukin_arch",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 73619,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_086",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6258,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_086.png"
+    },
+    {
+      "id": "art_gallery_087",
+      "name": "秋林光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 78,
+      "body_template": "damselfish_oval",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 74400,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_087",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6324,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_087.png"
+    },
+    {
+      "id": "art_gallery_088",
+      "name": "秋林琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 78,
+      "body_template": "goldfish_veil",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 75181,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_088",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6390,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_088.png"
+    },
+    {
+      "id": "art_gallery_089",
+      "name": "秋林詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 79,
+      "body_template": "guppy_fan",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 75963,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_089",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6457,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_089.png"
+    },
+    {
+      "id": "art_gallery_090",
+      "name": "秋林典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 79,
+      "body_template": "tetra_sleek",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 76744,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_090",
+        "item_name": "秋林顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6523,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_090.png"
+    },
+    {
+      "id": "art_gallery_091",
+      "name": "晨霧港畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 80,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 77526,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_091",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6590,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_091.png"
+    },
+    {
+      "id": "art_gallery_092",
+      "name": "晨霧港金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 80,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 78307,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_092",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6656,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_092.png"
+    },
+    {
+      "id": "art_gallery_093",
+      "name": "晨霧港彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 81,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 79088,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_093",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6722,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_093.png"
+    },
+    {
+      "id": "art_gallery_094",
+      "name": "晨霧港油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 81,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 79870,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_094",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6789,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_094.png"
+    },
+    {
+      "id": "art_gallery_095",
+      "name": "晨霧港筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 81,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 80651,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_095",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6855,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_095.png"
+    },
+    {
+      "id": "art_gallery_096",
+      "name": "晨霧港印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 82,
+      "body_template": "damselfish_oval",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 81433,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_096",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6922,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_096.png"
+    },
+    {
+      "id": "art_gallery_097",
+      "name": "晨霧港光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 82,
+      "body_template": "goldfish_veil",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 82214,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_097",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 6988,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_097.png"
+    },
+    {
+      "id": "art_gallery_098",
+      "name": "晨霧港琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 83,
+      "body_template": "guppy_fan",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 82995,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_098",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7055,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_098.png"
+    },
+    {
+      "id": "art_gallery_099",
+      "name": "晨霧港詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 83,
+      "body_template": "tetra_sleek",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 83777,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_099",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7121,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_099.png"
+    },
+    {
+      "id": "art_gallery_100",
+      "name": "晨霧港典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 83,
+      "body_template": "angel_ribbon",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 84558,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_100",
+        "item_name": "晨霧港顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7187,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_100.png"
+    },
+    {
+      "id": "art_gallery_101",
+      "name": "月光曲畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 84,
+      "body_template": "angel_ribbon",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 85340,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_101",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7254,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_101.png"
+    },
+    {
+      "id": "art_gallery_102",
+      "name": "月光曲金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 84,
+      "body_template": "butterfly_tall",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 86121,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_102",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7320,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_102.png"
+    },
+    {
+      "id": "art_gallery_103",
+      "name": "月光曲彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 85,
+      "body_template": "puffer_chubby",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 86902,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_103",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7387,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_103.png"
+    },
+    {
+      "id": "art_gallery_104",
+      "name": "月光曲油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 85,
+      "body_template": "ryukin_arch",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 87684,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_104",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7453,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_104.png"
+    },
+    {
+      "id": "art_gallery_105",
+      "name": "月光曲筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 86,
+      "body_template": "damselfish_oval",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 88465,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_105",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7520,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_105.png"
+    },
+    {
+      "id": "art_gallery_106",
+      "name": "月光曲印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 86,
+      "body_template": "goldfish_veil",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 89247,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_106",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7586,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_106.png"
+    },
+    {
+      "id": "art_gallery_107",
+      "name": "月光曲光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 86,
+      "body_template": "guppy_fan",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 90028,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_107",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7652,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_107.png"
+    },
+    {
+      "id": "art_gallery_108",
+      "name": "月光曲琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 87,
+      "body_template": "tetra_sleek",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 90809,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_108",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7719,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_108.png"
+    },
+    {
+      "id": "art_gallery_109",
+      "name": "月光曲詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 87,
+      "body_template": "angel_ribbon",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 91591,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_109",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7785,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_109.png"
+    },
+    {
+      "id": "art_gallery_110",
+      "name": "月光曲典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 88,
+      "body_template": "butterfly_tall",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 92372,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_110",
+        "item_name": "月光曲顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7852,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_110.png"
+    },
+    {
+      "id": "art_gallery_111",
+      "name": "彩色窗畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 88,
+      "body_template": "butterfly_tall",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 93153,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_111",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7918,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_111.png"
+    },
+    {
+      "id": "art_gallery_112",
+      "name": "彩色窗金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 88,
+      "body_template": "puffer_chubby",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 93935,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_112",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 7984,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_112.png"
+    },
+    {
+      "id": "art_gallery_113",
+      "name": "彩色窗彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 89,
+      "body_template": "ryukin_arch",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 94716,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_113",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8051,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_113.png"
+    },
+    {
+      "id": "art_gallery_114",
+      "name": "彩色窗油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 89,
+      "body_template": "damselfish_oval",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 95498,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_114",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8117,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_114.png"
+    },
+    {
+      "id": "art_gallery_115",
+      "name": "彩色窗筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 90,
+      "body_template": "goldfish_veil",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 96279,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_115",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8184,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_115.png"
+    },
+    {
+      "id": "art_gallery_116",
+      "name": "彩色窗印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 90,
+      "body_template": "guppy_fan",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 97060,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_116",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8250,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_116.png"
+    },
+    {
+      "id": "art_gallery_117",
+      "name": "彩色窗光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 91,
+      "body_template": "tetra_sleek",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 97842,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_117",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8317,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_117.png"
+    },
+    {
+      "id": "art_gallery_118",
+      "name": "彩色窗琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 91,
+      "body_template": "angel_ribbon",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 98623,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_118",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8383,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_118.png"
+    },
+    {
+      "id": "art_gallery_119",
+      "name": "彩色窗詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 91,
+      "body_template": "butterfly_tall",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 99405,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_119",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8449,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_119.png"
+    },
+    {
+      "id": "art_gallery_120",
+      "name": "彩色窗典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 92,
+      "body_template": "puffer_chubby",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 100186,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_120",
+        "item_name": "彩色窗顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8516,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_120.png"
+    },
+    {
+      "id": "art_gallery_121",
+      "name": "水彩帆畫影魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 92,
+      "body_template": "puffer_chubby",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 100967,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_121",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8582,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_121.png"
+    },
+    {
+      "id": "art_gallery_122",
+      "name": "水彩帆金框魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 93,
+      "body_template": "ryukin_arch",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 101749,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_122",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8649,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_122.png"
+    },
+    {
+      "id": "art_gallery_123",
+      "name": "水彩帆彩釉魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 93,
+      "body_template": "damselfish_oval",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#6CD4CC",
+        "secondary": "#2E8C90",
+        "fin": "#C2FAF4",
+        "line": "#1A4A50",
+        "highlight": "#F2FFFD",
+        "glow": "#96F4EA"
+      },
+      "cost": {
+        "shells": 102530,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_123",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8715,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_123.png"
+    },
+    {
+      "id": "art_gallery_124",
+      "name": "水彩帆油畫鯛",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 93,
+      "body_template": "goldfish_veil",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#E8C688",
+        "secondary": "#A87C44",
+        "fin": "#FFF0CC",
+        "line": "#5C4020",
+        "highlight": "#FFFCF4",
+        "glow": "#FFDCA2"
+      },
+      "cost": {
+        "shells": 103312,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_124",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8782,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_124.png"
+    },
+    {
+      "id": "art_gallery_125",
+      "name": "水彩帆筆觸魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 94,
+      "body_template": "guppy_fan",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F6A4C2",
+        "secondary": "#D86E92",
+        "fin": "#FFE0EC",
+        "line": "#6C2E4A",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC4DC"
+      },
+      "cost": {
+        "shells": 104093,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_125",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8848,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_125.png"
+    },
+    {
+      "id": "art_gallery_126",
+      "name": "水彩帆印象魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 94,
+      "body_template": "tetra_sleek",
+      "scale": 0.98,
+      "palette": {
+        "primary": "#7CC8B4",
+        "secondary": "#388E84",
+        "fin": "#C6F6EC",
+        "line": "#1E4E4A",
+        "highlight": "#F2FFFC",
+        "glow": "#9AF6E8"
+      },
+      "cost": {
+        "shells": 104874,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_126",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8914,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_126.png"
+    },
+    {
+      "id": "art_gallery_127",
+      "name": "水彩帆光斑魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 95,
+      "body_template": "angel_ribbon",
+      "scale": 1.04,
+      "palette": {
+        "primary": "#FAD46E",
+        "secondary": "#D4963A",
+        "fin": "#FFF0B8",
+        "line": "#68481A",
+        "highlight": "#FFFCEE",
+        "glow": "#FFE68C"
+      },
+      "cost": {
+        "shells": 105656,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_127",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 8981,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_127.png"
+    },
+    {
+      "id": "art_gallery_128",
+      "name": "水彩帆琉璃魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 95,
+      "body_template": "butterfly_tall",
+      "scale": 1.1,
+      "palette": {
+        "primary": "#8EB4EC",
+        "secondary": "#4E74BA",
+        "fin": "#CEE4FF",
+        "line": "#223A64",
+        "highlight": "#F4FAFF",
+        "glow": "#B4D4FF"
+      },
+      "cost": {
+        "shells": 106437,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_128",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9047,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_128.png"
+    },
+    {
+      "id": "art_gallery_129",
+      "name": "水彩帆詩韻魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 96,
+      "body_template": "puffer_chubby",
+      "scale": 1.16,
+      "palette": {
+        "primary": "#B492E4",
+        "secondary": "#6E4EA8",
+        "fin": "#E2D2FC",
+        "line": "#38265E",
+        "highlight": "#FAF6FF",
+        "glow": "#D0B4FF"
+      },
+      "cost": {
+        "shells": 107219,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_129",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9114,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_129.png"
+    },
+    {
+      "id": "art_gallery_130",
+      "name": "水彩帆典藏魚",
+      "tier": 6,
+      "pavilion": "art_gallery",
+      "unlock_level": 96,
+      "body_template": "ryukin_arch",
+      "scale": 0.92,
+      "palette": {
+        "primary": "#F49A74",
+        "secondary": "#C85E44",
+        "fin": "#FFD6C0",
+        "line": "#622A1E",
+        "highlight": "#FFF8F2",
+        "glow": "#FFB896"
+      },
+      "cost": {
+        "shells": 108000,
+        "star_pearls": 8
+      },
+      "growth_food_needed": 10,
+      "crown_drops_needed": 24,
+      "drop": {
+        "item_id": "drop_art_gallery_130",
+        "item_name": "水彩帆顏料珠",
+        "base_cooldown_sec": 11700,
+        "base_value_shells": 9180,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.26
+      },
+      "synergy_tank": "tank04_sakura",
+      "asset_override": "assets/fish/art_gallery_130.png"
+    }
+  ]
+}

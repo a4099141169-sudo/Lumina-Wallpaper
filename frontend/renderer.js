@@ -3122,7 +3122,7 @@
       let speedBoost = 1.0;
 
       this._frameCounter = (this._frameCounter + 1) & 1;
-      this._throttleFishMesh = this.lowPowerMode || this.fishEntities.size > 45;
+      this._throttleFishMesh = this.lowPowerMode;
 
       for (let s = 0; s < substeps; s++) {
         const updateVisuals = s === substeps - 1;

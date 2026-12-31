@@ -246,3 +246,10 @@
   - [bridge_api.py](core/bridge_api.py) `apply_update()` 在完成原子存檔與 `shutdown()` 後強制執行 `os._exit(0)`，保證舊 `.exe` 行程確實結束並釋放所有 DLL。
   - [updater_trampoline.bat](tools/updater_trampoline.bat) 改採精確 CSV PID 檢查（`findstr /C:",\"%WAIT_PID%\","`），逾時自動 `taskkill /PID ... /T /F` 並清理殘留 `LuminaWallpaperTank.exe`，`robocopy` 重試降為 `/R:2 /W:1` 避免卡死數分鐘。
 - **更新日誌與正確工作目錄重啟**：全程寫入 `%APPDATA%\LuminaWallpaperTank\updater.log`，重啟改採 `start "" /D "%TARGET_DIR%"` 並於完成後清理暫存 payload。
+
+## v5.1.2（裝飾擴充至 173 件＋65 張新實圖＋取消 45 隻自動降頻｜`schema_version = 17`）
+- **裝飾目錄擴充（72 → 173 件）**：Lv.1–20 每級至少 2 件、Lv.21–150 每級至少 1 件，全面填補等級空窗，並附上 `prompts/GPT_DECOR_EXPANSION_PROMPTS.md` 12 批交接繪圖包。
+- **新增 65 張 ChatGPT 手繪透明實圖（0 問題通過檢查）**：
+  - Lv.1–20 全部 **20 件新裝飾實圖**（`assets/decor/` 合計 **66 張**，包含 2 款新底砂與 18 款可自由擺放的中／前景裝飾）。
+  - **45 種新魚實圖**（`assets/fish/` 合計 **275 張**，涵蓋花語、甜點、海底王國、四季限定與熱帶遠洋擴充魚種）。
+- **取消超過 45 隻魚自動降頻**：`frontend/renderer.js` 改為僅在玩家主動開啟「省電效能模式」時才啟用隔幀網格降載（`_throttleFishMesh = this.lowPowerMode`）。

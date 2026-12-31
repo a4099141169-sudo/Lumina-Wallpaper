@@ -114,7 +114,8 @@ def test_frontend_perf_downscaling_and_particle_caps() -> None:
     assert "skipSpineUpdate" in mesh
     assert "if (!skipSpineUpdate)" in mesh
     assert "this.swimPhase = (this.swimPhase + dt * wagFreq)" in mesh
-    assert "this._throttleFishMesh = this.lowPowerMode || this.fishEntities.size > 45;" in renderer
+    assert "this._throttleFishMesh = this.lowPowerMode;" in renderer
+    assert "this._throttleFishMesh = this.lowPowerMode ||" not in renderer
     assert "skipSpine" in renderer
 
     # Low-power caustics disable

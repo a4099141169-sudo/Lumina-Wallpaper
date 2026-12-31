@@ -86,7 +86,7 @@ def test_five_tier_badges_workshop_reserve_starchart_and_clean_rules() -> None:
 
 
 def test_version_and_updater_trampoline_save_whitelist() -> None:
-    assert _read("version.txt").strip() == "5.1.1"
+    assert _read("version.txt").strip() == "5.1.2"
     bat = _read("tools/updater_trampoline.bat")
     for guarded in ("save.json", "config.json", "*.bak", "*.tmp", ".env"):
         assert guarded in bat, f"Missing {guarded} exclusion in updater_trampoline.bat"
@@ -194,5 +194,73 @@ def test_v512_all_53_sliced_icons_and_reserve_transition_guards() -> None:
     assert ".nav-pool-pulse" in css
     assert ".fish-transfer-orb" in css
     assert ".reserve-card-leaving" in css
+
+
+def test_decor_catalog_zero_level_gaps_and_prompt_handover() -> None:
+    import json
+    from collections import Counter
+
+    raw = _read("data/decor_catalog.json")
+    assert "#000000" not in raw.lower()
+    doc = json.loads(raw)
+    items = doc["decor"]
+    assert len(items) == 173
+
+    ids = [d["id"] for d in items]
+    names = [d["name"] for d in items]
+    assert len(ids) == len(set(ids))
+    assert len(names) == len(set(names))
+
+    lv_cnt = Counter(int(d["unlock_level"]) for d in items)
+    for lv in range(1, 21):
+        assert lv_cnt[lv] >= 2, f"Lv.{lv} expected >= 2 decor items, got {lv_cnt[lv]}"
+    for lv in range(21, 151):
+        assert lv_cnt[lv] >= 1, f"Lv.{lv} expected >= 1 decor item, got {lv_cnt[lv]}"
+
+    for d in items:
+        assert d["asset_override"] == f"assets/decor/{d['id']}.png"
+
+    prompt_md = _read("prompts/GPT_DECOR_EXPANSION_PROMPTS.md")
+    assert "#000000" not in prompt_md.lower()
+    assert "file:///" not in prompt_md.lower()
+    for d in items:
+        if d["id"].startswith(("dec_reef_", "dec_abyss_glow_", "dec_abyss_lantern_", "dec_abyss_moon_", "dec_abyss_jelly_", "dec_abyss_obsidian_", "dec_abyss_prism_", "dec_abyss_pearl_", "dec_abyss_sunken_", "dec_abyss_star_", "dec_abyss_coral_candelabra", "dec_abyss_compass_", "dec_abyss_bubble_", "dec_abyss_veil_", "dec_atlantis_sundial", "dec_atlantis_harp", "dec_atlantis_amphora_", "dec_atlantis_mosaic_", "dec_atlantis_trident_", "dec_atlantis_lantern_", "dec_sakura_stone_", "dec_sakura_torii_", "dec_sakura_tea_", "dec_sakura_bonsai_", "dec_sakura_stepping_", "dec_sakura_bamboo_", "dec_sakura_parasol", "dec_sakura_folding_", "dec_sakura_koi_", "dec_sakura_bridge_", "dec_sakura_paper_", "dec_sakura_wind_", "dec_sakura_petal_", "dec_sakura_moon_", "dec_sakura_lotus_", "dec_nebula_star_", "dec_nebula_moon_", "dec_nebula_prism_", "dec_nebula_comet_", "dec_nebula_astro_", "dec_nebula_cloud_", "dec_nebula_sundial_", "dec_nebula_meteor_", "dec_nebula_celestial_", "dec_nebula_nebula_", "dec_nebula_aurora_", "dec_nebula_constellation_", "dec_nebula_saturn_", "dec_nebula_void_", "dec_nebula_telescope_", "dec_nebula_galaxy_", "dec_nebula_quasar_", "dec_nebula_crystal_", "dec_nebula_lunar_", "dec_nebula_zodiac_", "dec_nebula_eclipse_", "dec_nebula_opal_", "dec_nebula_cosmos_", "dec_nebula_planet_", "dec_nebula_nova_", "dec_nebula_drift_", "dec_nebula_ether_", "dec_nebula_chronos_", "dec_nebula_stardust_", "dec_nebula_galactic_", "dec_nebula_halo_", "dec_nebula_dawn_", "dec_nebula_orbit_", "dec_nebula_astral_", "dec_nebula_crown_", "dec_nebula_zenith_", "dec_nebula_supernova_", "dec_nebula_eternal_")):
+            assert f"{d['id']}.png" in prompt_md, f"Missing {d['id']}.png in prompt handover doc"
+
+
+def test_v512_65_new_art_pngs_discovered_by_manifest() -> None:
+    from core.bridge_api import AppCoordinator
+
+    new_decor = (
+        "dec_abyss_glow_mushrooms", "dec_abyss_jelly_bell", "dec_abyss_lantern_reed",
+        "dec_abyss_moon_shell", "dec_abyss_obsidian_sand", "dec_abyss_pearl_brazier",
+        "dec_abyss_prism_geode", "dec_abyss_star_arch", "dec_abyss_sunken_bell",
+        "dec_reef_anchor_moss", "dec_reef_bubble_amphora", "dec_reef_driftwood_bridge",
+        "dec_reef_fan_coral", "dec_reef_lighthouse_mini", "dec_reef_mermaid_bench",
+        "dec_reef_pearl_jar", "dec_reef_sand_coral", "dec_reef_sea_urchin_pot",
+        "dec_reef_shell_windchime", "dec_reef_starfish_bed",
+    )
+    new_fish = (
+        "botanical_001", "botanical_002",
+        "ocean_kingdom_058", "ocean_kingdom_059", "ocean_kingdom_060", "ocean_kingdom_061",
+        "ocean_kingdom_062", "ocean_kingdom_063", "ocean_kingdom_064", "ocean_kingdom_065",
+        "ocean_kingdom_066", "ocean_kingdom_067", "ocean_kingdom_068",
+        "patisserie_002", "patisserie_003", "patisserie_004", "patisserie_005",
+        "patisserie_006", "patisserie_007", "patisserie_008",
+        "season_autumn_044", "season_autumn_045", "season_autumn_046", "season_autumn_092", "season_autumn_093",
+        "season_spring_005", "season_spring_053",
+        "season_summer_001", "season_summer_049", "season_summer_096", "season_summer_097",
+        "season_winter_040", "season_winter_041", "season_winter_042", "season_winter_088", "season_winter_089", "season_winter_090",
+        "v20_trop_013", "v20_trop_014", "v20_trop_133", "v20_trop_134",
+        "v20_trop_253", "v20_trop_254", "v20_trop_373", "v20_trop_374",
+    )
+    coord = AppCoordinator(
+        BASE_DIR,
+        {"vx": 0, "vy": 0, "vw": 1920, "vh": 1080, "safeBottom": 64},
+        asset_base_url="http://127.0.0.1:0",
+    )
+    manifest = coord.scan_asset_manifest()
+    for stem in new_decor + new_fish:
+        assert stem in manifest, f"Missing new asset {stem} in scan_asset_manifest()"
 
 

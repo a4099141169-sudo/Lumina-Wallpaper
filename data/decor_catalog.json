@@ -86,6 +86,27 @@
       "asset_override": "assets/decor/dec_moss_pebbles.png"
     },
     {
+      "id": "dec_reef_starfish_bed",
+      "name": "海星柔沙小窩",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 2,
+      "cost": {
+        "shells": 1600
+      },
+      "beauty_score": 15,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFD8CE",
+        "mid": "#F28B82",
+        "dark": "#B85258",
+        "line": "#6D2E36"
+      },
+      "asset_override": "assets/decor/dec_reef_starfish_bed.png"
+    },
+    {
       "id": "dec_coral_brain",
       "name": "橘金腦珊瑚",
       "slot_layer": "midground",
@@ -105,6 +126,27 @@
         "line": "#6C3B1A"
       },
       "asset_override": "assets/decor/dec_coral_brain.png"
+    },
+    {
+      "id": "dec_reef_shell_windchime",
+      "name": "貝殼潮音風鈴",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "reef_harmony",
+      "unlock_level": 3,
+      "cost": {
+        "shells": 2400
+      },
+      "beauty_score": 19,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFE8CC",
+        "mid": "#F0A878",
+        "dark": "#B66448",
+        "line": "#6C3C2A"
+      },
+      "asset_override": "assets/decor/dec_reef_shell_windchime.png"
     },
     {
       "id": "dec_anemone_violet",
@@ -128,6 +170,27 @@
       "asset_override": "assets/decor/dec_anemone_violet.png"
     },
     {
+      "id": "dec_backdrop_wreck",
+      "name": "遠古沉船剪影",
+      "slot_layer": "backdrop",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 4,
+      "cost": {
+        "shells": 4200
+      },
+      "beauty_score": 26,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#6EAAB8",
+        "mid": "#3C6E86",
+        "dark": "#1E425C",
+        "line": "#18344A"
+      },
+      "asset_override": "assets/decor/dec_backdrop_wreck.png"
+    },
+    {
       "id": "dec_conch_lamp",
       "name": "發光海螺燈",
       "slot_layer": "foreground",
@@ -147,6 +210,48 @@
         "line": "#6E523A"
       },
       "asset_override": "assets/decor/dec_conch_lamp.png"
+    },
+    {
+      "id": "dec_reef_driftwood_bridge",
+      "name": "漂流木小拱橋",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "reef_harmony",
+      "unlock_level": 5,
+      "cost": {
+        "shells": 3800
+      },
+      "beauty_score": 25,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0D6",
+        "mid": "#E6C99E",
+        "dark": "#AE8D64",
+        "line": "#73583A"
+      },
+      "asset_override": "assets/decor/dec_reef_driftwood_bridge.png"
+    },
+    {
+      "id": "dec_filter_amber",
+      "name": "夕陽琥珀光幕",
+      "slot_layer": "filter",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 6,
+      "cost": {
+        "shells": 5600
+      },
+      "beauty_score": 32,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFE4B0",
+        "mid": "#F4B076",
+        "dark": "#C87852",
+        "line": "#8A4A30"
+      },
+      "asset_override": "assets/decor/dec_filter_amber.png"
     },
     {
       "id": "dec_giant_clam",
@@ -170,6 +275,69 @@
       "asset_override": "assets/decor/dec_giant_clam.png"
     },
     {
+      "id": "dec_reef_fan_coral",
+      "name": "珊瑚粉柔海扇",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "reef_harmony",
+      "unlock_level": 7,
+      "cost": {
+        "shells": 5400
+      },
+      "beauty_score": 30,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFD8CE",
+        "mid": "#F28B82",
+        "dark": "#B85258",
+        "line": "#6D2E36"
+      },
+      "asset_override": "assets/decor/dec_reef_fan_coral.png"
+    },
+    {
+      "id": "dec_reef_pearl_jar",
+      "name": "微光珍珠許願瓶",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 7,
+      "cost": {
+        "shells": 5800
+      },
+      "beauty_score": 31,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D4F7F0",
+        "mid": "#62C6B8",
+        "dark": "#2C7E7C",
+        "line": "#1D4E4E"
+      },
+      "asset_override": "assets/decor/dec_reef_pearl_jar.png"
+    },
+    {
+      "id": "dec_reef_anchor_moss",
+      "name": "青苔童話小錨",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "reef_harmony",
+      "unlock_level": 8,
+      "cost": {
+        "shells": 7200
+      },
+      "beauty_score": 35,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D4F7F0",
+        "mid": "#62C6B8",
+        "dark": "#2C7E7C",
+        "line": "#1D4E4E"
+      },
+      "asset_override": "assets/decor/dec_reef_anchor_moss.png"
+    },
+    {
       "id": "dec_sunken_chest",
       "name": "沉沒木質小寶箱",
       "slot_layer": "midground",
@@ -191,6 +359,27 @@
       "asset_override": "assets/decor/dec_sunken_chest.png"
     },
     {
+      "id": "dec_reef_sea_urchin_pot",
+      "name": "海膽釉彩花盆",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "reef_harmony",
+      "unlock_level": 9,
+      "cost": {
+        "shells": 9000
+      },
+      "beauty_score": 38,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFE8CC",
+        "mid": "#F0A878",
+        "dark": "#B66448",
+        "line": "#6C3C2A"
+      },
+      "asset_override": "assets/decor/dec_reef_sea_urchin_pot.png"
+    },
+    {
       "id": "dec_stone_arch",
       "name": "彩繪小石拱門",
       "slot_layer": "midground",
@@ -210,6 +399,111 @@
         "line": "#3B4E4C"
       },
       "asset_override": "assets/decor/dec_stone_arch.png"
+    },
+    {
+      "id": "dec_reef_bubble_amphora",
+      "name": "吐泡古陶小雙耳瓶",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 10,
+      "cost": {
+        "shells": 11800
+      },
+      "beauty_score": 43,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0D6",
+        "mid": "#E6C99E",
+        "dark": "#AE8D64",
+        "line": "#73583A"
+      },
+      "asset_override": "assets/decor/dec_reef_bubble_amphora.png"
+    },
+    {
+      "id": "dec_reef_lighthouse_mini",
+      "name": "珊瑚島迷你燈塔",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "reef_harmony",
+      "unlock_level": 10,
+      "cost": {
+        "shells": 11200
+      },
+      "beauty_score": 42,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFD8CE",
+        "mid": "#F28B82",
+        "dark": "#B85258",
+        "line": "#6D2E36"
+      },
+      "asset_override": "assets/decor/dec_reef_lighthouse_mini.png"
+    },
+    {
+      "id": "dec_reef_mermaid_bench",
+      "name": "珍珠貝殼休憩椅",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "reef_harmony",
+      "unlock_level": 11,
+      "cost": {
+        "shells": 15200
+      },
+      "beauty_score": 46,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFE8CC",
+        "mid": "#F0A878",
+        "dark": "#B66448",
+        "line": "#6C3C2A"
+      },
+      "asset_override": "assets/decor/dec_reef_mermaid_bench.png"
+    },
+    {
+      "id": "dec_reef_sand_coral",
+      "name": "碎貝珊瑚細沙床",
+      "slot_layer": "substrate",
+      "slot_index": 0,
+      "set_id": "reef_harmony",
+      "unlock_level": 11,
+      "cost": {
+        "shells": 14500
+      },
+      "beauty_score": 45,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0D6",
+        "mid": "#E6C99E",
+        "dark": "#AE8D64",
+        "line": "#73583A"
+      },
+      "asset_override": "assets/decor/dec_reef_sand_coral.png"
+    },
+    {
+      "id": "dec_abyss_glow_mushrooms",
+      "name": "螢光深海蕈叢",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "abyss_glow",
+      "unlock_level": 12,
+      "cost": {
+        "shells": 19000
+      },
+      "beauty_score": 36,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAFF",
+        "mid": "#5EC6E8",
+        "dark": "#2B6E9A",
+        "line": "#1B4260"
+      },
+      "asset_override": "assets/decor/dec_abyss_glow_mushrooms.png"
     },
     {
       "id": "dec_abyss_grotto",
@@ -254,6 +548,27 @@
       "asset_override": "assets/decor/dec_abyss_fan.png"
     },
     {
+      "id": "dec_abyss_lantern_reed",
+      "name": "星燈搖曳海葦",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 13,
+      "cost": {
+        "shells": 23200
+      },
+      "beauty_score": 40,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF4C8",
+        "mid": "#E6B862",
+        "dark": "#A46F30",
+        "line": "#66421A"
+      },
+      "asset_override": "assets/decor/dec_abyss_lantern_reed.png"
+    },
+    {
       "id": "dec_abyss_tubes",
       "name": "幽藍管珊瑚",
       "slot_layer": "midground",
@@ -273,6 +588,27 @@
         "line": "#1C3A5E"
       },
       "asset_override": "assets/decor/dec_abyss_tubes.png"
+    },
+    {
+      "id": "dec_filter_aurora",
+      "name": "極光水波濾鏡",
+      "slot_layer": "filter",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 14,
+      "cost": {
+        "shells": 18000
+      },
+      "beauty_score": 48,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#9EF8EC",
+        "mid": "#68C4E8",
+        "dark": "#4E78C8",
+        "line": "#2E548C"
+      },
+      "asset_override": "assets/decor/dec_filter_aurora.png"
     },
     {
       "id": "dec_abyss_anemone",
@@ -296,6 +632,27 @@
       "asset_override": "assets/decor/dec_abyss_anemone.png"
     },
     {
+      "id": "dec_abyss_moon_shell",
+      "name": "弦月夜光螺殼",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "abyss_glow",
+      "unlock_level": 15,
+      "cost": {
+        "shells": 34000
+      },
+      "beauty_score": 48,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F0DCFF",
+        "mid": "#A478E0",
+        "dark": "#5F4098",
+        "line": "#3B2660"
+      },
+      "asset_override": "assets/decor/dec_abyss_moon_shell.png"
+    },
+    {
       "id": "dec_abyss_chimney",
       "name": "深海煙囪噴口",
       "slot_layer": "midground",
@@ -315,6 +672,48 @@
         "line": "#28222E"
       },
       "asset_override": "assets/decor/dec_abyss_chimney.png"
+    },
+    {
+      "id": "dec_backdrop_canyon",
+      "name": "深海峽谷剪影",
+      "slot_layer": "backdrop",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 16,
+      "cost": {
+        "shells": 22000
+      },
+      "beauty_score": 58,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#5C8EC4",
+        "mid": "#2A4C7C",
+        "dark": "#162A4C",
+        "line": "#12223C"
+      },
+      "asset_override": "assets/decor/dec_backdrop_canyon.png"
+    },
+    {
+      "id": "dec_abyss_jelly_bell",
+      "name": "幽藍水母玻璃鐘",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "abyss_glow",
+      "unlock_level": 17,
+      "cost": {
+        "shells": 46000
+      },
+      "beauty_score": 56,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAFF",
+        "mid": "#5EC6E8",
+        "dark": "#2B6E9A",
+        "line": "#1B4260"
+      },
+      "asset_override": "assets/decor/dec_abyss_jelly_bell.png"
     },
     {
       "id": "dec_abyss_kelp",
@@ -338,6 +737,48 @@
       "asset_override": "assets/decor/dec_abyss_kelp.png"
     },
     {
+      "id": "dec_abyss_obsidian_sand",
+      "name": "星塵玄武柔沙床",
+      "slot_layer": "substrate",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 18,
+      "cost": {
+        "shells": 50000
+      },
+      "beauty_score": 58,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D0DEEA",
+        "mid": "#6A82A0",
+        "dark": "#3A4E6A",
+        "line": "#25344A"
+      },
+      "asset_override": "assets/decor/dec_abyss_obsidian_sand.png"
+    },
+    {
+      "id": "dec_abyss_prism_geode",
+      "name": "極光紫晶晶洞",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 18,
+      "cost": {
+        "shells": 52500
+      },
+      "beauty_score": 60,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F0DCFF",
+        "mid": "#A478E0",
+        "dark": "#5F4098",
+        "line": "#3B2660"
+      },
+      "asset_override": "assets/decor/dec_abyss_prism_geode.png"
+    },
+    {
       "id": "dec_abyss_crystal",
       "name": "幽淵結晶柱",
       "slot_layer": "midground",
@@ -357,6 +798,69 @@
         "line": "#202E68"
       },
       "asset_override": "assets/decor/dec_abyss_crystal.png"
+    },
+    {
+      "id": "dec_abyss_pearl_brazier",
+      "name": "月光珍珠燈台",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "abyss_glow",
+      "unlock_level": 19,
+      "cost": {
+        "shells": 60000
+      },
+      "beauty_score": 64,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF4C8",
+        "mid": "#E6B862",
+        "dark": "#A46F30",
+        "line": "#66421A"
+      },
+      "asset_override": "assets/decor/dec_abyss_pearl_brazier.png"
+    },
+    {
+      "id": "dec_abyss_star_arch",
+      "name": "星光珊瑚拱廊",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "abyss_glow",
+      "unlock_level": 20,
+      "cost": {
+        "shells": 66500
+      },
+      "beauty_score": 67,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAFF",
+        "mid": "#5EC6E8",
+        "dark": "#2B6E9A",
+        "line": "#1B4260"
+      },
+      "asset_override": "assets/decor/dec_abyss_star_arch.png"
+    },
+    {
+      "id": "dec_abyss_sunken_bell",
+      "name": "深淵回音小銅鐘",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "abyss_glow",
+      "unlock_level": 20,
+      "cost": {
+        "shells": 65000
+      },
+      "beauty_score": 66,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF4C8",
+        "mid": "#E6B862",
+        "dark": "#A46F30",
+        "line": "#66421A"
+      },
+      "asset_override": "assets/decor/dec_abyss_sunken_bell.png"
     },
     {
       "id": "dec_abyss_pebbles",
@@ -380,6 +884,27 @@
       "asset_override": "assets/decor/dec_abyss_pebbles.png"
     },
     {
+      "id": "dec_abyss_coral_candelabra",
+      "name": "藍焰珊瑚燭台",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "abyss_glow",
+      "unlock_level": 22,
+      "cost": {
+        "shells": 75000
+      },
+      "beauty_score": 70,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAFF",
+        "mid": "#5EC6E8",
+        "dark": "#2B6E9A",
+        "line": "#1B4260"
+      },
+      "asset_override": "assets/decor/dec_abyss_coral_candelabra.png"
+    },
+    {
       "id": "dec_abyss_coral",
       "name": "幽光鹿角珊瑚",
       "slot_layer": "foreground",
@@ -399,6 +924,69 @@
         "line": "#1E345E"
       },
       "asset_override": "assets/decor/dec_abyss_coral.png"
+    },
+    {
+      "id": "dec_abyss_compass_stone",
+      "name": "航海星盤界碑",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "abyss_glow",
+      "unlock_level": 24,
+      "cost": {
+        "shells": 89000
+      },
+      "beauty_score": 76,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D0DEEA",
+        "mid": "#6A82A0",
+        "dark": "#3A4E6A",
+        "line": "#25344A"
+      },
+      "asset_override": "assets/decor/dec_abyss_compass_stone.png"
+    },
+    {
+      "id": "dec_abyss_bubble_fountain",
+      "name": "螢泉湧泡石盆",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "abyss_glow",
+      "unlock_level": 25,
+      "cost": {
+        "shells": 98000
+      },
+      "beauty_score": 78,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAFF",
+        "mid": "#5EC6E8",
+        "dark": "#2B6E9A",
+        "line": "#1B4260"
+      },
+      "asset_override": "assets/decor/dec_abyss_bubble_fountain.png"
+    },
+    {
+      "id": "dec_abyss_veil_anemone",
+      "name": "星紗長觸海葵",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "abyss_glow",
+      "unlock_level": 26,
+      "cost": {
+        "shells": 108000
+      },
+      "beauty_score": 80,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F0DCFF",
+        "mid": "#A478E0",
+        "dark": "#5F4098",
+        "line": "#3B2660"
+      },
+      "asset_override": "assets/decor/dec_abyss_veil_anemone.png"
     },
     {
       "id": "dec_atlantis_01",
@@ -483,6 +1071,27 @@
         "line": "#1E3A42"
       },
       "asset_override": "assets/decor/dec_atlantis_04.png"
+    },
+    {
+      "id": "dec_backdrop_temple",
+      "name": "古神殿柱廊剪影",
+      "slot_layer": "backdrop",
+      "slot_index": 0,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 30,
+      "cost": {
+        "shells": 88000
+      },
+      "beauty_score": 110,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#9EE8D8",
+        "mid": "#4E8E88",
+        "dark": "#224E54",
+        "line": "#18383E"
+      },
+      "asset_override": "assets/decor/dec_backdrop_temple.png"
     },
     {
       "id": "dec_atlantis_05",
@@ -716,6 +1325,153 @@
       "asset_override": "assets/decor/dec_atlantis_15.png"
     },
     {
+      "id": "dec_atlantis_sundial",
+      "name": "日晷海潮石臺",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 42,
+      "cost": {
+        "shells": 386000
+      },
+      "beauty_score": 162,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF2CC",
+        "mid": "#E4BA66",
+        "dark": "#9E7232",
+        "line": "#60421C"
+      },
+      "asset_override": "assets/decor/dec_atlantis_sundial.png"
+    },
+    {
+      "id": "dec_atlantis_harp",
+      "name": "失落珊瑚豎琴",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 43,
+      "cost": {
+        "shells": 404000
+      },
+      "beauty_score": 166,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF2CC",
+        "mid": "#E4BA66",
+        "dark": "#9E7232",
+        "line": "#60421C"
+      },
+      "asset_override": "assets/decor/dec_atlantis_harp.png"
+    },
+    {
+      "id": "dec_atlantis_amphora_row",
+      "name": "彩繪海浪古甕",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 44,
+      "cost": {
+        "shells": 422000
+      },
+      "beauty_score": 170,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#CCF4F0",
+        "mid": "#58B8B8",
+        "dark": "#2B727A",
+        "line": "#1B464E"
+      },
+      "asset_override": "assets/decor/dec_atlantis_amphora_row.png"
+    },
+    {
+      "id": "dec_atlantis_mosaic_arch",
+      "name": "海馬馬賽克拱窗",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 45,
+      "cost": {
+        "shells": 440000
+      },
+      "beauty_score": 174,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F2F4F0",
+        "mid": "#BCCEC8",
+        "dark": "#6E8E8A",
+        "line": "#3E5654"
+      },
+      "asset_override": "assets/decor/dec_atlantis_mosaic_arch.png"
+    },
+    {
+      "id": "dec_atlantis_trident_plinth",
+      "name": "金戟潮汐石座",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 46,
+      "cost": {
+        "shells": 458000
+      },
+      "beauty_score": 178,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF2CC",
+        "mid": "#E4BA66",
+        "dark": "#9E7232",
+        "line": "#60421C"
+      },
+      "asset_override": "assets/decor/dec_atlantis_trident_plinth.png"
+    },
+    {
+      "id": "dec_atlantis_lantern_post",
+      "name": "亞特蘭提斯海燈柱",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "atlantis_ruins",
+      "unlock_level": 47,
+      "cost": {
+        "shells": 478000
+      },
+      "beauty_score": 182,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#CCF4F0",
+        "mid": "#58B8B8",
+        "dark": "#2B727A",
+        "line": "#1B464E"
+      },
+      "asset_override": "assets/decor/dec_atlantis_lantern_post.png"
+    },
+    {
+      "id": "dec_filter_sakura_mist",
+      "name": "櫻霞柔光濾鏡",
+      "slot_layer": "filter",
+      "slot_index": 0,
+      "set_id": "sakura_garden",
+      "unlock_level": 48,
+      "cost": {
+        "shells": 220000
+      },
+      "beauty_score": 150,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFE4F0",
+        "mid": "#F4B2CC",
+        "dark": "#C8789C",
+        "line": "#864668"
+      },
+      "asset_override": "assets/decor/dec_filter_sakura_mist.png"
+    },
+    {
       "id": "dec_sakura_01",
       "name": "櫻花庭園造景 #1",
       "slot_layer": "substrate",
@@ -735,6 +1491,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_01.png"
+    },
+    {
+      "id": "dec_sakura_stone_lantern",
+      "name": "粉櫻苔石燈籠",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "sakura_garden",
+      "unlock_level": 49,
+      "cost": {
+        "shells": 328000
+      },
+      "beauty_score": 122,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F6DEC4",
+        "mid": "#C8946C",
+        "dark": "#8A583C",
+        "line": "#563422"
+      },
+      "asset_override": "assets/decor/dec_sakura_stone_lantern.png"
     },
     {
       "id": "dec_sakura_02",
@@ -758,6 +1535,27 @@
       "asset_override": "assets/decor/dec_sakura_02.png"
     },
     {
+      "id": "dec_sakura_torii_mini",
+      "name": "水岸朱紅小鳥居",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "sakura_garden",
+      "unlock_level": 51,
+      "cost": {
+        "shells": 360000
+      },
+      "beauty_score": 130,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_torii_mini.png"
+    },
+    {
       "id": "dec_sakura_03",
       "name": "櫻花庭園造景 #3",
       "slot_layer": "foreground",
@@ -777,6 +1575,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_03.png"
+    },
+    {
+      "id": "dec_sakura_tea_table",
+      "name": "賞櫻原木茶几",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "sakura_garden",
+      "unlock_level": 53,
+      "cost": {
+        "shells": 392000
+      },
+      "beauty_score": 138,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F6DEC4",
+        "mid": "#C8946C",
+        "dark": "#8A583C",
+        "line": "#563422"
+      },
+      "asset_override": "assets/decor/dec_sakura_tea_table.png"
     },
     {
       "id": "dec_sakura_04",
@@ -800,6 +1619,27 @@
       "asset_override": "assets/decor/dec_sakura_04.png"
     },
     {
+      "id": "dec_sakura_bonsai_rock",
+      "name": "粉霞垂枝櫻盆景",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "sakura_garden",
+      "unlock_level": 55,
+      "cost": {
+        "shells": 424000
+      },
+      "beauty_score": 146,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_bonsai_rock.png"
+    },
+    {
       "id": "dec_sakura_05",
       "name": "櫻花庭園造景 #5",
       "slot_layer": "foreground",
@@ -819,6 +1659,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_05.png"
+    },
+    {
+      "id": "dec_sakura_stepping_stones",
+      "name": "踏瓣青石小徑",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "sakura_garden",
+      "unlock_level": 57,
+      "cost": {
+        "shells": 456000
+      },
+      "beauty_score": 154,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#DCF6E4",
+        "mid": "#72C096",
+        "dark": "#3A7E62",
+        "line": "#244E3E"
+      },
+      "asset_override": "assets/decor/dec_sakura_stepping_stones.png"
     },
     {
       "id": "dec_sakura_06",
@@ -842,6 +1703,27 @@
       "asset_override": "assets/decor/dec_sakura_06.png"
     },
     {
+      "id": "dec_sakura_bamboo_spout",
+      "name": "竹節清泉驚鹿",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "sakura_garden",
+      "unlock_level": 59,
+      "cost": {
+        "shells": 488000
+      },
+      "beauty_score": 162,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#DCF6E4",
+        "mid": "#72C096",
+        "dark": "#3A7E62",
+        "line": "#244E3E"
+      },
+      "asset_override": "assets/decor/dec_sakura_bamboo_spout.png"
+    },
+    {
       "id": "dec_sakura_07",
       "name": "櫻花庭園造景 #7",
       "slot_layer": "foreground",
@@ -861,6 +1743,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_07.png"
+    },
+    {
+      "id": "dec_sakura_parasol",
+      "name": "和紙櫻花晴傘",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "sakura_garden",
+      "unlock_level": 61,
+      "cost": {
+        "shells": 520000
+      },
+      "beauty_score": 170,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_parasol.png"
     },
     {
       "id": "dec_sakura_08",
@@ -884,6 +1787,27 @@
       "asset_override": "assets/decor/dec_sakura_08.png"
     },
     {
+      "id": "dec_sakura_folding_screen",
+      "name": "金箔花雲小屏風",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "sakura_garden",
+      "unlock_level": 63,
+      "cost": {
+        "shells": 552000
+      },
+      "beauty_score": 178,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F6DEC4",
+        "mid": "#C8946C",
+        "dark": "#8A583C",
+        "line": "#563422"
+      },
+      "asset_override": "assets/decor/dec_sakura_folding_screen.png"
+    },
+    {
       "id": "dec_sakura_09",
       "name": "櫻花庭園造景 #9",
       "slot_layer": "foreground",
@@ -903,6 +1827,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_09.png"
+    },
+    {
+      "id": "dec_sakura_koi_statue",
+      "name": "祈願錦鯉石雕",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "sakura_garden",
+      "unlock_level": 65,
+      "cost": {
+        "shells": 584000
+      },
+      "beauty_score": 186,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#DCF6E4",
+        "mid": "#72C096",
+        "dark": "#3A7E62",
+        "line": "#244E3E"
+      },
+      "asset_override": "assets/decor/dec_sakura_koi_statue.png"
     },
     {
       "id": "dec_sakura_10",
@@ -926,6 +1871,27 @@
       "asset_override": "assets/decor/dec_sakura_10.png"
     },
     {
+      "id": "dec_sakura_bridge_rail",
+      "name": "朱欄花溪小橋",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "sakura_garden",
+      "unlock_level": 67,
+      "cost": {
+        "shells": 616000
+      },
+      "beauty_score": 194,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_bridge_rail.png"
+    },
+    {
       "id": "dec_sakura_11",
       "name": "櫻花庭園造景 #11",
       "slot_layer": "foreground",
@@ -945,6 +1911,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_11.png"
+    },
+    {
+      "id": "dec_sakura_paper_boat",
+      "name": "花瓣祈福紙船",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "sakura_garden",
+      "unlock_level": 69,
+      "cost": {
+        "shells": 648000
+      },
+      "beauty_score": 202,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_paper_boat.png"
     },
     {
       "id": "dec_sakura_12",
@@ -968,6 +1955,27 @@
       "asset_override": "assets/decor/dec_sakura_12.png"
     },
     {
+      "id": "dec_sakura_wind_bell",
+      "name": "玻璃櫻花風鈴架",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "sakura_garden",
+      "unlock_level": 71,
+      "cost": {
+        "shells": 680000
+      },
+      "beauty_score": 210,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#F6DEC4",
+        "mid": "#C8946C",
+        "dark": "#8A583C",
+        "line": "#563422"
+      },
+      "asset_override": "assets/decor/dec_sakura_wind_bell.png"
+    },
+    {
       "id": "dec_sakura_13",
       "name": "櫻花庭園造景 #13",
       "slot_layer": "foreground",
@@ -987,6 +1995,27 @@
         "line": "#5E3248"
       },
       "asset_override": "assets/decor/dec_sakura_13.png"
+    },
+    {
+      "id": "dec_sakura_petal_cushion",
+      "name": "絲綢落櫻坐墊",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "sakura_garden",
+      "unlock_level": 73,
+      "cost": {
+        "shells": 712000
+      },
+      "beauty_score": 218,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF0F6",
+        "mid": "#F4ACC8",
+        "dark": "#B25E80",
+        "line": "#6A324C"
+      },
+      "asset_override": "assets/decor/dec_sakura_petal_cushion.png"
     },
     {
       "id": "dec_sakura_14",
@@ -1031,445 +2060,46 @@
       "asset_override": "assets/decor/dec_sakura_15.png"
     },
     {
-      "id": "dec_nebula_01",
-      "name": "星雲虛空遺物 #1",
-      "slot_layer": "substrate",
-      "slot_index": 1,
-      "set_id": "nebula_void",
-      "unlock_level": 81,
-      "cost": {
-        "shells": 1020000
-      },
-      "beauty_score": 215,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_01.png"
-    },
-    {
-      "id": "dec_nebula_02",
-      "name": "星雲虛空遺物 #2",
-      "slot_layer": "midground",
-      "slot_index": 2,
-      "set_id": "nebula_void",
-      "unlock_level": 86,
-      "cost": {
-        "shells": 1140000
-      },
-      "beauty_score": 230,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_02.png"
-    },
-    {
-      "id": "dec_nebula_03",
-      "name": "星雲虛空遺物 #3",
-      "slot_layer": "foreground",
-      "slot_index": 3,
-      "set_id": "nebula_void",
-      "unlock_level": 91,
-      "cost": {
-        "shells": 1260000
-      },
-      "beauty_score": 245,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_03.png"
-    },
-    {
-      "id": "dec_nebula_04",
-      "name": "星雲虛空遺物 #4",
-      "slot_layer": "midground",
-      "slot_index": 4,
-      "set_id": "nebula_void",
-      "unlock_level": 96,
-      "cost": {
-        "shells": 1380000
-      },
-      "beauty_score": 260,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_04.png"
-    },
-    {
-      "id": "dec_nebula_05",
-      "name": "星雲虛空遺物 #5",
-      "slot_layer": "foreground",
-      "slot_index": 0,
-      "set_id": "nebula_void",
-      "unlock_level": 101,
-      "cost": {
-        "shells": 1500000
-      },
-      "beauty_score": 275,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_05.png"
-    },
-    {
-      "id": "dec_nebula_06",
-      "name": "星雲虛空遺物 #6",
-      "slot_layer": "midground",
-      "slot_index": 1,
-      "set_id": "nebula_void",
-      "unlock_level": 106,
-      "cost": {
-        "shells": 1620000
-      },
-      "beauty_score": 290,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_06.png"
-    },
-    {
-      "id": "dec_nebula_07",
-      "name": "星雲虛空遺物 #7",
-      "slot_layer": "foreground",
-      "slot_index": 2,
-      "set_id": "nebula_void",
-      "unlock_level": 111,
-      "cost": {
-        "shells": 1740000
-      },
-      "beauty_score": 305,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_07.png"
-    },
-    {
-      "id": "dec_nebula_08",
-      "name": "星雲虛空遺物 #8",
+      "id": "dec_sakura_moon_gate",
+      "name": "櫻影圓月石門",
       "slot_layer": "midground",
       "slot_index": 3,
-      "set_id": "nebula_void",
-      "unlock_level": 116,
+      "set_id": "sakura_garden",
+      "unlock_level": 76,
       "cost": {
-        "shells": 1860000
+        "shells": 778000
       },
-      "beauty_score": 320,
+      "beauty_score": 232,
       "default_owned": false,
       "default_equipped": false,
       "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
+        "light": "#F6DEC4",
+        "mid": "#C8946C",
+        "dark": "#8A583C",
+        "line": "#563422"
       },
-      "asset_override": "assets/decor/dec_nebula_08.png"
+      "asset_override": "assets/decor/dec_sakura_moon_gate.png"
     },
     {
-      "id": "dec_nebula_09",
-      "name": "星雲虛空遺物 #9",
-      "slot_layer": "foreground",
-      "slot_index": 4,
-      "set_id": "nebula_void",
-      "unlock_level": 121,
-      "cost": {
-        "shells": 1980000
-      },
-      "beauty_score": 335,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_09.png"
-    },
-    {
-      "id": "dec_nebula_10",
-      "name": "星雲虛空遺物 #10",
-      "slot_layer": "midground",
-      "slot_index": 0,
-      "set_id": "nebula_void",
-      "unlock_level": 126,
-      "cost": {
-        "shells": 2100000
-      },
-      "beauty_score": 350,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_10.png"
-    },
-    {
-      "id": "dec_nebula_11",
-      "name": "星雲虛空遺物 #11",
-      "slot_layer": "foreground",
-      "slot_index": 1,
-      "set_id": "nebula_void",
-      "unlock_level": 131,
-      "cost": {
-        "shells": 2220000
-      },
-      "beauty_score": 365,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_11.png"
-    },
-    {
-      "id": "dec_nebula_12",
-      "name": "星雲虛空遺物 #12",
-      "slot_layer": "midground",
-      "slot_index": 2,
-      "set_id": "nebula_void",
-      "unlock_level": 136,
-      "cost": {
-        "shells": 2340000
-      },
-      "beauty_score": 380,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_12.png"
-    },
-    {
-      "id": "dec_nebula_13",
-      "name": "星雲虛空遺物 #13",
-      "slot_layer": "foreground",
-      "slot_index": 3,
-      "set_id": "nebula_void",
-      "unlock_level": 141,
-      "cost": {
-        "shells": 2460000
-      },
-      "beauty_score": 395,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_13.png"
-    },
-    {
-      "id": "dec_nebula_14",
-      "name": "星雲虛空遺物 #14",
-      "slot_layer": "midground",
-      "slot_index": 4,
-      "set_id": "nebula_void",
-      "unlock_level": 146,
-      "cost": {
-        "shells": 2580000
-      },
-      "beauty_score": 410,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
-      },
-      "asset_override": "assets/decor/dec_nebula_14.png"
-    },
-    {
-      "id": "dec_nebula_15",
-      "name": "星雲虛空遺物 #15",
+      "id": "dec_sakura_lotus_basin",
+      "name": "白蓮映櫻水鉢",
       "slot_layer": "foreground",
       "slot_index": 0,
-      "set_id": "nebula_void",
-      "unlock_level": 150,
+      "set_id": "sakura_garden",
+      "unlock_level": 77,
       "cost": {
-        "shells": 2700000
+        "shells": 800000
       },
-      "beauty_score": 425,
+      "beauty_score": 236,
       "default_owned": false,
       "default_equipped": false,
       "palette": {
-        "light": "#E8DCFF",
-        "mid": "#8872DC",
-        "dark": "#322A6E",
-        "line": "#1E1A46"
+        "light": "#DCF6E4",
+        "mid": "#72C096",
+        "dark": "#3A7E62",
+        "line": "#244E3E"
       },
-      "asset_override": "assets/decor/dec_nebula_15.png"
-    },
-    {
-      "id": "dec_backdrop_wreck",
-      "name": "遠古沉船剪影",
-      "slot_layer": "backdrop",
-      "slot_index": 0,
-      "set_id": "reef_harmony",
-      "unlock_level": 4,
-      "cost": {
-        "shells": 4200
-      },
-      "beauty_score": 26,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#6EAAB8",
-        "mid": "#3C6E86",
-        "dark": "#1E425C",
-        "line": "#18344A"
-      },
-      "asset_override": "assets/decor/dec_backdrop_wreck.png"
-    },
-    {
-      "id": "dec_backdrop_canyon",
-      "name": "深海峽谷剪影",
-      "slot_layer": "backdrop",
-      "slot_index": 0,
-      "set_id": "abyss_glow",
-      "unlock_level": 16,
-      "cost": {
-        "shells": 22000
-      },
-      "beauty_score": 58,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#5C8EC4",
-        "mid": "#2A4C7C",
-        "dark": "#162A4C",
-        "line": "#12223C"
-      },
-      "asset_override": "assets/decor/dec_backdrop_canyon.png"
-    },
-    {
-      "id": "dec_backdrop_temple",
-      "name": "古神殿柱廊剪影",
-      "slot_layer": "backdrop",
-      "slot_index": 0,
-      "set_id": "atlantis_ruins",
-      "unlock_level": 30,
-      "cost": {
-        "shells": 88000
-      },
-      "beauty_score": 110,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#9EE8D8",
-        "mid": "#4E8E88",
-        "dark": "#224E54",
-        "line": "#18383E"
-      },
-      "asset_override": "assets/decor/dec_backdrop_temple.png"
-    },
-    {
-      "id": "dec_backdrop_rings",
-      "name": "星雲星環剪影",
-      "slot_layer": "backdrop",
-      "slot_index": 0,
-      "set_id": "nebula_void",
-      "unlock_level": 82,
-      "cost": {
-        "shells": 620000
-      },
-      "beauty_score": 240,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#DEC8FF",
-        "mid": "#7C64C8",
-        "dark": "#2C245E",
-        "line": "#1E1842"
-      },
-      "asset_override": "assets/decor/dec_backdrop_rings.png"
-    },
-    {
-      "id": "dec_filter_aurora",
-      "name": "極光水波濾鏡",
-      "slot_layer": "filter",
-      "slot_index": 0,
-      "set_id": "abyss_glow",
-      "unlock_level": 14,
-      "cost": {
-        "shells": 18000
-      },
-      "beauty_score": 48,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#9EF8EC",
-        "mid": "#68C4E8",
-        "dark": "#4E78C8",
-        "line": "#2E548C"
-      },
-      "asset_override": "assets/decor/dec_filter_aurora.png"
-    },
-    {
-      "id": "dec_filter_amber",
-      "name": "夕陽琥珀光幕",
-      "slot_layer": "filter",
-      "slot_index": 0,
-      "set_id": "reef_harmony",
-      "unlock_level": 6,
-      "cost": {
-        "shells": 5600
-      },
-      "beauty_score": 32,
-      "default_owned": false,
-      "default_equipped": false,
-      "palette": {
-        "light": "#FFE4B0",
-        "mid": "#F4B076",
-        "dark": "#C87852",
-        "line": "#8A4A30"
-      },
-      "asset_override": "assets/decor/dec_filter_amber.png"
+      "asset_override": "assets/decor/dec_sakura_lotus_basin.png"
     },
     {
       "id": "dec_filter_stardust",
@@ -1493,25 +2123,1516 @@
       "asset_override": "assets/decor/dec_filter_stardust.png"
     },
     {
-      "id": "dec_filter_sakura_mist",
-      "name": "櫻霞柔光濾鏡",
-      "slot_layer": "filter",
-      "slot_index": 0,
-      "set_id": "sakura_garden",
-      "unlock_level": 48,
+      "id": "dec_nebula_star_lantern",
+      "name": "星紗提燈架",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 79,
       "cost": {
-        "shells": 220000
+        "shells": 940000
       },
-      "beauty_score": 150,
+      "beauty_score": 210,
       "default_owned": false,
       "default_equipped": false,
       "palette": {
-        "light": "#FFE4F0",
-        "mid": "#F4B2CC",
-        "dark": "#C8789C",
-        "line": "#864668"
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
       },
-      "asset_override": "assets/decor/dec_filter_sakura_mist.png"
+      "asset_override": "assets/decor/dec_nebula_star_lantern.png"
+    },
+    {
+      "id": "dec_nebula_moon_cradle",
+      "name": "彎月絨星搖床",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 80,
+      "cost": {
+        "shells": 980000
+      },
+      "beauty_score": 213,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_moon_cradle.png"
+    },
+    {
+      "id": "dec_nebula_01",
+      "name": "星雲虛空遺物 #1",
+      "slot_layer": "substrate",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 81,
+      "cost": {
+        "shells": 1020000
+      },
+      "beauty_score": 215,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_01.png"
+    },
+    {
+      "id": "dec_backdrop_rings",
+      "name": "星雲星環剪影",
+      "slot_layer": "backdrop",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 82,
+      "cost": {
+        "shells": 620000
+      },
+      "beauty_score": 240,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#DEC8FF",
+        "mid": "#7C64C8",
+        "dark": "#2C245E",
+        "line": "#1E1842"
+      },
+      "asset_override": "assets/decor/dec_backdrop_rings.png"
+    },
+    {
+      "id": "dec_nebula_prism_pylon",
+      "name": "虹光棱晶塔",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 83,
+      "cost": {
+        "shells": 1068000
+      },
+      "beauty_score": 221,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_prism_pylon.png"
+    },
+    {
+      "id": "dec_nebula_comet_vase",
+      "name": "彗尾琉璃瓶",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 84,
+      "cost": {
+        "shells": 1092000
+      },
+      "beauty_score": 224,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_comet_vase.png"
+    },
+    {
+      "id": "dec_nebula_astro_globe",
+      "name": "星穹渾天儀",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 85,
+      "cost": {
+        "shells": 1116000
+      },
+      "beauty_score": 227,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_astro_globe.png"
+    },
+    {
+      "id": "dec_nebula_02",
+      "name": "星雲虛空遺物 #2",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 86,
+      "cost": {
+        "shells": 1140000
+      },
+      "beauty_score": 230,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_02.png"
+    },
+    {
+      "id": "dec_nebula_cloud_tuft",
+      "name": "暮紫星雲軟墊",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 87,
+      "cost": {
+        "shells": 1164000
+      },
+      "beauty_score": 233,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_cloud_tuft.png"
+    },
+    {
+      "id": "dec_nebula_sundial_ring",
+      "name": "銀河刻度石環",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 88,
+      "cost": {
+        "shells": 1188000
+      },
+      "beauty_score": 236,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_sundial_ring.png"
+    },
+    {
+      "id": "dec_nebula_meteor_bowl",
+      "name": "流星碎片祈碗",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 89,
+      "cost": {
+        "shells": 1212000
+      },
+      "beauty_score": 239,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_meteor_bowl.png"
+    },
+    {
+      "id": "dec_nebula_celestial_arch",
+      "name": "紫霞星輝拱門",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 90,
+      "cost": {
+        "shells": 1236000
+      },
+      "beauty_score": 242,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_celestial_arch.png"
+    },
+    {
+      "id": "dec_nebula_03",
+      "name": "星雲虛空遺物 #3",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 91,
+      "cost": {
+        "shells": 1260000
+      },
+      "beauty_score": 245,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_03.png"
+    },
+    {
+      "id": "dec_nebula_nebula_hourglass",
+      "name": "星砂時光沙漏",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 92,
+      "cost": {
+        "shells": 1284000
+      },
+      "beauty_score": 248,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_nebula_hourglass.png"
+    },
+    {
+      "id": "dec_nebula_aurora_ribbon",
+      "name": "極光絲帶花拱",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 93,
+      "cost": {
+        "shells": 1308000
+      },
+      "beauty_score": 251,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_aurora_ribbon.png"
+    },
+    {
+      "id": "dec_nebula_star_fountain",
+      "name": "星瀑微光泉",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 94,
+      "cost": {
+        "shells": 1332000
+      },
+      "beauty_score": 254,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_star_fountain.png"
+    },
+    {
+      "id": "dec_nebula_constellation_scroll",
+      "name": "星座繪卷石匣",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 95,
+      "cost": {
+        "shells": 1356000
+      },
+      "beauty_score": 257,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_constellation_scroll.png"
+    },
+    {
+      "id": "dec_nebula_04",
+      "name": "星雲虛空遺物 #4",
+      "slot_layer": "midground",
+      "slot_index": 4,
+      "set_id": "nebula_void",
+      "unlock_level": 96,
+      "cost": {
+        "shells": 1380000
+      },
+      "beauty_score": 260,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_04.png"
+    },
+    {
+      "id": "dec_nebula_saturn_orb",
+      "name": "環星水晶浮球",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 97,
+      "cost": {
+        "shells": 1404000
+      },
+      "beauty_score": 263,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_saturn_orb.png"
+    },
+    {
+      "id": "dec_nebula_void_tulip",
+      "name": "夜光琉璃鬱金香",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 98,
+      "cost": {
+        "shells": 1428000
+      },
+      "beauty_score": 266,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_void_tulip.png"
+    },
+    {
+      "id": "dec_nebula_telescope_mini",
+      "name": "珊瑚島迷你星鏡",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 99,
+      "cost": {
+        "shells": 1452000
+      },
+      "beauty_score": 269,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_telescope_mini.png"
+    },
+    {
+      "id": "dec_nebula_galaxy_gate",
+      "name": "百級星門慶典碑",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 100,
+      "cost": {
+        "shells": 1476000
+      },
+      "beauty_score": 272,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_galaxy_gate.png"
+    },
+    {
+      "id": "dec_nebula_05",
+      "name": "星雲虛空遺物 #5",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 101,
+      "cost": {
+        "shells": 1500000
+      },
+      "beauty_score": 275,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_05.png"
+    },
+    {
+      "id": "dec_nebula_quasar_lamp",
+      "name": "類星暖金燭盞",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 102,
+      "cost": {
+        "shells": 1524000
+      },
+      "beauty_score": 278,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_quasar_lamp.png"
+    },
+    {
+      "id": "dec_nebula_crystal_lyre",
+      "name": "星弦晶石七絃琴",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 103,
+      "cost": {
+        "shells": 1548000
+      },
+      "beauty_score": 281,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_crystal_lyre.png"
+    },
+    {
+      "id": "dec_nebula_lunar_pond",
+      "name": "倒影月華石池",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 104,
+      "cost": {
+        "shells": 1572000
+      },
+      "beauty_score": 284,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_lunar_pond.png"
+    },
+    {
+      "id": "dec_nebula_zodiac_pillar",
+      "name": "十二宮星紋方柱",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 105,
+      "cost": {
+        "shells": 1596000
+      },
+      "beauty_score": 287,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_zodiac_pillar.png"
+    },
+    {
+      "id": "dec_nebula_06",
+      "name": "星雲虛空遺物 #6",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 106,
+      "cost": {
+        "shells": 1620000
+      },
+      "beauty_score": 290,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_06.png"
+    },
+    {
+      "id": "dec_nebula_star_jar",
+      "name": "銀河螢火許願罐",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 107,
+      "cost": {
+        "shells": 1644000
+      },
+      "beauty_score": 293,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_star_jar.png"
+    },
+    {
+      "id": "dec_nebula_eclipse_arch",
+      "name": "日蝕金環石拱",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 108,
+      "cost": {
+        "shells": 1668000
+      },
+      "beauty_score": 296,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_eclipse_arch.png"
+    },
+    {
+      "id": "dec_nebula_opal_coral",
+      "name": "蛋白石銀河珊瑚",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 109,
+      "cost": {
+        "shells": 1692000
+      },
+      "beauty_score": 299,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_opal_coral.png"
+    },
+    {
+      "id": "dec_nebula_astro_compass",
+      "name": "星海領航羅盤台",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 110,
+      "cost": {
+        "shells": 1716000
+      },
+      "beauty_score": 302,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_astro_compass.png"
+    },
+    {
+      "id": "dec_nebula_07",
+      "name": "星雲虛空遺物 #7",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 111,
+      "cost": {
+        "shells": 1740000
+      },
+      "beauty_score": 305,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_07.png"
+    },
+    {
+      "id": "dec_nebula_cosmos_bonsai",
+      "name": "星雲水晶盆栽",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 112,
+      "cost": {
+        "shells": 1764000
+      },
+      "beauty_score": 308,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_cosmos_bonsai.png"
+    },
+    {
+      "id": "dec_nebula_comet_chime",
+      "name": "慧星垂珠風鈴",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 113,
+      "cost": {
+        "shells": 1788000
+      },
+      "beauty_score": 311,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_comet_chime.png"
+    },
+    {
+      "id": "dec_nebula_void_shell",
+      "name": "虛空幻彩硨磲",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 114,
+      "cost": {
+        "shells": 1812000
+      },
+      "beauty_score": 314,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_void_shell.png"
+    },
+    {
+      "id": "dec_nebula_starlight_rug",
+      "name": "織星絨花石毯",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 115,
+      "cost": {
+        "shells": 1836000
+      },
+      "beauty_score": 317,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_starlight_rug.png"
+    },
+    {
+      "id": "dec_nebula_08",
+      "name": "星雲虛空遺物 #8",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 116,
+      "cost": {
+        "shells": 1860000
+      },
+      "beauty_score": 320,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_08.png"
+    },
+    {
+      "id": "dec_nebula_aurora_vase",
+      "name": "極光旋紋雙耳瓶",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 117,
+      "cost": {
+        "shells": 1884000
+      },
+      "beauty_score": 323,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_aurora_vase.png"
+    },
+    {
+      "id": "dec_nebula_planet_mobile",
+      "name": "行星微光吊飾架",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 118,
+      "cost": {
+        "shells": 1908000
+      },
+      "beauty_score": 326,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_planet_mobile.png"
+    },
+    {
+      "id": "dec_nebula_nova_crystal",
+      "name": "新星綻放簇晶",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 119,
+      "cost": {
+        "shells": 1932000
+      },
+      "beauty_score": 329,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_nova_crystal.png"
+    },
+    {
+      "id": "dec_nebula_celestial_pavilion",
+      "name": "星穹琉璃小涼亭",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 120,
+      "cost": {
+        "shells": 1956000
+      },
+      "beauty_score": 332,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_celestial_pavilion.png"
+    },
+    {
+      "id": "dec_nebula_09",
+      "name": "星雲虛空遺物 #9",
+      "slot_layer": "foreground",
+      "slot_index": 4,
+      "set_id": "nebula_void",
+      "unlock_level": 121,
+      "cost": {
+        "shells": 1980000
+      },
+      "beauty_score": 335,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_09.png"
+    },
+    {
+      "id": "dec_nebula_moon_mirror",
+      "name": "朔望月影梳妝鏡",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 122,
+      "cost": {
+        "shells": 2004000
+      },
+      "beauty_score": 338,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_moon_mirror.png"
+    },
+    {
+      "id": "dec_nebula_drift_starboat",
+      "name": "星航彎月小帆船",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 123,
+      "cost": {
+        "shells": 2028000
+      },
+      "beauty_score": 341,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_drift_starboat.png"
+    },
+    {
+      "id": "dec_nebula_ether_anemone",
+      "name": "乙太星芒海葵",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 124,
+      "cost": {
+        "shells": 2052000
+      },
+      "beauty_score": 344,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_ether_anemone.png"
+    },
+    {
+      "id": "dec_nebula_chronos_ring",
+      "name": "星軌永恆時鐘環",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 125,
+      "cost": {
+        "shells": 2076000
+      },
+      "beauty_score": 347,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_chronos_ring.png"
+    },
+    {
+      "id": "dec_nebula_10",
+      "name": "星雲虛空遺物 #10",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 126,
+      "cost": {
+        "shells": 2100000
+      },
+      "beauty_score": 350,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_10.png"
+    },
+    {
+      "id": "dec_nebula_stardust_cushion",
+      "name": "流光星屑臥枕",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 127,
+      "cost": {
+        "shells": 2124000
+      },
+      "beauty_score": 353,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_stardust_cushion.png"
+    },
+    {
+      "id": "dec_nebula_galactic_arch",
+      "name": "雙星纏繞拱廊",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 128,
+      "cost": {
+        "shells": 2148000
+      },
+      "beauty_score": 356,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_galactic_arch.png"
+    },
+    {
+      "id": "dec_nebula_halo_clam",
+      "name": "聖環星珠貝座",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 129,
+      "cost": {
+        "shells": 2172000
+      },
+      "beauty_score": 359,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_halo_clam.png"
+    },
+    {
+      "id": "dec_nebula_prism_gazebo",
+      "name": "虹影星幕圓頂",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 130,
+      "cost": {
+        "shells": 2196000
+      },
+      "beauty_score": 362,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_prism_gazebo.png"
+    },
+    {
+      "id": "dec_nebula_11",
+      "name": "星雲虛空遺物 #11",
+      "slot_layer": "foreground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 131,
+      "cost": {
+        "shells": 2220000
+      },
+      "beauty_score": 365,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_11.png"
+    },
+    {
+      "id": "dec_nebula_star_bookstand",
+      "name": "星語古書立架",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 132,
+      "cost": {
+        "shells": 2244000
+      },
+      "beauty_score": 368,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_star_bookstand.png"
+    },
+    {
+      "id": "dec_nebula_pulsar_tower",
+      "name": "脈衝微光燈塔",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 133,
+      "cost": {
+        "shells": 2268000
+      },
+      "beauty_score": 371,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_pulsar_tower.png"
+    },
+    {
+      "id": "dec_nebula_dawn_lotus",
+      "name": "曙光星雲蓮燈",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 134,
+      "cost": {
+        "shells": 2292000
+      },
+      "beauty_score": 374,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_dawn_lotus.png"
+    },
+    {
+      "id": "dec_nebula_void_bridge",
+      "name": "星河浮石拱橋",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 135,
+      "cost": {
+        "shells": 2316000
+      },
+      "beauty_score": 377,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_void_bridge.png"
+    },
+    {
+      "id": "dec_nebula_12",
+      "name": "星雲虛空遺物 #12",
+      "slot_layer": "midground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 136,
+      "cost": {
+        "shells": 2340000
+      },
+      "beauty_score": 380,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_12.png"
+    },
+    {
+      "id": "dec_nebula_comet_cage",
+      "name": "捕星琉璃花籠",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 137,
+      "cost": {
+        "shells": 2364000
+      },
+      "beauty_score": 383,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_comet_cage.png"
+    },
+    {
+      "id": "dec_nebula_nebula_well",
+      "name": "星穹許願古井",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 138,
+      "cost": {
+        "shells": 2388000
+      },
+      "beauty_score": 386,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_nebula_well.png"
+    },
+    {
+      "id": "dec_nebula_orbit_stones",
+      "name": "星軌懸浮卵石",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 139,
+      "cost": {
+        "shells": 2412000
+      },
+      "beauty_score": 389,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_orbit_stones.png"
+    },
+    {
+      "id": "dec_nebula_astral_fountain",
+      "name": "星海雙魚噴泉",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 140,
+      "cost": {
+        "shells": 2436000
+      },
+      "beauty_score": 392,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_astral_fountain.png"
+    },
+    {
+      "id": "dec_nebula_13",
+      "name": "星雲虛空遺物 #13",
+      "slot_layer": "foreground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 141,
+      "cost": {
+        "shells": 2460000
+      },
+      "beauty_score": 395,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_13.png"
+    },
+    {
+      "id": "dec_nebula_crown_pedestal",
+      "name": "星冠寶光石台",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 142,
+      "cost": {
+        "shells": 2484000
+      },
+      "beauty_score": 398,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_crown_pedestal.png"
+    },
+    {
+      "id": "dec_nebula_aurora_gate",
+      "name": "極光幻彩雙門",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 143,
+      "cost": {
+        "shells": 2508000
+      },
+      "beauty_score": 401,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#D8FAF6",
+        "mid": "#66C8CA",
+        "dark": "#2C7E88",
+        "line": "#1B4E56"
+      },
+      "asset_override": "assets/decor/dec_nebula_aurora_gate.png"
+    },
+    {
+      "id": "dec_nebula_star_cradle",
+      "name": "夢星織網吊床",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 144,
+      "cost": {
+        "shells": 2532000
+      },
+      "beauty_score": 404,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_star_cradle.png"
+    },
+    {
+      "id": "dec_nebula_zenith_spire",
+      "name": "天頂星芒方尖碑",
+      "slot_layer": "midground",
+      "slot_index": 1,
+      "set_id": "nebula_void",
+      "unlock_level": 145,
+      "cost": {
+        "shells": 2556000
+      },
+      "beauty_score": 407,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E0E4FF",
+        "mid": "#8896E6",
+        "dark": "#4A529E",
+        "line": "#2C3066"
+      },
+      "asset_override": "assets/decor/dec_nebula_zenith_spire.png"
+    },
+    {
+      "id": "dec_nebula_14",
+      "name": "星雲虛空遺物 #14",
+      "slot_layer": "midground",
+      "slot_index": 4,
+      "set_id": "nebula_void",
+      "unlock_level": 146,
+      "cost": {
+        "shells": 2580000
+      },
+      "beauty_score": 410,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_14.png"
+    },
+    {
+      "id": "dec_nebula_galaxy_lantern",
+      "name": "星海蓮舟長燈",
+      "slot_layer": "foreground",
+      "slot_index": 2,
+      "set_id": "nebula_void",
+      "unlock_level": 147,
+      "cost": {
+        "shells": 2604000
+      },
+      "beauty_score": 413,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_galaxy_lantern.png"
+    },
+    {
+      "id": "dec_nebula_supernova_arch",
+      "name": "璨星繁花凱旋門",
+      "slot_layer": "midground",
+      "slot_index": 3,
+      "set_id": "nebula_void",
+      "unlock_level": 148,
+      "cost": {
+        "shells": 2628000
+      },
+      "beauty_score": 416,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FCE0FA",
+        "mid": "#D882DA",
+        "dark": "#8C429A",
+        "line": "#522660"
+      },
+      "asset_override": "assets/decor/dec_nebula_supernova_arch.png"
+    },
+    {
+      "id": "dec_nebula_eternal_prism",
+      "name": "永恆星潮寶冠碑",
+      "slot_layer": "midground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 149,
+      "cost": {
+        "shells": 2652000
+      },
+      "beauty_score": 420,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#FFF8D8",
+        "mid": "#F2CC74",
+        "dark": "#AE7E34",
+        "line": "#6A4A1C"
+      },
+      "asset_override": "assets/decor/dec_nebula_eternal_prism.png"
+    },
+    {
+      "id": "dec_nebula_15",
+      "name": "星雲虛空遺物 #15",
+      "slot_layer": "foreground",
+      "slot_index": 0,
+      "set_id": "nebula_void",
+      "unlock_level": 150,
+      "cost": {
+        "shells": 2700000
+      },
+      "beauty_score": 425,
+      "default_owned": false,
+      "default_equipped": false,
+      "palette": {
+        "light": "#E8DCFF",
+        "mid": "#8872DC",
+        "dark": "#322A6E",
+        "line": "#1E1A46"
+      },
+      "asset_override": "assets/decor/dec_nebula_15.png"
     }
   ]
 }

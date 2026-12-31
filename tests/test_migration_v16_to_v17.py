@@ -361,3 +361,63 @@ def test_store_fish_batch_in_reserve_guards_and_history_preservation() -> None:
     assert stored["total_value_pearls"] == 2
     assert stored["star_level"] == 2
     assert stored["upgrade_pity"] == 20
+
+
+def test_save_manager_downgrade_shield_codex_union_and_reserve_guard(tmp_path: Path) -> None:
+    save_path = tmp_path / "save.json"
+    bdir = tmp_path / "backups"
+    mgr = SaveManager(save_path, backup_dir=bdir)
+
+    # 1) Newer-schema downgrade shield (v18 save MUST never be overwritten by v17 build)
+    v18 = {
+        "schema_version": 18,
+        "level": 50,
+        "future_field": {"keep": True},
+        "codex_v2": {"t1_guppy_sun": {"seen_qualities": ["prism"], "crowned_qualities": ["prism"], "pity_prism_bonus": 0.9}},
+    }
+    save_path.write_text(json.dumps(v18), encoding="utf-8")
+    loaded, src = mgr.load()
+    assert src == "save.json" and loaded is not None and loaded["future_field"] == {"keep": True}
+    assert mgr.save({"schema_version": 17, "level": 1}) is False
+    on_disk = json.loads(save_path.read_text(encoding="utf-8"))
+    assert on_disk["schema_version"] == 18 and on_disk["future_field"] == {"keep": True}
+    assert len(list(bdir.glob("save_newer_schema_snapshot_*.json"))) == 1
+
+    # 2) Monotonic codex_v2 union + max(reserve_pool_cap) + unexpected reserve drop snapshot
+    save2 = tmp_path / "save2.json"
+    bdir2 = tmp_path / "backups2"
+    mgr2 = SaveManager(save2, backup_dir=bdir2)
+    initial = {
+        "schema_version": 17,
+        "level": 12,
+        "reserve_pool_cap": 200,
+        "reserve_pool": [{"uid": "r1", "species_id": "t1_guppy_sun"}, {"uid": "r2", "species_id": "t1_neon_tetra"}],
+        "codex_v2": {
+            "t1_guppy_sun": {
+                "seen_qualities": ["normal", "jade", "azure", "astral", "prism"],
+                "crowned_qualities": ["normal", "jade", "azure", "astral", "prism"],
+                "pity_prism_bonus": 1.2,
+            }
+        },
+    }
+    save2.write_text(json.dumps(initial), encoding="utf-8")
+    stale_write = {
+        "schema_version": 17,
+        "level": 12,
+        "reserve_pool_cap": 30,
+        "reserve_pool": [],
+        "codex_v2": {
+            "t1_guppy_sun": {
+                "seen_qualities": ["normal"],
+                "crowned_qualities": ["normal"],
+                "pity_prism_bonus": 0.0,
+            }
+        },
+    }
+    assert mgr2.save(stale_write) is True
+    after = json.loads(save2.read_text(encoding="utf-8"))
+    assert after["reserve_pool_cap"] == 200
+    assert stale_write["reserve_pool_cap"] == 200
+    assert set(after["codex_v2"]["t1_guppy_sun"]["crowned_qualities"]) == {"normal", "jade", "azure", "astral", "prism"}
+    assert after["codex_v2"]["t1_guppy_sun"]["pity_prism_bonus"] == 1.2
+    assert len(list(bdir2.glob("save_reserve_guard_*.json"))) == 1

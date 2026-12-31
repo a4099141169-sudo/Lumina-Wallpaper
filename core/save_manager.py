@@ -574,7 +574,7 @@ def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
 
 
 class SaveManager:
-    """Thread-safe atomic writer with permanent pre-v17 snapshots & rolling backups."""
+    """Thread-safe atomic writer with downgrade shield, monotonic codex & rolling backups."""
 
     def __init__(self, save_path: Path, backup_dir: Path | None = None) -> None:
         self.save_path = Path(save_path)
@@ -582,6 +582,7 @@ class SaveManager:
         self.bak_path = self.save_path.with_suffix(".bak")
         self.backup_dir = Path(backup_dir) if backup_dir is not None else None
         self._lock = threading.Lock()
+        self._newer_schema_detected: int = 0
 
     def _resolve_backup_dir(self, override: Path | None = None) -> Path:
         if override is not None:
@@ -603,24 +604,53 @@ class SaveManager:
         except Exception:
             return None
 
-    def _snapshot_pre_v17(self, source_path: Path) -> Path | None:
-        """Copy raw pre-v17 save to a permanent snapshot outside the 5-file rolling rotation."""
+    def _write_permanent_snapshot(self, source_path: Path, prefix: str) -> Path | None:
+        """Copy save to a permanent snapshot outside the 5-file rolling rotation."""
         try:
             target_dir = self._resolve_backup_dir()
             target_dir.mkdir(parents=True, exist_ok=True)
             stamp = time.strftime("%Y%m%d_%H%M%S")
-            dest = target_dir / f"save_pre_v17_snapshot_{stamp}.json"
+            dest = target_dir / f"{prefix}_{stamp}.json"
             seq = 1
             while dest.exists():
-                dest = target_dir / f"save_pre_v17_snapshot_{stamp}_{seq}.json"
+                dest = target_dir / f"{prefix}_{stamp}_{seq}.json"
                 seq += 1
             shutil.copy2(source_path, dest)
             return dest
         except Exception:
             return None
 
+    def _snapshot_pre_v17(self, source_path: Path) -> Path | None:
+        """Copy raw pre-v17 save to a permanent snapshot outside the 5-file rolling rotation."""
+        return self._write_permanent_snapshot(source_path, "save_pre_v17_snapshot")
+
+    @staticmethod
+    def _union_codex_v2(base_codex: dict[str, Any], incoming_codex: dict[str, Any]) -> dict[str, Any]:
+        """Monotonically union codex_v2 entries so discoveries/crowns never regress."""
+        merged: dict[str, Any] = {}
+        keys = set(base_codex.keys()) | set(incoming_codex.keys())
+        for sid in keys:
+            a = base_codex.get(sid) if isinstance(base_codex.get(sid), dict) else {}
+            b = incoming_codex.get(sid) if isinstance(incoming_codex.get(sid), dict) else {}
+            seen = set(a.get("seen_qualities") or []) | set(b.get("seen_qualities") or [])
+            crowned = set(a.get("crowned_qualities") or []) | set(b.get("crowned_qualities") or [])
+            pity = max(
+                float(a.get("pity_prism_bonus", 0.0) or 0.0),
+                float(b.get("pity_prism_bonus", 0.0) or 0.0),
+            )
+            merged[sid] = {
+                "seen_qualities": _ordered_qualities(seen),
+                "crowned_qualities": _ordered_qualities(crowned),
+                "pity_prism_bonus": max(0.0, pity),
+            }
+        return merged
+
     def _safe_load_migrate(self, raw: dict[str, Any], source_path: Path) -> dict[str, Any] | None:
         raw_ver = int(raw.get("schema_version", 0) or 0)
+        if raw_ver > SCHEMA_VERSION:
+            self._newer_schema_detected = max(self._newer_schema_detected, raw_ver)
+            self._write_permanent_snapshot(source_path, "save_newer_schema_snapshot")
+            return copy.deepcopy(raw)
         if raw_ver < 17:
             self._snapshot_pre_v17(source_path)
         try:
@@ -658,6 +688,37 @@ class SaveManager:
 
         with self._lock:
             try:
+                if self._newer_schema_detected > SCHEMA_VERSION:
+                    return False
+                existing = self._read_and_validate(self.save_path)
+                if existing is not None:
+                    existing_ver = int(existing.get("schema_version", 0) or 0)
+                    if existing_ver > SCHEMA_VERSION:
+                        self._newer_schema_detected = max(self._newer_schema_detected, existing_ver)
+                        self._write_permanent_snapshot(self.save_path, "save_newer_schema_snapshot")
+                        return False
+                    if existing_ver == SCHEMA_VERSION:
+                        # Monotonic codex_v2 union & reserve_pool_cap preservation
+                        ex_cx = existing.get("codex_v2")
+                        in_cx = payload.get("codex_v2")
+                        if isinstance(ex_cx, dict) and ex_cx:
+                            merged_cx = self._union_codex_v2(
+                                ex_cx,
+                                in_cx if isinstance(in_cx, dict) else {},
+                            )
+                            payload["codex_v2"] = merged_cx
+                            state["codex_v2"] = copy.deepcopy(merged_cx)
+                        ex_cap = max(30, int(existing.get("reserve_pool_cap", 30) or 30))
+                        in_cap = max(30, int(payload.get("reserve_pool_cap", 30) or 30))
+                        if ex_cap > in_cap:
+                            payload["reserve_pool_cap"] = ex_cap
+                            state["reserve_pool_cap"] = ex_cap
+                        # Safety snapshot if reserve_pool unexpectedly empties from >= 2 fish to 0
+                        ex_pool = existing.get("reserve_pool") or []
+                        in_pool = payload.get("reserve_pool") or []
+                        if isinstance(ex_pool, list) and isinstance(in_pool, list) and len(ex_pool) >= 2 and len(in_pool) == 0:
+                            self._write_permanent_snapshot(self.save_path, "save_reserve_guard")
+
                 self.save_path.parent.mkdir(parents=True, exist_ok=True)
                 with self.tmp_path.open("w", encoding="utf-8") as fh:
                     json.dump(payload, fh, ensure_ascii=False, indent=2)
@@ -667,7 +728,7 @@ class SaveManager:
                     if self.tmp_path.exists():
                         self.tmp_path.unlink()
                     return False
-                if self.save_path.is_file() and self._read_and_validate(self.save_path) is not None:
+                if existing is not None:
                     shutil.copy2(self.save_path, self.bak_path)
                 os.replace(self.tmp_path, self.save_path)
                 return True

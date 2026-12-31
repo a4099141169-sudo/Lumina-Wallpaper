@@ -253,3 +253,9 @@
   - Lv.1–20 全部 **20 件新裝飾實圖**（`assets/decor/` 合計 **66 張**，包含 2 款新底砂與 18 款可自由擺放的中／前景裝飾）。
   - **45 種新魚實圖**（`assets/fish/` 合計 **275 張**，涵蓋花語、甜點、海底王國、四季限定與熱帶遠洋擴充魚種）。
 - **取消超過 45 隻魚自動降頻**：`frontend/renderer.js` 改為僅在玩家主動開啟「省電效能模式」時才啟用隔幀網格降載（`_throttleFishMesh = this.lowPowerMode`）。
+
+## v5.1.3（防存檔降版護盾・圖鑑單調合併・備用水池安全快照｜`schema_version = 17`）
+- **高版本存檔防降版護盾**：[save_manager.py](core/save_manager.py) 偵測到 `save.json` 之 `schema_version` 高於程式支援版本時，自動建立永久快照（`save_newer_schema_snapshot_*.json`）、保留原檔欄位並**拒絕覆寫降版**，徹底杜絕舊版 `.exe` 洗掉新版水池／圖鑑／五階品質。
+- **圖鑑 `codex_v2` 單調聯集 & 水池容量保護**：每次存檔自動聯集磁碟上既有 `codex_v2`（`seen_qualities`、`crowned_qualities`、`pity_prism_bonus`）並維持 `max(reserve_pool_cap)`，確保圖鑑皇冠紀錄與擴充格子只進不退。
+- **備用水池歸零異常快照**：當磁碟上原本有 `>= 2` 條水池魚而準備寫入為 `0` 條時，自動建立永久備份 `save_reserve_guard_*.json`（不受 5 份滾動備份清除）。
+- 同步更新專案根目錄之 `LuminaWallpaperTank.exe` 與 `_internal/` 至 `v5.1.3`。

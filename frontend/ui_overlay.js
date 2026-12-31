@@ -422,8 +422,11 @@
       });
     }
 
-    // Startup Auto-Update Prompt Modal (Update / Skip)
+    // Startup Auto-Update Prompt & Background Update Pill
     const updateModal = document.getElementById("update-modal");
+    const updateHeaderTitle = document.getElementById("update-header-title");
+    const updateSafeBadge = document.getElementById("update-safe-badge");
+    const updateReadyBanner = document.getElementById("update-ready-banner");
     const updateLocalVer = document.getElementById("update-local-ver");
     const updateRemoteVer = document.getElementById("update-remote-ver");
     const updateChangelog = document.getElementById("update-changelog");
@@ -432,8 +435,23 @@
     const updateProgressText = document.getElementById("update-progress-text");
     const btnUpdateNow = document.getElementById("btn-update-now");
     const btnUpdateSkip = document.getElementById("btn-update-skip");
+    const updateBgPill = document.getElementById("update-bg-pill");
+    const ubpTitle = document.getElementById("ubp-title");
+    const ubpSub = document.getElementById("ubp-sub");
+    const ubpFill = document.getElementById("ubp-fill");
     let updateInProgress = false;
     let updatePromptDismissed = false;
+    let pendingReadyModal = false;
+    let bgUpdateState = {
+      status: "idle", // "idle" | "available" | "downloading" | "ready" | "error"
+      progress: 0,
+      message: "",
+      remote_version: "",
+      local_version: "",
+      changelog: "",
+      download_url: "",
+      sha256: ""
+    };
 
     let interactive = false;
     let activeTab = null;
@@ -1185,41 +1203,197 @@
       return true;
     }
 
-    function openUpdateModal(info) {
-      if (!updateModal || !info || !info.available) return;
-      if (updatePromptDismissed && !updateInProgress) return;
-      if (updateLocalVer) updateLocalVer.textContent = `v${info.local_version || appInfoCache.version || "5.0.0"}`;
-      if (updateRemoteVer) updateRemoteVer.textContent = `v${info.remote_version || ""}`;
+    function syncBgUpdateState(patch) {
+      if (!patch || typeof patch !== "object") return;
+      bgUpdateState = Object.assign({}, bgUpdateState, patch);
+      if (typeof bgUpdateState.progress === "number") {
+        bgUpdateState.progress = Math.max(0, Math.min(100, Math.round(bgUpdateState.progress)));
+      }
+      updateInProgress = bgUpdateState.status === "downloading";
+      renderUpdateBgPill();
+      syncSettingsUpdateControls();
+    }
+
+    function renderUpdateBgPill() {
+      if (!updateBgPill) return;
+      const st = bgUpdateState.status;
+      if (st !== "downloading" && st !== "ready" && st !== "error") {
+        updateBgPill.classList.add("hidden");
+        updateBgPill.classList.remove("is-downloading", "is-ready", "is-error");
+        return;
+      }
+      updateBgPill.classList.remove("hidden", "is-downloading", "is-ready", "is-error");
+      updateBgPill.classList.add(`is-${st}`);
+      const ver = bgUpdateState.remote_version ? `v${bgUpdateState.remote_version}` : "新版本";
+      const pct = Math.max(0, Math.min(100, Number(bgUpdateState.progress) || 0));
+      if (st === "downloading") {
+        if (ubpTitle) ubpTitle.textContent = `背景下載 ${ver} · ${pct}%`;
+        if (ubpSub) ubpSub.textContent = interactive ? "可安心繼續遊玩（點此看詳情）" : "背景下載中・不影響遊玩";
+        if (ubpFill) ubpFill.style.width = `${pct}%`;
+      } else if (st === "ready") {
+        if (ubpTitle) ubpTitle.textContent = `${ver} 更新下載完成！`;
+        if (ubpSub) ubpSub.textContent = interactive ? "點此重新啟動遊戲套用" : "按 Alt+H 重啟套用更新";
+        if (ubpFill) ubpFill.style.width = "100%";
+      } else {
+        if (ubpTitle) ubpTitle.textContent = "更新下載中斷";
+        if (ubpSub) ubpSub.textContent = interactive ? "點此重新嘗試" : "按 Alt+H 查看詳情";
+      }
+    }
+
+    function syncSettingsUpdateControls() {
+      const line = document.getElementById("update-status-line");
+      const applyBtn = document.getElementById("btn-apply-update");
+      const st = bgUpdateState.status;
+      const ver = bgUpdateState.remote_version ? `v${bgUpdateState.remote_version}` : "新版本";
+      if (line && (st === "downloading" || st === "ready" || st === "error")) {
+        line.textContent = bgUpdateState.message || updateStatusText;
+      }
+      if (!applyBtn) return;
+      if (st === "ready") {
+        applyBtn.classList.remove("hidden");
+        applyBtn.disabled = false;
+        applyBtn.textContent = `重啟套用 ${ver}`;
+      } else if (st === "downloading") {
+        applyBtn.classList.remove("hidden");
+        applyBtn.disabled = false;
+        applyBtn.textContent = `下載進度 ${Math.round(bgUpdateState.progress || 0)}%`;
+      } else if (st === "available" || st === "error") {
+        applyBtn.classList.remove("hidden");
+        applyBtn.disabled = false;
+        applyBtn.textContent = st === "error" ? `重試下載 ${ver}` : `背景下載 ${ver}`;
+      }
+    }
+
+    function openUpdateModal(info, mode) {
+      if (!updateModal) return;
+      const data = info || bgUpdateState;
+      const resolvedMode = mode || (
+        bgUpdateState.status === "ready" ? "ready"
+          : bgUpdateState.status === "downloading" ? "downloading"
+            : bgUpdateState.status === "error" ? "error"
+              : "available"
+      );
+      if (resolvedMode === "available" && (!data || (!data.available && bgUpdateState.status === "idle"))) return;
+      if (resolvedMode === "available" && updatePromptDismissed && !updateInProgress) return;
+
+      const localVer = data.local_version || bgUpdateState.local_version || appInfoCache.version || "5.2.0";
+      const remoteVer = data.remote_version || bgUpdateState.remote_version || "";
+      if (updateLocalVer) updateLocalVer.textContent = `v${localVer}`;
+      if (updateRemoteVer) updateRemoteVer.textContent = `v${remoteVer}`;
       if (updateChangelog) {
-        const raw = String(info.changelog || "包含最新功能與穩定性優化。").trim();
+        const raw = String(data.changelog || bgUpdateState.changelog || "包含最新功能與穩定性優化。").trim();
         updateChangelog.textContent = raw;
       }
-      if (!updateInProgress) {
+
+      const isReady = resolvedMode === "ready";
+      const isDownloading = resolvedMode === "downloading";
+      const isError = resolvedMode === "error";
+      updateModal.classList.toggle("is-ready", isReady);
+
+      if (updateHeaderTitle) {
+        updateHeaderTitle.textContent = isReady
+          ? `v${remoteVer} 更新已下載完成！`
+          : isDownloading
+            ? `正在背景下載 v${remoteVer}`
+            : isError
+              ? "更新下載遇到小問題"
+              : "發現微光深海新版本！";
+      }
+      if (updateSafeBadge) {
+        updateSafeBadge.textContent = isReady
+          ? "重啟前會自動替您安全備份魚群、海貝與造景存檔"
+          : "自動備份並 100% 保留你的魚群、海貝與造景存檔";
+      }
+      if (updateReadyBanner) {
+        updateReadyBanner.classList.toggle("hidden", !isReady);
+        if (isReady) {
+          updateReadyBanner.textContent = `新版本 v${remoteVer} 已全部下載並通過安全校驗！請重新啟動遊戲以套用更新，重啟前會自動替您安全存檔。`;
+        }
+      }
+
+      if (isReady) {
+        if (updateProgressWrap) updateProgressWrap.classList.remove("hidden");
+        if (updateBarFill) updateBarFill.style.width = "100%";
+        if (updateProgressText) updateProgressText.textContent = "下載與 SHA-256 校驗 100% 完成，等待重新啟動";
+        if (btnUpdateNow) {
+          btnUpdateNow.disabled = false;
+          btnUpdateNow.textContent = "立即重新啟動遊戲";
+        }
+        if (btnUpdateSkip) {
+          btnUpdateSkip.disabled = false;
+          btnUpdateSkip.textContent = "稍後再重啟";
+        }
+      } else if (isDownloading) {
+        const pct = Math.max(0, Math.min(100, Number(bgUpdateState.progress) || 0));
+        if (updateProgressWrap) updateProgressWrap.classList.remove("hidden");
+        if (updateBarFill) updateBarFill.style.width = `${pct}%`;
+        if (updateProgressText) updateProgressText.textContent = bgUpdateState.message || `正在背景下載... ${pct}%`;
+        if (btnUpdateNow) {
+          btnUpdateNow.disabled = true;
+          btnUpdateNow.textContent = `背景下載中 ${pct}%`;
+        }
+        if (btnUpdateSkip) {
+          btnUpdateSkip.disabled = false;
+          btnUpdateSkip.textContent = "收合回背景繼續玩";
+        }
+      } else if (isError) {
+        if (updateProgressWrap) updateProgressWrap.classList.remove("hidden");
+        if (updateBarFill) updateBarFill.style.width = "0%";
+        if (updateProgressText) updateProgressText.textContent = data.message || bgUpdateState.message || "下載或校驗失敗，可重試或跳過";
+        if (btnUpdateNow) {
+          btnUpdateNow.disabled = false;
+          btnUpdateNow.textContent = "重新背景下載";
+        }
+        if (btnUpdateSkip) {
+          btnUpdateSkip.disabled = false;
+          btnUpdateSkip.textContent = "跳過更新";
+        }
+      } else {
         if (updateProgressWrap) updateProgressWrap.classList.add("hidden");
         if (updateBarFill) updateBarFill.style.width = "0%";
         if (updateProgressText) updateProgressText.textContent = "準備下載...";
         if (btnUpdateNow) {
           btnUpdateNow.disabled = false;
-          btnUpdateNow.textContent = "立即下載並更新";
+          btnUpdateNow.textContent = "背景下載更新";
         }
-        if (btnUpdateSkip) btnUpdateSkip.disabled = false;
+        if (btnUpdateSkip) {
+          btnUpdateSkip.disabled = false;
+          btnUpdateSkip.textContent = "跳過更新";
+        }
       }
+      if (lastEnv) applyScreenLayout(lastEnv);
       updateModal.classList.remove("hidden");
     }
 
     function setUpdateProgress(pct, text) {
-      if (!updateModal) return;
-      if (updateProgressWrap) updateProgressWrap.classList.remove("hidden");
       const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      const msg = text ? String(text) : bgUpdateState.message;
+      if (bgUpdateState.status === "idle" || bgUpdateState.status === "available" || bgUpdateState.status === "error") {
+        bgUpdateState.status = "downloading";
+      }
+      bgUpdateState.progress = Math.round(clamped);
+      if (msg) bgUpdateState.message = msg;
+      updateInProgress = bgUpdateState.status === "downloading";
+
+      if (updateProgressWrap && updateModal && !updateModal.classList.contains("hidden")) {
+        updateProgressWrap.classList.remove("hidden");
+      }
       if (updateBarFill) updateBarFill.style.width = `${clamped}%`;
-      if (updateProgressText && text) updateProgressText.textContent = String(text);
+      if (updateProgressText && msg) updateProgressText.textContent = msg;
+      if (bgUpdateState.status === "downloading" && btnUpdateNow && updateModal && !updateModal.classList.contains("hidden")) {
+        btnUpdateNow.disabled = true;
+        btnUpdateNow.textContent = `背景下載中 ${Math.round(clamped)}%`;
+      }
+      renderUpdateBgPill();
+      syncSettingsUpdateControls();
     }
 
     function closeUpdateModal(notifyBackend) {
-      if (!updateModal || updateInProgress) return;
+      if (!updateModal) return;
       updateModal.classList.add("hidden");
-      updatePromptDismissed = true;
-      if (notifyBackend && hasPyWebView() && root.pywebview.api.dismiss_update_prompt) {
+      const keepActive = bgUpdateState.status === "downloading" || bgUpdateState.status === "ready";
+      if (!keepActive) updatePromptDismissed = true;
+      if (notifyBackend && !keepActive && hasPyWebView() && root.pywebview.api.dismiss_update_prompt) {
         root.pywebview.api.dismiss_update_prompt().catch(() => {});
       }
     }
@@ -1227,7 +1401,7 @@
     function handleEscapeAction() {
       if (!interactive) return;
       if (updateModal && !updateModal.classList.contains("hidden")) {
-        if (!updateInProgress) closeUpdateModal(true);
+        closeUpdateModal(bgUpdateState.status !== "downloading" && bgUpdateState.status !== "ready");
         return;
       }
       if (v51WelcomeModal && !v51WelcomeModal.classList.contains("hidden")) {
@@ -1496,7 +1670,12 @@
         if (hasPyWebView()) {
           root.pywebview.api.get_snapshot().then((snap) => applySnapshot(snap)).catch(() => {});
         }
+        if (pendingReadyModal && bgUpdateState.status === "ready") {
+          pendingReadyModal = false;
+          openUpdateModal(bgUpdateState, "ready");
+        }
       }
+      renderUpdateBgPill();
       if (shouldToast) showModeToast(interactive);
     }
 
@@ -3878,33 +4057,72 @@
       document.getElementById("btn-check-updates").addEventListener("click", async () => {
         if (!hasPyWebView()) return;
         const line = document.getElementById("update-status-line");
-        const applyBtn = document.getElementById("btn-apply-update");
+        if (bgUpdateState.status === "downloading") {
+          openUpdateModal(bgUpdateState, "downloading");
+          return;
+        }
+        if (bgUpdateState.status === "ready") {
+          pendingReadyModal = false;
+          openUpdateModal(bgUpdateState, "ready");
+          return;
+        }
         if (line) line.textContent = "正在檢查最新版本...";
         const res = await root.pywebview.api.check_updates();
         updateStatusText = (res && res.message) || "檢查完成";
         if (line) line.textContent = updateStatusText;
-        if (applyBtn) {
+        if (res && res.status === "downloading") {
+          syncBgUpdateState(res);
+          openUpdateModal(bgUpdateState, "downloading");
+        } else if (res && res.status === "ready") {
+          syncBgUpdateState(res);
+          openUpdateModal(bgUpdateState, "ready");
+        } else {
           const canApply = Boolean(res && res.available && res.sha256 && res.download_url);
-          applyBtn.classList.toggle("hidden", !canApply);
           if (canApply) {
             updatePromptDismissed = false;
-            openUpdateModal(res);
+            syncBgUpdateState({
+              status: "available",
+              progress: 0,
+              message: res.message || "",
+              remote_version: res.remote_version || "",
+              local_version: res.local_version || "",
+              changelog: res.changelog || "",
+              download_url: res.download_url || "",
+              sha256: res.sha256 || ""
+            });
+            openUpdateModal(res, "available");
           }
         }
         showToast(updateStatusText);
       });
       const applyUpdateBtn = document.getElementById("btn-apply-update");
       if (applyUpdateBtn) {
+        syncSettingsUpdateControls();
         applyUpdateBtn.addEventListener("click", async () => {
           if (!hasPyWebView()) return;
+          if (bgUpdateState.status === "ready") {
+            openUpdateModal(bgUpdateState, "ready");
+            return;
+          }
+          if (bgUpdateState.status === "downloading") {
+            openUpdateModal(bgUpdateState, "downloading");
+            return;
+          }
           const line = document.getElementById("update-status-line");
-          applyUpdateBtn.disabled = true;
-          if (line) line.textContent = "正在下載並驗證 SHA-256（不會覆蓋存檔）...";
-          const res = await root.pywebview.api.apply_update();
-          const msg = (res && res.message) || "更新處理完成";
+          const res = await root.pywebview.api.start_background_update();
+          const msg = (res && res.message) || "已開始背景下載";
           if (line) line.textContent = msg;
+          if (res && res.ok) {
+            syncBgUpdateState({
+              status: res.status || "downloading",
+              progress: res.progress || 4,
+              remote_version: res.remote_version || bgUpdateState.remote_version,
+              message: msg
+            });
+          } else {
+            syncBgUpdateState({ status: "error", message: msg });
+          }
           showToast(msg);
-          if (!res || !res.ok) applyUpdateBtn.disabled = false;
         });
       }
     }
@@ -4383,42 +4601,93 @@
         });
       }
 
+      if (updateBgPill) {
+        updateBgPill.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (root.LuminaAudio) root.LuminaAudio.playClick();
+          if (bgUpdateState.status === "ready") {
+            pendingReadyModal = false;
+            openUpdateModal(bgUpdateState, "ready");
+          } else if (bgUpdateState.status === "downloading") {
+            openUpdateModal(bgUpdateState, "downloading");
+          } else if (bgUpdateState.status === "error") {
+            openUpdateModal(bgUpdateState, "error");
+          }
+        });
+      }
+
       if (btnUpdateSkip) {
         btnUpdateSkip.addEventListener("click", (ev) => {
           ev.stopPropagation();
           if (root.LuminaAudio) root.LuminaAudio.playClick();
-          closeUpdateModal(true);
+          const keepBg = bgUpdateState.status === "downloading" || bgUpdateState.status === "ready";
+          closeUpdateModal(!keepBg);
+          if (bgUpdateState.status === "downloading") {
+            showToast("已收合至左上角背景下載，可繼續安心遊玩！");
+          }
         });
       }
 
       if (btnUpdateNow) {
         btnUpdateNow.addEventListener("click", async (ev) => {
           ev.stopPropagation();
-          if (!hasPyWebView() || updateInProgress) return;
-          updateInProgress = true;
-          btnUpdateNow.disabled = true;
-          btnUpdateNow.textContent = "更新下載中...";
-          if (btnUpdateSkip) btnUpdateSkip.disabled = true;
-          setUpdateProgress(4, "正在連線至 GitHub 下載最新版本...");
+          if (!hasPyWebView()) return;
           if (root.LuminaAudio) root.LuminaAudio.playClick();
-          try {
-            const res = await root.pywebview.api.apply_update();
-            if (res && res.ok) {
-              setUpdateProgress(100, res.message || "校驗通過！正在自動重啟進入新版本...");
-              showToast(res.message || "正在更新並重啟...");
-            } else {
-              updateInProgress = false;
+
+          if (bgUpdateState.status === "ready") {
+            btnUpdateNow.disabled = true;
+            btnUpdateNow.textContent = "正在存檔並重啟...";
+            if (btnUpdateSkip) btnUpdateSkip.disabled = true;
+            try {
+              const res = await root.pywebview.api.install_staged_update();
+              if (res && res.ok) {
+                if (updateProgressText) updateProgressText.textContent = res.message || "正在安全存檔並重新啟動...";
+                showToast(res.message || "正在重新啟動進入新版本...");
+              } else {
+                btnUpdateNow.disabled = false;
+                btnUpdateNow.textContent = "立即重新啟動遊戲";
+                if (btnUpdateSkip) btnUpdateSkip.disabled = false;
+                showToast((res && res.message) || "啟動更新失敗，請稍後重試");
+              }
+            } catch (_err) {
               btnUpdateNow.disabled = false;
-              btnUpdateNow.textContent = "重試更新";
+              btnUpdateNow.textContent = "立即重新啟動遊戲";
               if (btnUpdateSkip) btnUpdateSkip.disabled = false;
-              setUpdateProgress(0, (res && res.message) || "下載或校驗失敗，可重試或跳過");
+              showToast("啟動更新失敗，請稍後重試");
+            }
+            return;
+          }
+
+          if (bgUpdateState.status === "downloading") return;
+
+          btnUpdateNow.disabled = true;
+          btnUpdateNow.textContent = "啟動背景下載...";
+          try {
+            const res = await root.pywebview.api.start_background_update();
+            if (res && res.ok && res.status === "ready") {
+              syncBgUpdateState({
+                status: "ready",
+                progress: 100,
+                remote_version: res.remote_version || bgUpdateState.remote_version,
+                message: res.message || ""
+              });
+              openUpdateModal(bgUpdateState, "ready");
+            } else if (res && res.ok) {
+              syncBgUpdateState({
+                status: "downloading",
+                progress: res.progress || 4,
+                remote_version: res.remote_version || bgUpdateState.remote_version,
+                message: res.message || "正在背景下載更新中，您可以繼續遊玩！"
+              });
+              closeUpdateModal(false);
+              showToast(res.message || "已開始背景下載，您可以繼續輕鬆遊玩！完成後會通知您重啟");
+            } else {
+              syncBgUpdateState({ status: "error", progress: 0, message: (res && res.message) || "無法啟動背景下載" });
+              openUpdateModal(bgUpdateState, "error");
             }
           } catch (_err) {
-            updateInProgress = false;
-            btnUpdateNow.disabled = false;
-            btnUpdateNow.textContent = "重試更新";
-            if (btnUpdateSkip) btnUpdateSkip.disabled = false;
-            setUpdateProgress(0, "更新連線中斷，可稍後重試或跳過更新");
+            syncBgUpdateState({ status: "error", progress: 0, message: "更新連線中斷，可稍後重試或跳過更新" });
+            openUpdateModal(bgUpdateState, "error");
           }
         });
       }
@@ -4516,8 +4785,28 @@
             const info = await root.pywebview.api.get_app_info();
             if (info) {
               appInfoCache = Object.assign(appInfoCache, info);
-              if (info.pending_update && info.pending_update.available) {
-                openUpdateModal(info.pending_update);
+              if (info.update_state && info.update_state.status) {
+                syncBgUpdateState(info.update_state);
+                if (info.update_state.status === "ready") {
+                  if (interactive) {
+                    openUpdateModal(bgUpdateState, "ready");
+                  } else {
+                    pendingReadyModal = true;
+                  }
+                }
+              }
+              if (info.pending_update && info.pending_update.available && bgUpdateState.status !== "downloading" && bgUpdateState.status !== "ready") {
+                syncBgUpdateState({
+                  status: "available",
+                  progress: 0,
+                  remote_version: info.pending_update.remote_version || "",
+                  local_version: info.pending_update.local_version || "",
+                  changelog: info.pending_update.changelog || "",
+                  download_url: info.pending_update.download_url || "",
+                  sha256: info.pending_update.sha256 || "",
+                  message: info.pending_update.message || ""
+                });
+                openUpdateModal(info.pending_update, "available");
               }
             }
           } catch (_e) {}
@@ -4577,11 +4866,50 @@
         },
         onUpdateAvailable(info) {
           if (!info || !info.available) return;
+          if (bgUpdateState.status === "downloading" || bgUpdateState.status === "ready") return;
           updatePromptDismissed = false;
-          openUpdateModal(info);
+          syncBgUpdateState({
+            status: "available",
+            progress: 0,
+            remote_version: info.remote_version || "",
+            local_version: info.local_version || "",
+            changelog: info.changelog || "",
+            download_url: info.download_url || "",
+            sha256: info.sha256 || "",
+            message: info.message || ""
+          });
+          openUpdateModal(info, "available");
         },
         onUpdateProgress(pct, text) {
           setUpdateProgress(pct, text);
+        },
+        onUpdateReady(state) {
+          const ver = (state && state.remote_version) || bgUpdateState.remote_version || "";
+          syncBgUpdateState(Object.assign({}, state || {}, {
+            status: "ready",
+            progress: 100,
+            remote_version: ver,
+            message: (state && state.message) || `新版本 v${ver} 下載與校驗完成！請重新啟動遊戲套用更新`
+          }));
+          if (root.LuminaAudio) root.LuminaAudio.playClick();
+          if (interactive) {
+            pendingReadyModal = false;
+            openUpdateModal(bgUpdateState, "ready");
+          } else {
+            pendingReadyModal = true;
+          }
+        },
+        onUpdateError(state) {
+          const msg = (state && state.message) || "下載更新檔失敗，請稍後再試";
+          syncBgUpdateState(Object.assign({}, state || {}, {
+            status: "error",
+            progress: 0,
+            message: msg
+          }));
+          if (updateModal && !updateModal.classList.contains("hidden")) {
+            openUpdateModal(bgUpdateState, "error");
+          }
+          showToast(msg);
         },
         onPointerHover(rx, ry) {
           if (pixiApp && pixiApp.setGlobalPointer) {
@@ -4692,7 +5020,7 @@
               return;
             }
 
-            const clickable = el.closest("button, a, label, [data-tab], [data-roster-uid], [data-preset], [data-val], [data-evo-id], [data-talent-id], #offline-modal");
+            const clickable = el.closest("button, a, label, [data-tab], [data-roster-uid], [data-preset], [data-val], [data-evo-id], [data-talent-id], #offline-modal, #update-bg-pill");
             if (clickable && !clickable.disabled) {
               if (clickable === offlineModal) {
                 offlineModal.classList.add("hidden");

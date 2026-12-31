@@ -1764,6 +1764,7 @@
       this.cb = callbacks || {};
       this.width = window.innerWidth || 1920;
       this.height = window.innerHeight || 1080;
+      this.viewportScale = 1.0;
       this.globalScale = 1.0;
       this.monitors = [];
       this.primaryRect = { left: 0, top: 0, width: this.width, height: this.height };
@@ -3252,7 +3253,8 @@
       for (const ent of this.fishEntities.values()) {
         if (ent.exiting) continue;
         const rad = Math.max(40, ent.baseWidth * 0.42 * ent.scaleMul * this.globalScale);
-        if (Math.hypot(ent.x - x, ent.y - y) <= rad) {
+        const hy = ent.isGardenEel ? (ent.y - 28 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
+        if (Math.hypot(ent.x - x, hy - y) <= rad) {
           hoverUid = ent.uid;
           break;
         }
@@ -3291,7 +3293,8 @@
       for (const ent of this.fishEntities.values()) {
         if (ent.isVisitor || ent.exiting) continue;
         const rad = Math.max(46, ent.baseWidth * 0.48 * ent.scaleMul * this.globalScale);
-        const d = Math.hypot(ent.x - x, ent.y - y);
+        const hy = ent.isGardenEel ? (ent.y - 28 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
+        const d = Math.hypot(ent.x - x, hy - y);
         if (d <= rad && d < hitDist) {
           hitDist = d;
           hitEnt = ent;
@@ -3535,13 +3538,14 @@
 
       // v5.2 Specialized Ecology Kinematics
       if (mp === "garden_eel") {
+        const vScale = this.viewportScale || this.globalScale || 1.0;
         ent.burrowX = ent.burrowX != null ? ent.burrowX : clamp(ent.x, 72, this.width - 72);
         ent.x = ent.burrowX;
         ent.burrowSandY = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) + 4;
         ent.y = ent.burrowSandY;
-        const headY = ent.burrowSandY - 34 * this.viewportScale;
+        const headY = ent.burrowSandY - 34 * vScale;
         const distCursor = Math.hypot(this.globalPointerX - ent.x, this.globalPointerY - headY);
-        const shyRadius = 125 * this.viewportScale;
+        const shyRadius = 125 * vScale;
         if (ent.eelShyCooldown > 0) ent.eelShyCooldown = Math.max(0, ent.eelShyCooldown - dt);
         if (distCursor < shyRadius) {
           if (ent.eelEmerge > 0.72 && ent.eelShyCooldown <= 0 && this.effects) {
@@ -3556,6 +3560,22 @@
           ent.eelEmerge = Math.max(0.0, ent.eelEmerge - dt * 1.4);
         } else {
           ent.eelEmerge = Math.min(1.0, ent.eelEmerge + dt * 0.95);
+        }
+        // Let emerged garden eels nibble nearby falling/resting pellets
+        if (allowEat && ent.feedingCdUntil <= nowSec && ent.eelEmerge > 0.35 && this.foodPellets.length > 0) {
+          const mouthY = ent.burrowSandY - 26 * vScale;
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            if (Math.hypot(p.x - ent.x, p.y - mouthY) < 48 * vScale) {
+              this.foodLayer.removeChild(p.sprite);
+              p.sprite.destroy();
+              this.foodPellets.splice(i, 1);
+              ent.triggerEatBounce();
+              ent.feedingCdUntil = nowSec + 22;
+              if (this.cb.onFeedFish) this.cb.onFeedFish(ent.uid, p.golden);
+              break;
+            }
+          }
         }
         ent.vx = 0;
         ent.vy = 0;
@@ -3927,10 +3947,15 @@
           }
         }
 
-        // Update owned fish (food priority)
+        // Update owned fish (food priority) with per-entity isolation so one species never freezes the tank
         let ownedExited = false;
         for (const [uid, ent] of Array.from(this.fishEntities.entries())) {
-          const doneExit = this._updateFishKinematics(ent, stepDt, nowSec, speedBoost, true, updateVisuals);
+          let doneExit = false;
+          try {
+            doneExit = this._updateFishKinematics(ent, stepDt, nowSec, speedBoost, true, updateVisuals);
+          } catch (_fishErr) {
+            doneExit = false;
+          }
           if (doneExit) {
             this._removeEntityContainer(ent);
             ent.destroy();
@@ -3942,44 +3967,50 @@
       }
 
       // Periodic gentle depth sort by Y position for natural overlap
-      this._zSortCounter = (this._zSortCounter + 1) % 10;
-      if (this._zSortCounter === 0) {
-        if (this.fishLayer.children.length > 1) {
-          this.fishLayer.children.sort((a, b) => a.y - b.y);
-        }
-        if (this.benthicLayer && this.benthicLayer.children.length > 1) {
-          this.benthicLayer.children.sort((a, b) => a.y - b.y);
-        }
-      }
-
-      // Update drops floating gently toward local visible sand bed
-      for (const item of this.dropSprites.values()) {
-        if (item.collecting) continue;
-        const floorY = root.LuminaAquascape.getSandY(item.x, this.width, this.height, this.monitors) - 16 * this.globalScale;
-        if (!item.resting) {
-          item.y += 42 * dt;
-          item.x = item.baseX + Math.sin(this.simTime * 2.4 + item.phase) * 14;
-          if (item.y >= floorY) {
-            item.y = floorY;
-            item.resting = true;
+      try {
+        this._zSortCounter = (this._zSortCounter + 1) % 10;
+        if (this._zSortCounter === 0) {
+          if (this.fishLayer.children.length > 1) {
+            this.fishLayer.children.sort((a, b) => a.y - b.y);
+          }
+          if (this.benthicLayer && this.benthicLayer.children.length > 1) {
+            this.benthicLayer.children.sort((a, b) => a.y - b.y);
           }
         }
-        item.sprite.position.set(item.x, item.y);
-      }
+      } catch (_sortErr) {}
+
+      // Update drops floating gently toward local visible sand bed
+      try {
+        for (const item of this.dropSprites.values()) {
+          if (item.collecting) continue;
+          const floorY = root.LuminaAquascape.getSandY(item.x, this.width, this.height, this.monitors) - 16 * this.globalScale;
+          if (!item.resting) {
+            item.y += 42 * dt;
+            item.x = item.baseX + Math.sin(this.simTime * 2.4 + item.phase) * 14;
+            if (item.y >= floorY) {
+              item.y = floorY;
+              item.resting = true;
+            }
+          }
+          item.sprite.position.set(item.x, item.y);
+        }
+      } catch (_dropErr) {}
 
       // Update active random events
-      for (const evItem of this.eventSprites.values()) {
-        evItem.x += evItem.dir * 52 * dt;
-        if (evItem.x > this.width - 90) evItem.dir = -1;
-        if (evItem.x < 90) evItem.dir = 1;
-        if (evItem.kind === "mischievous_octopus" || evItem.kind === "pirate_crab") {
-          const sc = evItem.baseScale || 1;
-          evItem.sprite.scale.set(sc * (evItem.dir >= 0 ? 1 : -1), sc);
+      try {
+        for (const evItem of this.eventSprites.values()) {
+          evItem.x += evItem.dir * 52 * dt;
+          if (evItem.x > this.width - 90) evItem.dir = -1;
+          if (evItem.x < 90) evItem.dir = 1;
+          if (evItem.kind === "mischievous_octopus" || evItem.kind === "pirate_crab") {
+            const sc = evItem.baseScale || 1;
+            evItem.sprite.scale.set(sc * (evItem.dir >= 0 ? 1 : -1), sc);
+          }
+          const bob = Math.sin(this.simTime * 3.0 + evItem.phase) * 12;
+          evItem.sprite.position.set(evItem.x, evItem.y + bob);
+          evItem.sprite.rotation = Math.sin(this.simTime * 2.1 + evItem.phase) * 0.08;
         }
-        const bob = Math.sin(this.simTime * 3.0 + evItem.phase) * 12;
-        evItem.sprite.position.set(evItem.x, evItem.y + bob);
-        evItem.sprite.rotation = Math.sin(this.simTime * 2.1 + evItem.phase) * 0.08;
-      }
+      } catch (_evErr) {}
 
       // Seabed-only damped tremor (far ocean, caustics, rays, fish & floating pets stay serene)
       let shakeX = 0;
@@ -3994,7 +4025,8 @@
       }
 
       // Update special pets with smart goal-seeking AI across ALL monitors
-      for (const pent of this.petEntities.values()) {
+      try {
+        for (const pent of this.petEntities.values()) {
         if (pent.isFloater) {
           if ((pent.id === "pet_swordfish_blade" || pent.id === "pet_penguin_punch") && this.eventSprites.size > 0) {
             const targetEv = this.eventSprites.values().next().value;
@@ -4048,8 +4080,10 @@
         }
         if (pent.bounceTimer > 0) pent.bounceTimer = Math.max(0, pent.bounceTimer - dt);
       }
+      } catch (_petErr) {}
 
-      // Draw gentle watercolor synergy energy arcs linking active pet pairs
+      // Draw gentle watercolor synergy energy arcs, pet auras, Enter beams, volt arcs & keystroke motes
+      try {
       this.synergyGfx.clear();
       const synPairs = [
         ["超導電網", "pet_jelly_volt", "pet_jelly_prism", 0x9ef8ff],
@@ -4217,8 +4251,11 @@
         m.sprite.alpha = Math.min(1, t * 4) * (1 - t * 0.18);
         m.sprite.rotation += dt * 3.8;
       }
+      } catch (_fxErr) {}
 
-      this.aquascape.update(this.simTime, this.deepCurrentRemaining > 0);
+      try {
+        this.aquascape.update(this.simTime, this.deepCurrentRemaining > 0);
+      } catch (_aqErr) {}
       // Living bubbles gently rising from equipped chests, clams, chimneys & lanterns
       this._decorBubbleTimer -= dt;
       if (this._decorBubbleTimer <= 0) {

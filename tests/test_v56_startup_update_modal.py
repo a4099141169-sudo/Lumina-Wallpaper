@@ -131,3 +131,116 @@ def test_frontend_update_modal_contracts() -> None:
     assert "#000000" not in css.lower()
     assert "#000000" not in ui.lower()
     assert re.search(r"[\d\}\)](?:貝|珠)", ui) is None
+
+
+def test_background_update_non_blocking_and_staged_restart(tmp_path: Path) -> None:
+    import time
+
+    srv_dir = tmp_path / "remote"
+    srv_dir.mkdir()
+    pkg = srv_dir / "LuminaWallpaperTank-v5.2.1-win64.zip"
+    with zipfile.ZipFile(pkg, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("LuminaWallpaperTank/version.txt", "5.2.1\n")
+        zf.writestr("LuminaWallpaperTank/payload.bin", b"Z" * 180_000)
+    sha = hashlib.sha256(pkg.read_bytes()).hexdigest()
+
+    coord = AppCoordinator(
+        ROOT,
+        {"vx": 0, "vy": 0, "vw": 1920, "vh": 1080, "safeBottom": 64},
+        asset_base_url="http://127.0.0.1:0",
+    )
+    evals: list[str] = []
+    coord._eval_js = lambda js: evals.append(js)  # type: ignore[method-assign]
+    coord.set_mode = lambda target, show_toast=True: setattr(coord, "_interactive", bool(target)) or bool(target)  # type: ignore[method-assign]
+    coord.save_mgr.save = lambda _state: True  # type: ignore[method-assign]
+    coord.save_mgr.backup_to_appdata = lambda _state: (True, "ok")  # type: ignore[method-assign]
+    coord.shutdown = lambda: None  # type: ignore[method-assign]
+
+    server, base_url = _start_local_server(srv_dir)
+    try:
+        fake_release = {
+            "available": True,
+            "offline": False,
+            "local_version": "5.2.0",
+            "remote_version": "5.2.1",
+            "download_url": f"{base_url}/{pkg.name}",
+            "sha256": sha,
+            "changelog": "背景下載測試",
+        }
+        coord.pending_update = fake_release
+        api = BridgeApi(coord)
+
+        def _fake_download(url: str, expected_sha: str, on_progress=None):
+            return download_and_stage_update(
+                url,
+                expected_sha,
+                staging_root=tmp_path / "stage",
+                on_progress=on_progress,
+            )
+
+        with patch("core.bridge_api.download_and_stage_update", side_effect=_fake_download):
+            start_res = api.start_background_update()
+            assert start_res["ok"] is True
+            assert start_res["status"] == "downloading"
+
+            # Wait up to 5s for background thread to finish staging
+            deadline = time.monotonic() + 5.0
+            while time.monotonic() < deadline:
+                if coord.get_update_status()["status"] == "ready":
+                    break
+                time.sleep(0.05)
+
+            st = coord.get_update_status()
+            assert st["status"] == "ready"
+            assert st["progress"] == 100
+            assert Path(st["payload_dir"]).is_dir()
+            assert any("LuminaBridge.onUpdateProgress" in js for js in evals)
+            assert any("LuminaBridge.onUpdateReady" in js for js in evals)
+
+            # Calling start_background_update again when ready re-notifies without re-downloading
+            again = api.start_background_update()
+            assert again["ok"] is True and again["status"] == "ready"
+
+            # check_updates returns ready status immediately while staged
+            chk = api.check_updates()
+            assert chk["available"] is True and chk["status"] == "ready"
+
+        # install_staged_update saves + launches trampoline with staged payload_dir
+        tramp_calls: list[dict] = []
+        with patch("core.bridge_api.launch_updater_trampoline", side_effect=lambda **kw: tramp_calls.append(kw) or True), \
+             patch("core.bridge_api.threading.Thread") as mock_thread:
+            mock_thread.return_value.start = lambda: None
+            ires = api.install_staged_update()
+            assert ires["ok"] is True
+            assert len(tramp_calls) == 1
+            assert str(tramp_calls[0]["payload_dir"]) == st["payload_dir"]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_background_update_frontend_pill_and_ready_theme() -> None:
+    html = (ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
+    css = (ROOT / "frontend" / "style.css").read_text(encoding="utf-8")
+    ui = (ROOT / "frontend" / "ui_overlay.js").read_text(encoding="utf-8")
+
+    # Floating background pill & ready banner markup
+    for token in ('id="update-bg-pill"', 'id="ubp-title"', 'id="ubp-fill"', 'id="update-ready-banner"', 'id="update-header-title"'):
+        assert token in html, f"Missing {token} in index.html"
+
+    # Primary-monitor anchored pill & celebratory ready theme
+    pill_match = re.search(r"#update-bg-pill\s*\{([^}]+)\}", css)
+    assert pill_match, "#update-bg-pill missing in style.css"
+    assert "var(--pm-top)" in pill_match.group(1)
+    assert "var(--pm-left)" in pill_match.group(1)
+    assert "#update-modal.is-ready .update-header" in css
+    assert "#update-bg-pill.is-ready" in css
+    assert ".shadowBlur" not in css
+
+    # JS state machine, bridge callbacks, and Win11 24H2 onNativeMouse click support
+    for token in ("start_background_update", "install_staged_update", "onUpdateReady(", "onUpdateError(", "renderUpdateBgPill(", "#update-bg-pill"):
+        assert token in ui, f"Missing {token} in ui_overlay.js"
+    assert "#000000" not in html.lower()
+    assert "#000000" not in css.lower()
+    assert "#000000" not in ui.lower()
+    assert re.search(r"[\d\}\)](?:貝|珠)", ui) is None

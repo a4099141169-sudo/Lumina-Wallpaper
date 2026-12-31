@@ -209,6 +209,22 @@ class AppCoordinator:
         self.pending_update: dict[str, Any] | None = None
         self._update_prompt_auto_interactive = False
         self._update_prompt_dismissed = False
+        self._update_lock = threading.Lock()
+        self.update_state: dict[str, Any] = {
+            "status": "idle",  # "idle" | "available" | "downloading" | "ready" | "error"
+            "progress": 0,
+            "message": "",
+            "remote_version": "",
+            "local_version": read_local_version(self.base_dir),
+            "payload_dir": "",
+            "changelog": "",
+            "download_url": "",
+            "sha256": "",
+        }
+
+    def get_update_status(self) -> dict[str, Any]:
+        with self._update_lock:
+            return dict(self.update_state)
 
     def attach(self, window: Any, input_listener: GlobalInputListener, tray: TrayManager) -> None:
         self.window = window
@@ -482,6 +498,19 @@ class AppCoordinator:
             if res.get("available"):
                 self.pending_update = res
                 self._update_prompt_dismissed = False
+                with self._update_lock:
+                    if self.update_state.get("status") in ("idle", "available", "error"):
+                        self.update_state.update({
+                            "status": "available",
+                            "progress": 0,
+                            "message": str(res.get("message") or ""),
+                            "remote_version": str(res.get("remote_version") or ""),
+                            "local_version": str(res.get("local_version") or read_local_version(self.base_dir)),
+                            "changelog": str(res.get("changelog") or ""),
+                            "download_url": str(res.get("download_url") or ""),
+                            "sha256": str(res.get("sha256") or ""),
+                            "payload_dir": "",
+                        })
                 if not self.is_interactive():
                     self._update_prompt_auto_interactive = True
                     self.set_mode(True, show_toast=False)
@@ -1253,7 +1282,11 @@ class BridgeApi:
             "version": read_local_version(self._c.base_dir),
             "startup_enabled": is_startup_enabled(),
             "pending_update": pending,
+            "update_state": self._c.get_update_status(),
         }
+
+    def get_update_status(self) -> dict[str, Any]:
+        return self._c.get_update_status()
 
     def dismiss_update_prompt(self) -> dict[str, Any]:
         self._c._update_prompt_dismissed = True
@@ -1273,47 +1306,216 @@ class BridgeApi:
         return {"ok": ok, "startup_enabled": is_startup_enabled(), "msg": msg, "snapshot": snap}
 
     def check_updates(self) -> dict[str, Any]:
+        cur = self._c.get_update_status()
+        if cur.get("status") == "ready" and cur.get("payload_dir") and Path(str(cur["payload_dir"])).is_dir():
+            return {
+                "available": True,
+                "offline": False,
+                "status": "ready",
+                "progress": 100,
+                "local_version": cur.get("local_version") or read_local_version(self._c.base_dir),
+                "remote_version": cur.get("remote_version") or "",
+                "changelog": cur.get("changelog") or "",
+                "download_url": cur.get("download_url") or "",
+                "sha256": cur.get("sha256") or "",
+                "message": cur.get("message") or f"新版本 v{cur.get('remote_version')} 已下載完成！請重新啟動遊戲套用更新",
+            }
+        if cur.get("status") == "downloading":
+            return {
+                "available": True,
+                "offline": False,
+                "status": "downloading",
+                "progress": int(cur.get("progress") or 0),
+                "local_version": cur.get("local_version") or read_local_version(self._c.base_dir),
+                "remote_version": cur.get("remote_version") or "",
+                "changelog": cur.get("changelog") or "",
+                "download_url": cur.get("download_url") or "",
+                "sha256": cur.get("sha256") or "",
+                "message": cur.get("message") or f"正在背景下載 v{cur.get('remote_version')}（{int(cur.get('progress') or 0)}%）",
+            }
         res = check_latest_release(base_dir=self._c.base_dir, timeout_sec=3.0)
         if res.get("available"):
             self._c.pending_update = res
+            with self._c._update_lock:
+                if self._c.update_state.get("status") in ("idle", "available", "error"):
+                    self._c.update_state.update({
+                        "status": "available",
+                        "progress": 0,
+                        "message": str(res.get("message") or ""),
+                        "remote_version": str(res.get("remote_version") or ""),
+                        "local_version": str(res.get("local_version") or read_local_version(self._c.base_dir)),
+                        "changelog": str(res.get("changelog") or ""),
+                        "download_url": str(res.get("download_url") or ""),
+                        "sha256": str(res.get("sha256") or ""),
+                        "payload_dir": "",
+                    })
         return res
 
-    def apply_update(self) -> dict[str, Any]:
+    def start_background_update(self) -> dict[str, Any]:
+        with self._c._update_lock:
+            cur_status = self._c.update_state.get("status")
+            cur_remote = str(self._c.update_state.get("remote_version") or "")
+            cur_payload = str(self._c.update_state.get("payload_dir") or "")
+            if cur_status == "downloading":
+                return {
+                    "ok": True,
+                    "already_running": True,
+                    "status": "downloading",
+                    "progress": int(self._c.update_state.get("progress") or 0),
+                    "remote_version": cur_remote,
+                    "message": "正在背景下載更新中，可繼續安心遊玩",
+                }
+            if cur_status == "ready" and cur_payload and Path(cur_payload).is_dir():
+                ready_snapshot = dict(self._c.update_state)
+            else:
+                ready_snapshot = None
+
+        if ready_snapshot is not None:
+            r_json = json.dumps(ready_snapshot, ensure_ascii=False)
+            self._c._eval_js(
+                "if (window.LuminaBridge && window.LuminaBridge.onUpdateReady) "
+                f"{{ window.LuminaBridge.onUpdateReady({r_json}); }}"
+            )
+            return {
+                "ok": True,
+                "status": "ready",
+                "remote_version": str(ready_snapshot.get("remote_version") or ""),
+                "message": f"新版本 v{ready_snapshot.get('remote_version')} 已下載完成！請重新啟動遊戲套用更新",
+            }
+
         info = self._c.pending_update or check_latest_release(base_dir=self._c.base_dir, timeout_sec=3.0)
         if not info.get("available"):
-            return {"ok": False, "message": info.get("message") or "目前已是最新版本"}
+            return {"ok": False, "status": "idle", "message": info.get("message") or "目前已是最新版本"}
+
         dl_url = str(info.get("download_url") or "")
         expected_sha = str(info.get("sha256") or "")
+        remote_ver = str(info.get("remote_version") or "")
+        local_ver = str(info.get("local_version") or read_local_version(self._c.base_dir))
+        init_msg = f"正在背景下載 v{remote_ver}，您可以繼續遊玩！"
+
+        with self._c._update_lock:
+            self._c.update_state.update({
+                "status": "downloading",
+                "progress": 4,
+                "message": init_msg,
+                "remote_version": remote_ver,
+                "local_version": local_ver,
+                "payload_dir": "",
+                "changelog": str(info.get("changelog") or ""),
+                "download_url": dl_url,
+                "sha256": expected_sha,
+            })
+
+        self._c._update_prompt_dismissed = True
+        if self._c._update_prompt_auto_interactive:
+            self._c._update_prompt_auto_interactive = False
+            self._c.set_mode(False, show_toast=False)
+
+        init_json = json.dumps(init_msg, ensure_ascii=False)
+        self._c._eval_js(
+            "if (window.LuminaBridge && window.LuminaBridge.onUpdateProgress) "
+            f"{{ window.LuminaBridge.onUpdateProgress(4, {init_json}); }}"
+        )
 
         def _push_progress(pct: int, text: str) -> None:
-            t_json = json.dumps(str(text), ensure_ascii=False)
+            clamped = max(0, min(99, int(pct)))
+            msg_str = str(text)
+            with self._c._update_lock:
+                if self._c.update_state.get("status") == "downloading":
+                    self._c.update_state["progress"] = clamped
+                    self._c.update_state["message"] = msg_str
+            t_json = json.dumps(msg_str, ensure_ascii=False)
             self._c._eval_js(
                 "if (window.LuminaBridge && window.LuminaBridge.onUpdateProgress) "
-                f"{{ window.LuminaBridge.onUpdateProgress({int(pct)}, {t_json}); }}"
+                f"{{ window.LuminaBridge.onUpdateProgress({clamped}, {t_json}); }}"
             )
 
-        staged = download_and_stage_update(dl_url, expected_sha, on_progress=_push_progress)
-        if not staged.get("ok"):
-            return staged
-        _push_progress(100, f"校驗通過！正在套用更新至 v{info.get('remote_version')} 並自動重啟...")
+        def _worker() -> None:
+            try:
+                staged = download_and_stage_update(dl_url, expected_sha, on_progress=_push_progress)
+            except Exception:
+                staged = {
+                    "ok": False,
+                    "reason": "unexpected_error",
+                    "message": "背景下載發生未預期錯誤，可稍後重試",
+                }
+            if staged.get("ok"):
+                ready_msg = f"新版本 v{remote_ver} 下載與校驗完成！請重新啟動遊戲套用更新"
+                with self._c._update_lock:
+                    self._c.update_state.update({
+                        "status": "ready",
+                        "progress": 100,
+                        "message": ready_msg,
+                        "payload_dir": str(staged.get("payload_dir") or ""),
+                    })
+                    ready_snap = dict(self._c.update_state)
+                m_json = json.dumps(ready_msg, ensure_ascii=False)
+                r_json = json.dumps(ready_snap, ensure_ascii=False)
+                self._c._eval_js(
+                    "if (window.LuminaBridge && window.LuminaBridge.onUpdateProgress) "
+                    f"{{ window.LuminaBridge.onUpdateProgress(100, {m_json}); }}"
+                )
+                self._c._eval_js(
+                    "if (window.LuminaBridge && window.LuminaBridge.onUpdateReady) "
+                    f"{{ window.LuminaBridge.onUpdateReady({r_json}); }}"
+                )
+            else:
+                err_msg = str(staged.get("message") or "下載更新檔失敗，請稍後再試")
+                with self._c._update_lock:
+                    self._c.update_state.update({
+                        "status": "error",
+                        "progress": 0,
+                        "message": err_msg,
+                        "payload_dir": "",
+                    })
+                    err_snap = dict(self._c.update_state)
+                e_json = json.dumps(err_snap, ensure_ascii=False)
+                self._c._eval_js(
+                    "if (window.LuminaBridge && window.LuminaBridge.onUpdateError) "
+                    f"{{ window.LuminaBridge.onUpdateError({e_json}); }}"
+                )
+
+        threading.Thread(
+            target=_worker,
+            name="LuminaBgUpdateDownload",
+            daemon=True,
+        ).start()
+        return {
+            "ok": True,
+            "status": "downloading",
+            "remote_version": remote_ver,
+            "message": f"已開始在背景下載 v{remote_ver}，您可以繼續輕鬆遊玩！",
+        }
+
+    def install_staged_update(self) -> dict[str, Any]:
+        with self._c._update_lock:
+            status = self._c.update_state.get("status")
+            payload_dir = str(self._c.update_state.get("payload_dir") or "")
+            remote_ver = str(self._c.update_state.get("remote_version") or "")
+        if status != "ready" or not payload_dir or not Path(payload_dir).is_dir():
+            return {
+                "ok": False,
+                "reason": "not_ready",
+                "message": "更新檔尚未下載完成，請先背景下載",
+            }
         with self._c._sim_lock:
             self._c.save_mgr.save(self._c.sim.state)
             self._c.save_mgr.backup_to_appdata(self._c.sim.state)
         launched = launch_updater_trampoline(
             base_dir=self._c.base_dir,
-            payload_dir=Path(staged["payload_dir"]),
+            payload_dir=Path(payload_dir),
             pid=os.getpid(),
         )
         if not launched:
             return {"ok": False, "reason": "launch_failed", "message": "無法啟動更新腳本"}
 
         def _finish_and_exit() -> None:
-            time.sleep(0.5)
+            time.sleep(0.45)
             try:
                 self._c.shutdown()
             except Exception:
                 pass
-            time.sleep(0.3)
+            time.sleep(0.25)
             os._exit(0)
 
         threading.Thread(
@@ -1323,9 +1525,15 @@ class BridgeApi:
         ).start()
         return {
             "ok": True,
-            "remote_version": info.get("remote_version"),
-            "message": f"校驗通過！正在安全更新至 v{info.get('remote_version')} 並自動重啟...",
+            "remote_version": remote_ver,
+            "message": f"已完成安全存檔，正在重新啟動進入 v{remote_ver}...",
         }
+
+    def apply_update(self) -> dict[str, Any]:
+        cur = self._c.get_update_status()
+        if cur.get("status") == "ready" and cur.get("payload_dir") and Path(str(cur["payload_dir"])).is_dir():
+            return self.install_staged_update()
+        return self.start_background_update()
 
     def rescan_assets(self) -> dict[str, Any]:
         manifest = self._c.scan_asset_manifest()

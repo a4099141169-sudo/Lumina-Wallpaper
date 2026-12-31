@@ -351,7 +351,7 @@ def test_v52_phase2_rendering_motions_recolor_and_ui() -> None:
         assert "#000000" not in src.lower()
         assert ".shadowBlur" not in src
 
-    assert (BASE_DIR / "version.txt").read_text(encoding="utf-8").strip() == "5.2.0"
+    assert (BASE_DIR / "version.txt").read_text(encoding="utf-8").strip() == "5.2.1"
 
 
 def test_v52_archived_ocean_10_sprites_quality_and_manifest() -> None:
@@ -451,6 +451,173 @@ def test_v52_all_24_derived_variant_sprites_quality_and_manifest() -> None:
     manifest = coord.scan_asset_manifest()
     for sid in variant_ids:
         assert sid in manifest, f"{sid} missing from scan_asset_manifest()"
+
+
+def test_v52_modals_anchored_to_primary_monitor() -> None:
+    css = (BASE_DIR / "frontend" / "style.css").read_text(encoding="utf-8")
+    ui = (BASE_DIR / "frontend" / "ui_overlay.js").read_text(encoding="utf-8")
+
+    update_match = re.search(r"#update-modal\s*\{([^}]+)\}", css)
+    assert update_match, "#update-modal block missing"
+    update_block = update_match.group(1)
+    assert "inset: 0" not in update_block
+    for prop in ("var(--pm-left)", "var(--pm-top)", "var(--pm-width)", "var(--pm-height)"):
+        assert prop in update_block, f"{prop} missing from #update-modal"
+
+    offline_match = re.search(r"#offline-modal\s*,\s*#v51-welcome-modal\s*\{([^}]+)\}", css)
+    assert offline_match, "#offline-modal, #v51-welcome-modal block missing"
+    offline_block = offline_match.group(1)
+    assert "inset: 0" not in offline_block
+    for prop in ("var(--pm-left)", "var(--pm-top)", "var(--pm-width)", "var(--pm-height)"):
+        assert prop in offline_block, f"{prop} missing from #offline-modal, #v51-welcome-modal"
+
+    open_fn_match = re.search(r"function openUpdateModal\(info(?:,\s*mode)?\)\s*\{([\s\S]*?)\n    \}", ui)
+    assert open_fn_match, "openUpdateModal missing"
+    assert "if (lastEnv) applyScreenLayout(lastEnv);" in open_fn_match.group(1)
+
+
+def test_v52_all_34_marine_fauna_runtime_update_visual_in_node() -> None:
+    """Actually execute FishMeshEntity.updateVisual() in Node.js for all 34 fauna species."""
+    import subprocess
+
+    js_script = r"""
+const fs = require("fs");
+const vm = require("vm");
+const path = require("path");
+
+function makePoint(x, y) { return { x: x || 0, y: y || 0, set(a, b) { this.x = a; this.y = b; } }; }
+function makeScale() { return { x: 1, y: 1, set(a, b) { this.x = a; this.y = b === undefined ? a : b; } }; }
+function makeTex(w, h) {
+  return {
+    width: w || 256,
+    height: h || 192,
+    valid: true,
+    baseTexture: { destroyed: false, width: w || 256, height: h || 192 }
+  };
+}
+class Container {
+  constructor() { this.children = []; this.position = makePoint(); this.scale = makeScale(); this.visible = true; this.alpha = 1; }
+  addChild(c) { this.children.push(c); return c; }
+  addChildAt(c, idx) { this.children.splice(idx, 0, c); return c; }
+  getChildIndex(c) { return this.children.indexOf(c); }
+  destroy() {}
+}
+class Sprite extends Container {
+  constructor(tex) {
+    super();
+    this.texture = tex || makeTex();
+    this.anchor = makePoint();
+    this.rotation = 0;
+    this.tint = 0xffffff;
+    this.width = this.texture.width;
+    this.height = this.texture.height;
+    this.mask = null;
+  }
+}
+class SimpleRope extends Container {
+  constructor(tex, pts) {
+    super();
+    this.texture = tex || makeTex();
+    this.points = pts || [];
+    this.rotation = 0;
+    this.tint = 0xffffff;
+    this.autoUpdate = true;
+    this.shader = { uniforms: { uSampler: this.texture }, uvMatrix: { texture: this.texture }, _colorDirty: false };
+    this.geometry = { _width: this.texture.height, update() {}, invalidate() {} };
+  }
+}
+class Graphics extends Container {
+  clear() { return this; }
+  beginFill() { return this; }
+  endFill() { return this; }
+  drawRect() { return this; }
+}
+const mockCanvas = {
+  width: 0, height: 0,
+  getContext() {
+    const grad = { addColorStop() {} };
+    return {
+      save() {}, restore() {}, clearRect() {}, fillRect() {}, strokeRect() {},
+      beginPath() {}, closePath() {},
+      moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {},
+      arc() {}, ellipse() {}, rect() {}, roundRect() {}, fill() {}, stroke() {}, setLineDash() {},
+      translate() {}, rotate() {}, scale() {},
+      createLinearGradient() { return grad; }, createRadialGradient() { return grad; },
+      fillStyle: "", strokeStyle: "", lineWidth: 1, lineCap: "", lineJoin: ""
+    };
+  }
+};
+const sandbox = {
+  globalThis: null,
+  document: { createElement() { return mockCanvas; } },
+  Math, Number, Object, Array, String, Boolean, Date, console,
+  PIXI: {
+    Container, Sprite, SimpleRope, Graphics,
+    Point: function(x, y) { return makePoint(x, y); },
+    Texture: { from() { return makeTex(64, 64); } },
+    BLEND_MODES: { ADD: 1, NORMAL: 0 },
+    MeshGeometry: function() {},
+    Filter: function() {}
+  }
+};
+sandbox.globalThis = sandbox;
+const meshCode = fs.readFileSync(path.join(process.argv[1], "frontend", "pixi_mesh_animator.js"), "utf8");
+vm.runInNewContext(meshCode, sandbox, { filename: "pixi_mesh_animator.js" });
+
+const pack = JSON.parse(fs.readFileSync(path.join(process.argv[1], "data", "fish_packs", "v52_marine_fauna.json"), "utf8"));
+const variants = ["normal", "shiny", "crystal"];
+let checks = 0;
+for (const spec of pack.fish) {
+  for (const variant of variants) {
+    for (const stage of [0, 1, 2, 3]) {
+      const ent = new sandbox.LuminaMesh.FishMeshEntity(spec.id + "_" + variant + "_" + stage, spec, makeTex(512, 512), 134, 14);
+      ent.variant = variant;
+      ent.stage = stage;
+      ent.quality = "prism";
+      ent.qualityRevealed = stage >= 1;
+      ent.x = 640;
+      ent.y = 520;
+      ent.burrowX = 640;
+      ent.burrowSandY = 980;
+      ent.hungry = stage === 0;
+      ent.feedingCdUntil = stage === 1 ? 9999999999 : 0;
+      ent.isSelected = stage === 3;
+      ent.keystrokeFlash = stage === 2 ? 0.25 : 0;
+      ent.clawWaveActive = 0.4;
+      ent.hopProgress = 0.5;
+      ent.hopHeight = 14;
+      for (const emerge of [0.0, 0.5, 1.0]) {
+        ent.eelEmerge = emerge;
+        ent.updateVisual(12.34, 0.016, 1.0, 1.1, 1000, emerge === 0.5);
+        if (!Number.isFinite(ent.container.position.x) || !Number.isFinite(ent.container.position.y)) {
+          throw new Error("Non-finite position for " + spec.id);
+        }
+        if (ent.eelSprite && (!Number.isFinite(ent.eelSprite.alpha) || !Number.isFinite(ent.eelSprite.scale.x))) {
+          throw new Error("Non-finite eelSprite for " + spec.id);
+        }
+        checks++;
+      }
+      ent.destroy();
+    }
+  }
+}
+console.log("NODE_FAUNA_OK:" + pack.fish.length + ":" + checks);
+"""
+    res = subprocess.run(
+        ["node", "-e", js_script, str(BASE_DIR)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    assert "NODE_FAUNA_OK:34:1224" in res.stdout, res.stdout + res.stderr
+
+    renderer = (BASE_DIR / "frontend" / "renderer.js").read_text(encoding="utf-8")
+    assert "this.viewportScale = 1.0;" in renderer
+    assert "doneExit = this._updateFishKinematics(ent, stepDt, nowSec, speedBoost, true, updateVisuals);" in renderer
+    assert "catch (_fishErr)" in renderer
+    assert "catch (_petErr)" in renderer
+    assert "catch (_fxErr)" in renderer
 
 
 

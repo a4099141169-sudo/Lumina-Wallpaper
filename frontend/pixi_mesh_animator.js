@@ -586,6 +586,12 @@
       const texW = Math.max(1, this.texW || 256);
       const texH = Math.max(1, this.texH || 192);
       const mp = this.motionProfile || "";
+      const isCrown = this.stage >= 2;
+      const isAstral = this.stage >= 3;
+      const isShiny = this.variant === "shiny";
+      const isCrystal = this.variant === "crystal";
+      const moteGlow = this.keystrokeFlash > 0;
+      const isDeepWhale = mp === "deep_whale";
       let targetLogicalH = 74 * stageScale * specScale * qualityScale;
       if (mp === "shrimp_hop" || mp === "crab_walk") {
         // Benthic shrimp & crabs locked to crisp 36px - 54px logical height at 1080p
@@ -682,12 +688,6 @@
       }
 
       // Crown / Astral / Shiny / Crystal aura state positioned cleanly relative to rendered sprite height
-      const isCrown = this.stage >= 2;
-      const isAstral = this.stage >= 3;
-      const isShiny = this.variant === "shiny";
-      const isCrystal = this.variant === "crystal";
-      const moteGlow = this.keystrokeFlash > 0;
-      const isDeepWhale = mp === "deep_whale";
       const baseAlpha = isDeepWhale ? 0.78 : (isCrystal ? 0.82 : 1.0);
       const targetTint = isDeepWhale
         ? (this.envTintHex || 0xd4e8f8)

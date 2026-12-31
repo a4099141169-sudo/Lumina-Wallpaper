@@ -1,4 +1,4 @@
-"""v5.2 tests: Coral Island item icons pipeline & missing-ingredient source-fish tooltip."""
+"""v5.2 tests: Storybook item icons pipeline & missing-ingredient source-fish tooltip."""
 
 from __future__ import annotations
 

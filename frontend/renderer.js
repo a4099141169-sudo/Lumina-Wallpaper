@@ -1,5 +1,5 @@
 /* Lumina Wallpaper Tank - PixiJS WebGL Controller & Watercolor Fallback Generator
- * Aesthetic: Disney 2D x Coral Island hand-painted gouache.
+ * Aesthetic: Warm cozy 2D hand-painted gouache.
  * STRICTLY ZERO pure-black hard outlines, ZERO shadowBlur, ZERO emojis.
  */
 (function (root) {
@@ -2623,7 +2623,7 @@
       if (didMove && this.aquascape.getDecorItem) {
         const item = this.aquascape.getDecorItem(uid);
         if (item && this.cb.onMoveDecor) {
-          this.cb.onMoveDecor(uid, item.xNorm, item.yNorm);
+          this.cb.onMoveDecor(uid, item.xNorm, item.yNorm, item.monitorIndex);
         }
       }
       return true;

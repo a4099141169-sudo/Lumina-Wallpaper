@@ -33,7 +33,7 @@ def test_cross_dpi_viewport_scaling_and_benthic_pet_lock() -> None:
     assert "74 * stageScale * specScale * qualityScale" in mesh
 
 
-def test_ui_assets_hot_loading_and_coral_island_tokens() -> None:
+def test_ui_assets_hot_loading_and_storybook_tokens() -> None:
     assert "ui" in ALLOWED_ASSET_CATS
     html = _read("frontend/index.html")
     ui = _read("frontend/ui_overlay.js")
@@ -86,7 +86,7 @@ def test_five_tier_badges_workshop_reserve_starchart_and_clean_rules() -> None:
 
 
 def test_version_and_updater_trampoline_save_whitelist() -> None:
-    assert _read("version.txt").strip() == "5.1.3"
+    assert _read("version.txt").strip() == "5.1.4"
     bat = _read("tools/updater_trampoline.bat")
     for guarded in ("save.json", "config.json", "*.bak", "*.tmp", ".env"):
         assert guarded in bat, f"Missing {guarded} exclusion in updater_trampoline.bat"
@@ -262,5 +262,30 @@ def test_v512_65_new_art_pngs_discovered_by_manifest() -> None:
     manifest = coord.scan_asset_manifest()
     for stem in new_decor + new_fish:
         assert stem in manifest, f"Missing new asset {stem} in scan_asset_manifest()"
+
+
+def test_zero_third_party_brand_terms_in_repo() -> None:
+    import subprocess
+
+    pat = re.compile(
+        "|".join([
+            "\u8fea\u58eb\u5c3c",
+            "dis" + "ney",
+            "\u73ca\u745a\u5cf6",
+            "cor" + "al[\\s_-]*" + "isl" + "and",
+        ]),
+        re.IGNORECASE,
+    )
+    tracked = subprocess.check_output(
+        ["git", "ls-files"], cwd=str(BASE_DIR), text=True, encoding="utf-8"
+    ).splitlines()
+    offenders = []
+    for rel in tracked:
+        fp = BASE_DIR / rel
+        if not fp.is_file() or fp.suffix.lower() in {".png", ".jpg", ".jpeg", ".ico", ".zip", ".exe", ".dll", ".pyd", ".pyc"}:
+            continue
+        if pat.search(fp.read_text(encoding="utf-8", errors="ignore")):
+            offenders.append(rel)
+    assert not offenders, f"Third-party brand terms found in tracked files: {offenders}"
 
 

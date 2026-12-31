@@ -436,7 +436,7 @@ class SimulationEngine:
                     "equipped_pets": list(src.get("equipped_pets") or []),
                     "equipped_decor": list(src.get("equipped_decor") or []),
                     "placed_decor": [
-                        dict(p)
+                        {**dict(p), "monitor_index": max(0, int(p.get("monitor_index", 0) or 0))}
                         for p in (src.get("placed_decor") or [])
                         if isinstance(p, dict) and p.get("decor_id") in self.decor_by_id
                     ],
@@ -494,6 +494,7 @@ class SimulationEngine:
                     bucket["placed_decor"].append({
                         "uid": f"dec_{next_uid}",
                         "decor_id": did,
+                        "monitor_index": 0,
                         "x_norm": float(norms[idx]),
                         "y_norm": 0.87 if is_mid else 0.90,
                         "scale": 1.0,
@@ -1637,6 +1638,7 @@ class SimulationEngine:
                 valid_placed.append({
                     "uid": uid,
                     "decor_id": did,
+                    "monitor_index": max(0, int(inst.get("monitor_index", 0) or 0)),
                     "x_norm": max(0.02, min(0.98, float(inst.get("x_norm", 0.5)))),
                     "y_norm": max(0.14, min(0.99, float(inst.get("y_norm", 0.87)))),
                     "scale": max(0.55, min(1.65, float(inst.get("scale", 1.0)))),
@@ -1655,6 +1657,7 @@ class SimulationEngine:
                 valid_placed.append({
                     "uid": f"dec_{next_uid}",
                     "decor_id": did,
+                    "monitor_index": 0,
                     "x_norm": float(norms[idx]),
                     "y_norm": 0.87 if is_mid else 0.90,
                     "scale": 1.0,
@@ -3088,6 +3091,7 @@ class SimulationEngine:
         decor_id: str,
         x_norm: float | None = None,
         y_norm: float | None = None,
+        monitor_index: int = 0,
     ) -> tuple[bool, str, dict[str, Any] | None]:
         spec = self.decor_by_id.get(decor_id)
         if not spec or spec.get("slot_layer") not in PLACEABLE_DECOR_LAYERS:
@@ -3119,6 +3123,7 @@ class SimulationEngine:
         inst = {
             "uid": uid,
             "decor_id": decor_id,
+            "monitor_index": max(0, int(monitor_index or 0)),
             "x_norm": round(px_norm, 4),
             "y_norm": round(py_norm, 4),
             "scale": 1.0,
@@ -3130,7 +3135,13 @@ class SimulationEngine:
         self._sync_active_mirrors()
         return True, f"已擺放：{spec['name']}（{placed_qty + 1}/{owned_qty}）", inst
 
-    def move_decor_instance(self, uid: str, x_norm: float, y_norm: float) -> tuple[bool, str]:
+    def move_decor_instance(
+        self,
+        uid: str,
+        x_norm: float,
+        y_norm: float,
+        monitor_index: int | None = None,
+    ) -> tuple[bool, str]:
         b = self._active_bucket()
         placed = b.setdefault("placed_decor", [])
         for inst in placed:
@@ -3138,6 +3149,8 @@ class SimulationEngine:
                 continue
             inst["x_norm"] = round(max(0.02, min(0.98, float(x_norm))), 4)
             inst["y_norm"] = round(max(0.14, min(0.99, float(y_norm))), 4)
+            if monitor_index is not None:
+                inst["monitor_index"] = max(0, int(monitor_index))
             self._sync_active_mirrors()
             return True, "已更新裝飾位置"
         return False, "找不到該裝飾實例"

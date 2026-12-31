@@ -558,9 +558,10 @@
         selectedDecorUid = uid || null;
         updateDecorActionBar();
       },
-      async onMoveDecor(uid, xNorm, yNorm) {
+      async onMoveDecor(uid, xNorm, yNorm, monitorIndex) {
         if (!hasPyWebView() || !uid) return;
-        const res = await root.pywebview.api.move_decor(uid, Number(xNorm), Number(yNorm));
+        const monArg = monitorIndex !== undefined && monitorIndex !== null ? Number(monitorIndex) : null;
+        const res = await root.pywebview.api.move_decor(uid, Number(xNorm), Number(yNorm), monArg);
         if (res && res.snapshot) applySnapshot(res.snapshot);
       },
       onAssetsReloaded() {
@@ -1578,7 +1579,7 @@
         const ms = st.v51_migration_summary || {};
         if (v51WelcomeBody) {
           v51WelcomeBody.innerHTML =
-            `舊存檔已無損升級至 <strong>v5.1 珊瑚島海潮星盤（schema v17）</strong>！<br>` +
+            `舊存檔已無損升級至 <strong>v5.1 微光海潮星盤（schema v17）</strong>！<br>` +
             `• 已為您永久備份升級前完整快照至 AppData/backups<br>` +
             `• 退還舊天賦深海晶粹：<strong>${Number(ms.refunded_essence || 0).toLocaleString()}</strong><br>` +
             `• 發放新版星盤點數：<strong>${Number(ms.granted_talent_points || st.talent_points || 0)}</strong> 點（微光海心免費解鎖）<br>` +
@@ -3117,7 +3118,7 @@
       const curRanks = st.talents || {};
       const pts = Number(st.talent_points || 0);
       const respecCost = Number(st.talent_respec_cost || 0);
-      drawerTitle.textContent = "珊瑚島海潮星盤（28 節點原創療癒天賦樹）";
+      drawerTitle.textContent = "微光海潮星盤（28 節點原創療癒天賦樹）";
       drawerMeta.textContent = `可用星辰點數：${pts} · 拖曳平移／滾輪縮放`;
       drawerCustom.innerHTML = "";
 

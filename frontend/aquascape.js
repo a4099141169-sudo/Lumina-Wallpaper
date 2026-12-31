@@ -126,10 +126,47 @@
           left: Number(m.left || 0),
           top: Number(m.top || 0),
           width: Math.max(1, Number(m.width || this.width)),
-          height: Math.max(1, Number(m.height || this.height))
+          height: Math.max(1, Number(m.height || this.height)),
+          primary: Boolean(m.primary)
         }));
       }
-      return [{ left: 0, top: 0, width: Math.max(1, this.width), height: Math.max(1, this.height) }];
+      return [{ left: 0, top: 0, width: Math.max(1, this.width), height: Math.max(1, this.height), primary: true }];
+    }
+
+    _getOrderedMonitors() {
+      const viewports = this._getViewports();
+      const primaryIdx = viewports.findIndex((m) => m.primary);
+      if (primaryIdx >= 0) {
+        const primaryMon = viewports[primaryIdx];
+        const others = viewports
+          .filter((_, idx) => idx !== primaryIdx)
+          .sort((a, b) => (a.left - b.left) || (a.top - b.top));
+        return [primaryMon, ...others];
+      }
+      return viewports.slice().sort((a, b) => (a.left - b.left) || (a.top - b.top));
+    }
+
+    _findMonitorForPoint(px, py) {
+      const ordered = this._getOrderedMonitors();
+      for (let i = 0; i < ordered.length; i++) {
+        const m = ordered[i];
+        if (px >= m.left && px <= m.left + m.width && py >= m.top && py <= m.top + m.height) {
+          return { index: i, monitor: m };
+        }
+      }
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < ordered.length; i++) {
+        const m = ordered[i];
+        const cx = clamp(px, m.left, m.left + m.width);
+        const cy = clamp(py, m.top, m.top + m.height);
+        const dist = Math.hypot(px - cx, py - cy);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      return { index: bestIdx, monitor: ordered[bestIdx] };
     }
 
     _clearMasks() {
@@ -222,9 +259,9 @@
       for (const d of decorList || []) {
         this.decorById[d.id] = d;
       }
-      const monSig = this.monitors.map((m) => `${Math.round(m.left)}:${Math.round(m.top)}:${Math.round(m.width)}x${Math.round(m.height)}`).join(";");
+      const monSig = this.monitors.map((m) => `${Math.round(m.left)}:${Math.round(m.top)}:${Math.round(m.width)}x${Math.round(m.height)}:${m.primary ? 1 : 0}`).join(";");
       const placedSig = Array.isArray(this.placedDecor)
-        ? this.placedDecor.map((p) => `${p.uid}:${p.decor_id}:${Number(p.x_norm || 0).toFixed(3)}:${Number(p.y_norm || 0).toFixed(3)}:${Number(p.scale || 1).toFixed(2)}:${p.flip_x ? 1 : 0}`).join(";")
+        ? this.placedDecor.map((p) => `${p.uid}:${p.decor_id}:${Number(p.monitor_index || 0)}:${Number(p.x_norm || 0).toFixed(3)}:${Number(p.y_norm || 0).toFixed(3)}:${Number(p.scale || 1).toFixed(2)}:${p.flip_x ? 1 : 0}`).join(";")
         : "";
       const key = `${this.width}x${this.height}|${monSig}|${(tankSpec && tankSpec.id) || ""}|${this.equippedIds.slice().sort().join(",")}|${placedSig}`;
       if (!force && key === this.lastKey) return;
@@ -360,12 +397,18 @@
         });
       }
 
-      // Free-placement multi-instance midground & foreground decor rendering
+      // Free-placement multi-instance midground & foreground decor rendering (independent per monitor)
       if (Array.isArray(this.placedDecor)) {
+        const orderedMonitors = this._getOrderedMonitors();
         for (const inst of this.placedDecor) {
           const did = inst && inst.decor_id;
           const d = did ? this.decorById[did] : null;
           if (!d || (d.slot_layer !== "midground" && d.slot_layer !== "foreground")) continue;
+          const monIdx = Math.max(0, Math.floor(Number(inst.monitor_index || 0)));
+          const mon = orderedMonitors[monIdx];
+          // If Monitor 2+ is disconnected, keep its decor intact in save.json without rendering on Monitor 1
+          if (!mon) continue;
+
           const tex = this.getTex(did, "decor", d);
           const sp = new PIXI.Sprite(tex);
           sp.anchor.set(0.5, 0.92);
@@ -373,15 +416,15 @@
           const isMid = d.slot_layer === "midground";
           const xNorm = clamp(Number(inst.x_norm !== undefined ? inst.x_norm : 0.5), 0.02, 0.98);
           const yNorm = clamp(Number(inst.y_norm !== undefined ? inst.y_norm : (isMid ? 0.87 : 0.90)), 0.14, 0.99);
-          const px = xNorm * W;
-          const bounds = getLocalBounds(px, W, H, this.monitors);
-          const spanH = Math.max(120, bounds.bottom - bounds.top);
-          const py = bounds.top + yNorm * spanH;
+          const px = mon.left + xNorm * mon.width;
+          const py = mon.top + yNorm * mon.height;
 
           const userScale = clamp(Number(inst.scale || 1.0), 0.55, 1.65);
           const flipX = Boolean(inst.flip_x);
-          const targetH = (isMid ? 235 : 165) * unitScale * userScale;
-          const sc = targetH / Math.max(32, tex.height || 256);
+          const monScale = clamp(mon.height / 1080, 0.55, 1.8);
+          const targetH = (isMid ? 235 : 165) * monScale * userScale;
+          const texH = Math.max(32, tex.height || 256);
+          const sc = targetH / texH;
           sp.scale.set((flipX ? -1 : 1) * sc, sc);
           sp.position.set(px, py);
 
@@ -392,6 +435,8 @@
             uid: inst.uid,
             id: did,
             layer: d.slot_layer,
+            monitorIndex: monIdx,
+            texHeight: texH,
             baseX: px,
             baseY: py,
             baseScaleX: sc,
@@ -441,19 +486,27 @@
     previewMoveDecor(uid, px, py) {
       const item = this.getDecorItem(uid);
       if (!item) return null;
-      const W = Math.max(1, this.width);
-      const clampedX = clamp(px, W * 0.02, W * 0.98);
-      const bounds = getLocalBounds(clampedX, W, this.height, this.monitors);
-      const spanH = Math.max(120, bounds.bottom - bounds.top);
-      const clampedY = clamp(py, bounds.top + spanH * 0.14, bounds.top + spanH * 0.99);
+      const found = this._findMonitorForPoint(px, py);
+      const monIdx = found.index;
+      const mon = found.monitor;
+      const clampedX = clamp(px, mon.left + mon.width * 0.02, mon.left + mon.width * 0.98);
+      const clampedY = clamp(py, mon.top + mon.height * 0.14, mon.top + mon.height * 0.99);
       item.baseX = clampedX;
       item.baseY = clampedY;
-      item.xNorm = clamp(clampedX / W, 0.02, 0.98);
-      item.yNorm = clamp((clampedY - bounds.top) / spanH, 0.14, 0.99);
+      item.monitorIndex = monIdx;
+      item.xNorm = clamp((clampedX - mon.left) / mon.width, 0.02, 0.98);
+      item.yNorm = clamp((clampedY - mon.top) / mon.height, 0.14, 0.99);
+      const isMid = item.layer === "midground";
+      const monScale = clamp(mon.height / 1080, 0.55, 1.8);
+      const targetH = (isMid ? 235 : 165) * monScale * clamp(Number(item.userScale || 1.0), 0.55, 1.65);
+      const sc = targetH / Math.max(32, item.texHeight || 256);
+      item.baseScaleX = sc;
+      item.baseScaleY = sc;
+      item.sprite.scale.set((item.flipX ? -1 : 1) * sc, sc);
       item.sprite.position.set(clampedX, clampedY);
-      const targetLayer = item.layer === "foreground" ? this.fgLayer : this.midLayer;
+      const targetLayer = isMid ? this.midLayer : this.fgLayer;
       targetLayer.children.sort((a, b) => a.y - b.y);
-      return { x_norm: item.xNorm, y_norm: item.yNorm };
+      return { x_norm: item.xNorm, y_norm: item.yNorm, monitor_index: monIdx };
     }
 
     getBubbleEmitterPoints() {

@@ -812,17 +812,34 @@ class BridgeApi:
         decor_id: str,
         x_norm: float | None = None,
         y_norm: float | None = None,
+        monitor_index: int = 0,
     ) -> dict[str, Any]:
         with self._c._sim_lock:
-            ok, msg, inst = self._c.sim.place_decor_instance(decor_id, x_norm, y_norm)
+            ok, msg, inst = self._c.sim.place_decor_instance(
+                decor_id,
+                x_norm,
+                y_norm,
+                monitor_index=int(monitor_index or 0),
+            )
             if ok:
                 self._c.save_mgr.save(self._c.sim.state)
             snap = self._c.sim.build_snapshot(include_catalogs=False)
         return {"ok": ok, "msg": msg, "instance": inst, "snapshot": snap}
 
-    def move_decor(self, uid: str, x_norm: float, y_norm: float) -> dict[str, Any]:
+    def move_decor(
+        self,
+        uid: str,
+        x_norm: float,
+        y_norm: float,
+        monitor_index: int | None = None,
+    ) -> dict[str, Any]:
         with self._c._sim_lock:
-            ok, msg = self._c.sim.move_decor_instance(str(uid), float(x_norm), float(y_norm))
+            ok, msg = self._c.sim.move_decor_instance(
+                str(uid),
+                float(x_norm),
+                float(y_norm),
+                monitor_index=int(monitor_index) if monitor_index is not None else None,
+            )
             if ok:
                 self._c.save_mgr.save(self._c.sim.state)
             snap = self._c.sim.build_snapshot(include_catalogs=False)

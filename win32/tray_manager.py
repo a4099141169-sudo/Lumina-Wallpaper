@@ -1,4 +1,4 @@
-"""System tray menu powered by pystray with warm Disney-palette procedural icon."""
+"""System tray menu powered by pystray with warm storybook-palette procedural icon."""
 
 from __future__ import annotations
 
@@ -102,13 +102,6 @@ class TrayManager:
                     pystray.Menu(lambda: self._build_tank_items()),
                 )
             )
-        if self._on_collect_all is not None:
-            entries.append(
-                pystray.MenuItem(
-                    "一鍵收成全缸寶物",
-                    lambda _icon, _item: self._on_collect_all(),
-                )
-            )
         if self._on_toggle_clock is not None:
             entries.append(
                 pystray.MenuItem(
@@ -126,10 +119,6 @@ class TrayManager:
             )
         entries.extend(
             [
-                pystray.MenuItem(
-                    "重新掃描 assets 素材",
-                    lambda _icon, _item: self._on_rescan_assets(),
-                ),
                 pystray.MenuItem(
                     "重置存檔",
                     lambda _icon, _item: self._on_reset_save(),

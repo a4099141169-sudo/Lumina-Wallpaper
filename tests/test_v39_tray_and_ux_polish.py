@@ -51,12 +51,13 @@ def test_tray_manager_quick_actions_and_backward_compat() -> None:
     )
     items = list(tray._build_menu().items)
     by_text = {i.text: i for i in items if hasattr(i, "text") and i.text}
-    assert "一鍵收成全缸寶物" in by_text
+    assert "一鍵收成全缸寶物" not in by_text
+    assert "重新掃描 assets 素材" not in by_text
     assert "顯示桌面微光時鐘" in by_text
+    assert "立即存檔" in by_text
 
-    by_text["一鍵收成全缸寶物"](None)
     by_text["顯示桌面微光時鐘"](None)
-    assert calls == {"collect": 1, "clock": 1}
+    assert calls == {"collect": 0, "clock": 1}
     assert state["clock"] is True
 
 

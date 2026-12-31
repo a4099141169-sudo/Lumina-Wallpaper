@@ -1,4 +1,4 @@
-"""Coral Island Tide Star Chart (28-node talent tree, schema v17)."""
+"""Lumina Tide Star Chart (28-node talent tree, schema v17)."""
 
 from __future__ import annotations
 

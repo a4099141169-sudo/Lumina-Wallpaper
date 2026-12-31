@@ -1,4 +1,4 @@
-"""v5.4 tests: Unified sunny Coral Island × Disney bubble-storybook UI theme."""
+"""v5.4 tests: Unified sunny Warm Storybook bubble-storybook UI theme."""
 
 from __future__ import annotations
 

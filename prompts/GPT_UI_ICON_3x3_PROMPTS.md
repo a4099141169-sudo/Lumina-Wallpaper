@@ -1,6 +1,6 @@
 # 《微光深海桌布》簡約輪廓繪本風 UI & 28 節點星盤圖示 — ChatGPT 3×3 兩階段生圖包（v5.1.1）
 
-> 參考 Steam《珊瑚島 (Coral Island)》簡約俐落的 UI 圖示美學：  
+> 採用簡約俐落的溫潤繪本風 UI 圖示美學：  
 > **先用「純黑粗線稿 3×3」確立一眼能辨識的剪影差異化，再丟給 ChatGPT 進行「極簡暖色上色 3×3」。**  
 > 每張 3×3 完成上色後，執行一句指令即可自動去背、置中裁切並熱替換進遊戲！
 
@@ -21,8 +21,8 @@ python tools/slice_ui_grid.py --all 你的下載路徑\colored_sheets
 ```text
 Please colorize this exact 3x3 game icon lineart sheet while keeping EVERY icon's exact position, silhouette, scale, and generous blank margins completely unchanged (strict 3x3 grid alignment, NO grid lines, NO borders, NO text, NO numbers, NO shadows outside the shapes, solid pure white background).
 
-Art Style (Coral Island Steam Cozy Icon):
-- Modern Coral Island & cozy indie farming-sim UI icon style.
+Art Style (Cozy Storybook UI Icon):
+- Modern cozy indie hand-painted UI icon style.
 - Replace black outlines with smooth, warm colored outlines (deep driftwood brown #6E4B2F, deep sea teal #1E5D6B, or deep plum #4A3566 — NO pure black outlines).
 - Use AT MOST 2–3 harmonious flat-gouache colors per icon with ONE crisp subtle upper-left highlight and minimal soft shading.
 - Keep it super CLEAN, BOLD, and uncluttered so every icon reads unmistakably at 28x28 px thumbnail size.
@@ -59,7 +59,7 @@ Art Style (Coral Island Steam Cozy Icon):
 
 通用開頭：
 ```text
-Generate a single square 1:1 clean minimalist bold BLACK-AND-WHITE game icon LINEART sheet in an exact 3x3 grid (NO grid lines, NO borders, NO text, NO numbers, NO shading, NO gray fills). Coral Island Steam icon simplicity, thick smooth rounded black outlines on solid pure white, generous white margins, unmistakable silhouette at 28px size.
+Generate a single square 1:1 clean minimalist bold BLACK-AND-WHITE game icon LINEART sheet in an exact 3x3 grid (NO grid lines, NO borders, NO text, NO numbers, NO shading, NO gray fills). Lumina Storybook Steam icon simplicity, thick smooth rounded black outlines on solid pure white, generous white margins, unmistakable silhouette at 28px size.
 ```
 
 - **U1**：R1 商店小棚掛貝殼／側面呆萌小蝸牛／火漆印捲軸；R2 盆栽珊瑚與雙葉／圓形玻璃魚缸含波紋與小魚／月光貝殼休眠水窪；R3 圓肚煉金瓶冒雙泡／木鎚與星星鍛造台／精裝書籤圖鑑書。

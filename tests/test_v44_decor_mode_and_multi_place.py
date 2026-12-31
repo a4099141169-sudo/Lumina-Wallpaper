@@ -179,3 +179,49 @@ def test_bridge_api_decor_and_sell_roundtrip_isolated(tmp_path: Path) -> None:
     assert sell_res["ok"] is True
     assert sell_res["payout"]["shells"] >= 30
     assert (tmp_path / "save.json").is_file()
+
+
+def test_per_monitor_decor_isolation_and_presets() -> None:
+    sim = SimulationEngine(BASE_DIR, None)
+    sim.state["level"] = 50
+    sim.state["shells"] = 100000
+    did = "dec_coral_staghorn"
+    assert sim.buy_decor(did)[0] is True
+    assert sim.buy_decor(did)[0] is True
+
+    # Place default (monitor 0) and explicit monitor 1
+    placed = [p for p in sim.state["placed_decor"] if p["decor_id"] == did]
+    u0, u1 = placed[0]["uid"], placed[1]["uid"]
+    assert int(placed[0].get("monitor_index", 0)) == 0
+    assert sim.move_decor_instance(u0, 0.25, 0.85)[0] is True
+    assert sim.move_decor_instance(u1, 0.72, 0.88, monitor_index=1)[0] is True
+
+    p0 = next(p for p in sim.state["placed_decor"] if p["uid"] == u0)
+    p1 = next(p for p in sim.state["placed_decor"] if p["uid"] == u1)
+    assert p0["monitor_index"] == 0 and abs(p0["x_norm"] - 0.25) < 1e-4
+    assert p1["monitor_index"] == 1 and abs(p1["x_norm"] - 0.72) < 1e-4
+
+    # Save and restore preset preserves per-monitor index
+    assert sim.save_decor_preset(2)[0] is True
+    assert sim.move_decor_instance(u1, 0.15, 0.80, monitor_index=0)[0] is True
+    assert sim.apply_decor_preset(2)[0] is True
+    p1_restored = next(p for p in sim.state["placed_decor"] if p["uid"] == u1)
+    assert p1_restored["monitor_index"] == 1 and abs(p1_restored["x_norm"] - 0.72) < 1e-4
+
+    # Explicit place_decor_instance on monitor 1
+    assert sim.buy_decor(did)[0] is True
+    rm_uid = next(p["uid"] for p in sim.state["placed_decor"] if p["uid"] not in (u0, u1) and p["decor_id"] == did)
+    assert sim.remove_decor_instance(rm_uid)[0] is True
+    ok_pl, _m, inst2 = sim.place_decor_instance(did, 0.60, 0.86, monitor_index=1)
+    assert ok_pl and inst2 is not None and inst2["monitor_index"] == 1
+
+    # Frontend contract verification
+    aqua = (BASE_DIR / "frontend/aquascape.js").read_text(encoding="utf-8")
+    renderer = (BASE_DIR / "frontend/renderer.js").read_text(encoding="utf-8")
+    ui = (BASE_DIR / "frontend/ui_overlay.js").read_text(encoding="utf-8")
+    assert "_getOrderedMonitors()" in aqua
+    assert "_findMonitorForPoint(" in aqua
+    assert "if (!mon) continue;" in aqua
+    assert "mon.left + xNorm * mon.width" in aqua
+    assert "item.monitorIndex" in renderer
+    assert "move_decor(uid, Number(xNorm), Number(yNorm), monArg)" in ui

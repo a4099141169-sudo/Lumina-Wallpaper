@@ -193,7 +193,7 @@ def _discover_sheet_files(folder: Path) -> Iterable[tuple[str, Path]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Slice 3x3 Coral Island UI & Star Chart icon sheets.")
+    parser = argparse.ArgumentParser(description="Slice 3x3 Lumina Storybook UI & Star Chart icon sheets.")
     parser.add_argument("--sheet", choices=sorted(SHEET_MAP), help="Single sheet code (U1..U3, T1..T4).")
     parser.add_argument("input", nargs="?", type=Path, help="Input 3x3 sheet image path.")
     parser.add_argument("--all", dest="all_dir", type=Path, help="Directory containing U1..T4 images.")

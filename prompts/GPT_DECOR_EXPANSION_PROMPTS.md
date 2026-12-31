@@ -10,7 +10,7 @@
 ## 統一畫風前綴 Prompt（每批複製時可連同整段貼給 ChatGPT）
 ```text
 Create a clean 3x3 sprite sheet (3 columns x 3 rows, 9 isolated objects) on a pure flat white background with generous spacing between items and NO grid lines, NO borders, NO labels, NO text, NO watermarks.
-Art style: Coral Island x Disney warm hand-painted storybook watercolor game asset, soft sunlit highlights, rounded cozy proportions, warm brown or deep-teal colored outlines (strictly NO pure black outlines, NO harsh neon, NO photorealism).
+Art style: Warm sunlit ocean hand-painted storybook watercolor game asset, soft sunlit highlights, rounded cozy proportions, warm brown or deep-teal colored outlines (strictly NO pure black outlines, NO harsh neon, NO photorealism).
 Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each prop sits naturally on seafloor sand.
 ```
 
@@ -27,11 +27,11 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Middle-Center | Lv.7 | `dec_reef_pearl_jar.png` | 微光珍珠許願瓶 | 前景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
 | Middle-Right | Lv.8 | `dec_reef_anchor_moss.png` | 青苔童話小錨 | 前景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
 | Bottom-Left | Lv.9 | `dec_reef_sea_urchin_pot.png` | 海膽釉彩花盆 | 前景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
-| Bottom-Center | Lv.10 | `dec_reef_lighthouse_mini.png` | 珊瑚島迷你燈塔 | 中景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
+| Bottom-Center | Lv.10 | `dec_reef_lighthouse_mini.png` | 海礁迷你燈塔 | 中景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
 | Bottom-Right | Lv.10 | `dec_reef_bubble_amphora.png` | 吐泡古陶小雙耳瓶 | 前景（可自由拖曳） | 珊瑚和諧 (Lv.2–11) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (海星柔沙小窩 / dec_reef_starfish_bed): cozy round pastel sand nest cradling three plump coral-pink and cream starfish with tiny shells.
 - Top-Center (貝殼潮音風鈴 / dec_reef_shell_windchime): curved driftwood arch hung with delicate pastel scallop shells and glowing pearl droplets like a wind chime.
 - Top-Right (漂流木小拱橋 / dec_reef_driftwood_bridge): cute arched sunlit driftwood bridge tufted with soft emerald moss and miniature orange barnacles.
@@ -39,7 +39,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 - Middle-Center (微光珍珠許願瓶 / dec_reef_pearl_jar): plump corked glass bottle half-buried in sand holding luminous pearl orbs and a tiny ribbon tag.
 - Middle-Right (青苔童話小錨 / dec_reef_anchor_moss): friendly weathered bronze mini ship anchor draped in soft sea moss, daisy anemones, and tiny starfish.
 - Bottom-Left (海膽釉彩花盆 / dec_reef_sea_urchin_pot): pastel turquoise ceramic planter shaped like a smooth sea urchin blooming with bright golden coral buds.
-- Bottom-Center (珊瑚島迷你燈塔 / dec_reef_lighthouse_mini): charming miniature coral-red and cream striped island lighthouse on a rounded rocky reef islet with warm glowing lantern.
+- Bottom-Center (海礁迷你燈塔 / dec_reef_lighthouse_mini): charming miniature coral-red and cream striped island lighthouse on a rounded rocky reef islet with warm glowing lantern.
 - Bottom-Right (吐泡古陶小雙耳瓶 / dec_reef_bubble_amphora): tilted cozy terracotta amphora jar sprouting tiny lime kelp leaves and pearlescent floating bubbles.
 ```
 
@@ -58,7 +58,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.19 | `dec_abyss_pearl_brazier.png` | 月光珍珠燈台 | 前景（可自由拖曳） | 深淵微光 (Lv.12–26) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (碎貝珊瑚細沙床 / dec_reef_sand_coral): wide panoramic seabed ground strip of warm sunlit cream sand speckled with pastel pink coral pebbles and tiny spiral shells.
 - Top-Center (珍珠貝殼休憩椅 / dec_reef_mermaid_bench): storybook seashell garden bench carved from a giant creamy scalloped clam on mossy driftwood legs.
 - Top-Right (螢光深海蕈叢 / dec_abyss_glow_mushrooms): cluster of plump translucent cyan and lavender bioluminescent underwater mushrooms on a dark mossy stone.
@@ -85,7 +85,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.44 | `dec_atlantis_amphora_row.png` | 彩繪海浪古甕 | 前景（可自由拖曳） | 亞特蘭提斯 (Lv.42–47) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (深淵回音小銅鐘 / dec_abyss_sunken_bell): mossy antique brass diving bell resting upright on glowing coral with a soft warm window light inside.
 - Top-Center (星光珊瑚拱廊 / dec_abyss_star_arch): graceful curved indigo coral arch inlaid with glowing star-shaped teal sea crystals and tiny hanging pearls.
 - Top-Right (藍焰珊瑚燭台 / dec_abyss_coral_candelabra): branching midnight-teal coral candelabra holding five warm glowing floating pearl flames.
@@ -112,7 +112,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.59 | `dec_sakura_bamboo_spout.png` | 竹節清泉驚鹿 | 中景（可自由拖曳） | 櫻花庭園 (Lv.49–77) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (海馬馬賽克拱窗 / dec_atlantis_mosaic_arch): storybook weathered cream marble archway inlaid with shimmering turquoise and gold seahorse mosaic tiles.
 - Top-Center (金戟潮汐石座 / dec_atlantis_trident_plinth): sculpted fluted stone plinth cradling a decorative rounded golden sea-trident emblem glowing softly.
 - Top-Right (亞特蘭提斯海燈柱 / dec_atlantis_lantern_post): ornate sea-marble garden lamp post crowned with a glowing faceted turquoise crystal orb.
@@ -139,7 +139,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.77 | `dec_sakura_lotus_basin.png` | 白蓮映櫻水鉢 | 前景（可自由拖曳） | 櫻花庭園 (Lv.49–77) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (和紙櫻花晴傘 / dec_sakura_parasol): delicate open pastel-pink Japanese oil-paper parasol decorated with golden blossom motifs tilted gently.
 - Top-Center (金箔花雲小屏風 / dec_sakura_folding_screen): miniature three-panel gilded cream folding screen painted with soft rolling clouds and cherry branches.
 - Top-Right (祈願錦鯉石雕 / dec_sakura_koi_statue): cute plump sculpted pale-stone koi fish figurine draped in soft pink blossoms on a lotus plinth.
@@ -166,7 +166,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.90 | `dec_nebula_celestial_arch.png` | 紫霞星輝拱門 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (星紗提燈架 / dec_nebula_star_lantern): delicate gilded curved stand holding a glowing star-shaped glass lantern filled with pale nebula dust.
 - Top-Center (彎月絨星搖床 / dec_nebula_moon_cradle): plump sculpted pearl-gold crescent moon cradle nested with tiny glowing indigo star pillows.
 - Top-Right (虹光棱晶塔 / dec_nebula_prism_pylon): sleek floating pastel-teal crystal obelisk encircled by delicate golden orbital rings.
@@ -188,19 +188,19 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Middle-Left | Lv.95 | `dec_nebula_constellation_scroll.png` | 星座繪卷石匣 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 | Middle-Center | Lv.97 | `dec_nebula_saturn_orb.png` | 環星水晶浮球 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 | Middle-Right | Lv.98 | `dec_nebula_void_tulip.png` | 夜光琉璃鬱金香 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
-| Bottom-Left | Lv.99 | `dec_nebula_telescope_mini.png` | 珊瑚島迷你星鏡 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
+| Bottom-Left | Lv.99 | `dec_nebula_telescope_mini.png` | 星海迷你星鏡 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 | Bottom-Center | Lv.100 | `dec_nebula_galaxy_gate.png` | 百級星門慶典碑 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 | Bottom-Right | Lv.102 | `dec_nebula_quasar_lamp.png` | 類星暖金燭盞 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (星砂時光沙漏 / dec_nebula_nebula_hourglass): gilded miniature hourglass filled with shimmering lavender and gold stardust sand.
 - Top-Center (極光絲帶花拱 / dec_nebula_aurora_ribbon): graceful twisting glass ribbon sculpture shimmering in soft mint-teal and orchid aurora gradients.
 - Top-Right (星瀑微光泉 / dec_nebula_star_fountain): tiered indigo porcelain fountain spilling glowing liquid starlight into a tranquil circular pool.
 - Middle-Left (星座繪卷石匣 / dec_nebula_constellation_scroll): unrolled gilded parchment scroll resting on a carved slate lectern depicting tiny connected gold stars.
 - Middle-Center (環星水晶浮球 / dec_nebula_saturn_orb): pastel aqua ringed miniature planet sculpture hovering above a neat brass crescent base.
 - Middle-Right (夜光琉璃鬱金香 / dec_nebula_void_tulip): trio of delicate translucent magenta crystal tulip blooms with warm golden glowing stamens.
-- Bottom-Left (珊瑚島迷你星鏡 / dec_nebula_telescope_mini): cute storybook brass astronomical telescope on a tiny wooden tripod pointed gently upward.
+- Bottom-Left (星海迷你星鏡 / dec_nebula_telescope_mini): cute storybook brass astronomical telescope on a tiny wooden tripod pointed gently upward.
 - Bottom-Center (百級星門慶典碑 / dec_nebula_galaxy_gate): grand celebratory storybook celestial doorway framed in gilded stars, violet ribbons, and glowing pearls.
 - Bottom-Right (類星暖金燭盞 / dec_nebula_quasar_lamp): ornate star-base oil lamp emitting a cozy golden nebula flame with tiny orbiting sparkles.
 ```
@@ -220,7 +220,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.113 | `dec_nebula_comet_chime.png` | 慧星垂珠風鈴 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (星弦晶石七絃琴 / dec_nebula_crystal_lyre): compact translucent sapphire crystal lyre strung with glowing pale-gold stardust chords.
 - Top-Center (倒影月華石池 / dec_nebula_lunar_pond): shallow sculpted obsidian-teal mirror basin reflecting a miniature glowing crescent moon.
 - Top-Right (十二宮星紋方柱 / dec_nebula_zodiac_pillar): slender chamfered indigo marble pillar adorned with cute embossed gold zodiac sparkles.
@@ -247,7 +247,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.124 | `dec_nebula_ether_anemone.png` | 乙太星芒海葵 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (虛空幻彩硨磲 / dec_nebula_void_shell): open giant cosmic scalloped clam shell shimmering violet and cradling a glowing nebula galaxy orb.
 - Top-Center (織星絨花石毯 / dec_nebula_starlight_rug): plump scalloped indigo woven seafloor mat embroidered with delicate golden constellation lines.
 - Top-Right (極光旋紋雙耳瓶 / dec_nebula_aurora_vase): graceful pale-aqua ceramic vase painted with swirling pastel aurora waves and tiny golden stars.
@@ -274,7 +274,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.135 | `dec_nebula_void_bridge.png` | 星河浮石拱橋 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (星軌永恆時鐘環 / dec_nebula_chronos_ring): storybook floating gilded clock dial ring framed in teal nebula swirls with delicate crescent hands.
 - Top-Center (流光星屑臥枕 / dec_nebula_stardust_cushion): cozy plush indigo-velvet seafloor pillow stitched with pearl borders and dangling golden star tassels.
 - Top-Right (雙星纏繞拱廊 / dec_nebula_galactic_arch): intertwined golden and pastel-teal coral twin-helix arch crowned with a glowing twin star emblem.
@@ -301,7 +301,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Bottom-Right | Lv.147 | `dec_nebula_galaxy_lantern.png` | 星海蓮舟長燈 | 前景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+3x3 sprite sheet on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (捕星琉璃花籠 / dec_nebula_comet_cage): decorative rounded gold filigree lantern cage enclosing a smiling floating pale-gold star wisp.
 - Top-Center (星穹許願古井 / dec_nebula_nebula_well): storybook rounded marble wishing well filled with swirling violet-aqua starry water and brass roof.
 - Top-Right (星軌懸浮卵石 / dec_nebula_orbit_stones): trio of smooth rounded indigo pebbles floating gently above a carved base wrapped in glowing gold rings.
@@ -321,7 +321,7 @@ Perspective: gentle front-3/4 aquarium side view, flat resting bottom so each pr
 | Top-Center | Lv.149 | `dec_nebula_eternal_prism.png` | 永恆星潮寶冠碑 | 中景（可自由拖曳） | 星雲虛空 (Lv.79–149) |
 
 ```text
-Horizontal strip (2 isolated items, generous spacing) on pure white background, NO grid lines, NO text, NO pure black outlines, Coral Island x Disney warm hand-painted storybook watercolor aquarium props:
+Horizontal strip (2 isolated items, generous spacing) on pure white background, NO grid lines, NO text, NO pure black outlines, Warm sunlit ocean hand-painted storybook watercolor aquarium props:
 - Top-Left (璨星繁花凱旋門 / dec_nebula_supernova_arch): lush celebratory floral coral archway studded with pastel crystals, gold stars, and silky aqua drapes.
 - Top-Center (永恆星潮寶冠碑 / dec_nebula_eternal_prism): grand luminous pearlescent prism monument framed by orbiting golden moons and shimmering reef blossoms.
 ```

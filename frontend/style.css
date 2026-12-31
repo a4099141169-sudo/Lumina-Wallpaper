@@ -286,7 +286,7 @@ body.mode-interactive #top-bar-wrap.revealed {
   flex-shrink: 0;
 }
 
-/* Coral Island Cozy Storybook subtle bottom-accent colors for all 17 nav buttons */
+/* Lumina Cozy Storybook subtle bottom-accent colors for all 17 nav buttons */
 .nav-shop       { --pill-accent: #E07A5F; border-bottom-color: #C46A52; }
 .nav-pets       { --pill-accent: #D98A4E; border-bottom-color: #BA733F; }
 .nav-orders     { --pill-accent: #C99738; border-bottom-color: #A87C2A; }
@@ -2503,7 +2503,7 @@ body.mode-passthrough #decor-action-bar {
     0 7px 14px rgba(16, 54, 86, 0.36);
 }
 
-/* Pet Upgrade Hover Preview Tooltip (Coral Island sunny storybook card) */
+/* Pet Upgrade Hover Preview Tooltip (Lumina sunny storybook card) */
 #pet-upgrade-tooltip {
   position: fixed;
   width: 268px;
@@ -2633,7 +2633,7 @@ body.mode-passthrough #pet-upgrade-tooltip {
   font-weight: 800;
 }
 
-/* Missing-Ingredient Source-Fish Hover Tooltip (Coral Island sunny storybook card) */
+/* Missing-Ingredient Source-Fish Hover Tooltip (Lumina sunny storybook card) */
 #item-source-tooltip {
   position: fixed;
   width: 298px;
@@ -3174,7 +3174,7 @@ body.mode-passthrough #item-source-tooltip {
   background: #FFFDF6;
 }
 
-/* Startup Auto-Update Prompt Modal (Sunny Coral Island × Disney storybook style) */
+/* Startup Auto-Update Prompt Modal (Sunny ocean storybook style) */
 #update-modal {
   position: fixed;
   inset: 0;
@@ -3358,9 +3358,9 @@ body.mode-passthrough #update-modal {
 }
 
 /* ============================================================================
- * v5.1 Coral Island Cozy Storybook: 5-Tier Quality Bubble Badges, Star Chart,
+ * v5.1 Lumina Cozy Storybook: 5-Tier Quality Bubble Badges, Star Chart,
  * Reserve Pool, Mstar Upgrade Workshop & Welcome Gift Modal
- * Strict Coral Island cozy palette (zero pure-black, zero emojis, zero canvas blur).
+ * Strict Lumina cozy storybook palette (zero pure-black, zero emojis, zero canvas blur).
  * ============================================================================ */
 
 @keyframes v51NodeBreathe {

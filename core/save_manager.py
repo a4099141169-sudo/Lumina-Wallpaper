@@ -347,7 +347,7 @@ def _migrate_v15_to_v16(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def migrate_v16_to_v17(data: dict[str, Any]) -> dict[str, Any]:
-    """Zero-loss deep-copy migration from schema v16 to v17 (v5.1 Coral Island Tide Star Chart)."""
+    """Zero-loss deep-copy migration from schema v16 to v17 (v5.1 Lumina Tide Star Chart)."""
     migrated = copy.deepcopy(data)
     now_ts = time.time()
     migrated["schema_version"] = 17

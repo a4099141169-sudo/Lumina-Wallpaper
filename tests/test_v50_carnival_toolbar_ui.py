@@ -1,4 +1,4 @@
-"""Tests for v5.1 Coral Island Storybook 17-button top toolbar & hover-only animated icons."""
+"""Tests for v5.1 Lumina Storybook 17-button top toolbar & hover-only animated icons."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def test_carnival_toolbar_has_15_full_color_bubble_icons_and_palettes() -> None:
         assert cls in nav_block, f"Missing {cls} in index.html"
         assert f".{cls}" in css, f"Missing .{cls} palette rule in style.css"
 
-    # Coral Island storybook palette (#FDF7EC + #8C6239)
+    # Lumina Storybook storybook palette (#FDF7EC + #8C6239)
     assert "#fdf7ec" in css.lower()
     assert "#8c6239" in css.lower()
 

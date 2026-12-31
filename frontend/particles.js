@@ -389,6 +389,29 @@
     return PIXI.Texture.from(c);
   }
 
+  function makeBubbleRingTexture() {
+    const c = document.createElement("canvas");
+    c.width = 96;
+    c.height = 96;
+    const ctx = c.getContext("2d");
+    const g = ctx.createRadialGradient(48, 48, 22, 48, 48, 44);
+    g.addColorStop(0.0, "rgba(220, 248, 255, 0)");
+    g.addColorStop(0.55, "rgba(210, 246, 255, 0.25)");
+    g.addColorStop(0.76, "rgba(242, 254, 255, 0.86)");
+    g.addColorStop(0.88, "rgba(168, 234, 250, 0.42)");
+    g.addColorStop(1.0, "rgba(168, 234, 250, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(48, 48, 46, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.lineWidth = 3.0;
+    ctx.beginPath();
+    ctx.arc(48, 48, 33, -2.55, -1.05);
+    ctx.stroke();
+    return PIXI.Texture.from(c);
+  }
+
   class EffectsSystem {
     constructor(width, height) {
       this.width = width || 1920;
@@ -399,6 +422,7 @@
       this.texRay = makeGodRayTexture();
       this.texBubble = makeBubbleTexture(false);
       this.texGlowBubble = makeBubbleTexture(true);
+      this.texBubbleRing = makeBubbleRingTexture();
       this.texStarGold = makeStarTexture("#FFE88A");
       this.texStarAqua = makeStarTexture("#A4F8F2");
       this.texFood = makeFoodTexture(false);
@@ -441,6 +465,8 @@
       this.rays = [];
       this.motes = [];
       this.bubbles = [];
+      this.bubbleRings = [];
+      this.planktonMotes = [];
       this.particles = [];
       this.shockwaves = [];
       this.floatingTexts = [];
@@ -768,6 +794,53 @@
       for (let i = 0; i < n; i++) {
         this.spawnBubble(x + (Math.random() - 0.5) * 18, y + Math.random() * 8, Boolean(golden), 0.68);
       }
+    }
+
+    spawnBubbleRing(x, y) {
+      if (!this.bubbleLayer || !this.texBubbleRing) return;
+      if (this.bubbleRings.length >= (this.lowPowerMode ? 4 : 10)) return;
+      const sp = new PIXI.Sprite(this.texBubbleRing);
+      sp.anchor.set(0.5);
+      sp.position.set(x, y);
+      sp.scale.set(0.35, 0.22);
+      sp.alpha = 0.0;
+      this.bubbleLayer.addChild(sp);
+      this.bubbleRings.push({
+        sprite: sp,
+        baseX: x,
+        y,
+        vy: 36 + Math.random() * 14,
+        swayAmp: 12 + Math.random() * 8,
+        phase: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.random() * 0.35),
+        age: 0,
+        life: 5.4 + Math.random() * 1.4
+      });
+    }
+
+    spawnPlanktonMote(x, y, tintHex) {
+      if (!this.fxLayer || !this.texStarAqua) return;
+      const cap = this.lowPowerMode ? 18 : 48;
+      if (this.planktonMotes.length >= cap) return;
+      const sp = new PIXI.Sprite(this.texStarAqua);
+      sp.anchor.set(0.5);
+      sp.blendMode = PIXI.BLEND_MODES.ADD;
+      const sz = 5 + Math.random() * 8;
+      sp.width = sz;
+      sp.height = sz;
+      sp.alpha = 0.0;
+      if (typeof tintHex === "number") sp.tint = tintHex;
+      sp.position.set(x, y);
+      this.fxLayer.addChild(sp);
+      this.planktonMotes.push({
+        sprite: sp,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -8 - Math.random() * 14,
+        baseSize: sz,
+        phase: Math.random() * Math.PI * 2,
+        age: 0,
+        life: 2.8 + Math.random() * 2.0
+      });
     }
 
     spawnBurst(x, y, count, gold) {
@@ -1318,6 +1391,49 @@
           b.sprite.destroy();
           this.bubbles.splice(i, 1);
         }
+      }
+
+      for (let i = this.bubbleRings.length - 1; i >= 0; i--) {
+        const br = this.bubbleRings[i];
+        br.age += dt;
+        const topLim = (root.LuminaAquascape && root.LuminaAquascape.getLocalTop)
+          ? root.LuminaAquascape.getLocalTop(br.baseX, this.monitors) + 12
+          : 12;
+        if (br.age >= br.life || br.y < topLim) {
+          this.bubbleLayer.removeChild(br.sprite);
+          br.sprite.destroy();
+          this.bubbleRings.splice(i, 1);
+          continue;
+        }
+        const p = br.age / br.life;
+        br.y -= br.vy * dt;
+        br.sprite.position.set(
+          br.baseX + Math.sin(time * 1.45 + br.phase) * br.swayAmp,
+          br.y
+        );
+        const radius = 0.35 + p * 1.5;
+        br.sprite.scale.set(radius, radius * (0.58 + 0.14 * Math.sin(time * 2.4 + br.phase)));
+        br.sprite.rotation += br.rotSpd * dt;
+        br.sprite.alpha = p < 0.12 ? (p / 0.12) * 0.85 : (1 - p) * 0.85;
+      }
+
+      for (let i = this.planktonMotes.length - 1; i >= 0; i--) {
+        const pm = this.planktonMotes[i];
+        pm.age += dt;
+        if (pm.age >= pm.life) {
+          this.fxLayer.removeChild(pm.sprite);
+          pm.sprite.destroy();
+          this.planktonMotes.splice(i, 1);
+          continue;
+        }
+        const p = pm.age / pm.life;
+        pm.sprite.position.x += (pm.vx + Math.sin(time * 1.6 + pm.phase) * 8) * dt;
+        pm.sprite.position.y += pm.vy * dt;
+        const tw = 0.68 + 0.32 * Math.sin(time * 4.5 + pm.phase);
+        pm.sprite.alpha = (p < 0.18 ? p / 0.18 : (1 - p)) * 0.62 * tw;
+        const sz = pm.baseSize * (0.85 + 0.35 * (1 - p));
+        pm.sprite.width = sz;
+        pm.sprite.height = sz;
       }
 
       for (let i = this.particles.length - 1; i >= 0; i--) {

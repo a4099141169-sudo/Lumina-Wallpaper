@@ -689,6 +689,35 @@ body.mode-interactive #top-bar-wrap.revealed {
   flex-shrink: 0;
 }
 
+.eco-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1.2px solid transparent;
+  line-height: 1.25;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.eco-tag.eco-benthic {
+  background: #FDF1DE;
+  border-color: #D8A96B;
+  color: #7A4B1A;
+}
+
+.eco-tag.eco-mid-glider {
+  background: #E2F7F4;
+  border-color: #5EC2B6;
+  color: #165D56;
+}
+
+.eco-tag.eco-pelagic {
+  background: #E6F0FD;
+  border-color: #6B9CE2;
+  color: #1E447A;
+}
+
 .card-info-list {
   display: flex;
   flex-direction: column;

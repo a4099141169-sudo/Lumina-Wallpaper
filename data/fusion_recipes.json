@@ -180,6 +180,198 @@
       "result_species_id": "t5_fuse_moonstone",
       "result_name": "月長石天使魚",
       "hatch_sec": 6000
+    },
+    {
+      "id": "rec_mf_t1_golden_shrimp",
+      "unlock_level": 6,
+      "ingredients": [
+        "mf_drop_cherry_molt",
+        "mf_drop_crystal_carapace",
+        "pearl_citrus"
+      ],
+      "result_species_id": "mf_t1_golden_shrimp",
+      "result_name": "黃金米蝦",
+      "hatch_sec": 1200
+    },
+    {
+      "id": "rec_mf_t1_pink_hermit_shell",
+      "unlock_level": 9,
+      "ingredients": [
+        "mf_drop_fiddler_claw",
+        "mf_drop_eel_sand_bead",
+        "pearl_sakura_dew"
+      ],
+      "result_species_id": "mf_t1_pink_hermit_shell",
+      "result_name": "粉紅小寄居貝",
+      "hatch_sec": 1500
+    },
+    {
+      "id": "rec_mf_t2_sulawesi_shrimp",
+      "unlock_level": 18,
+      "ingredients": [
+        "mf_drop_blue_bolt_shard",
+        "mf_drop_cherry_molt",
+        "shell_ruby_tiny"
+      ],
+      "result_species_id": "mf_t2_sulawesi_shrimp",
+      "result_name": "蘇拉威西白襪蝦",
+      "hatch_sec": 2100
+    },
+    {
+      "id": "rec_mf_t2_starback_turtle",
+      "unlock_level": 22,
+      "ingredients": [
+        "mf_drop_green_turtle_scute",
+        "mf_drop_amber_eel_ribbon",
+        "silk_moon_dew"
+      ],
+      "result_species_id": "mf_t2_starback_turtle",
+      "result_name": "星背小海龜",
+      "hatch_sec": 2400
+    },
+    {
+      "id": "rec_mf_t3_peacock_mantis_shrimp",
+      "unlock_level": 32,
+      "ingredients": [
+        "mf_drop_blue_bolt_shard",
+        "mf_drop_coconut_amber",
+        "feather_emerald"
+      ],
+      "result_species_id": "mf_t3_peacock_mantis_shrimp",
+      "result_name": "雀尾螳螂蝦",
+      "hatch_sec": 3000
+    },
+    {
+      "id": "rec_mf_t3_pink_dumbo_octopus",
+      "unlock_level": 36,
+      "ingredients": [
+        "mf_drop_eagle_ray_wing",
+        "coral_heart_mini",
+        "dew_blossom"
+      ],
+      "result_species_id": "mf_t3_pink_dumbo_octopus",
+      "result_name": "粉紅小飛象章魚",
+      "hatch_sec": 3300
+    },
+    {
+      "id": "rec_mf_t3_sea_angel",
+      "unlock_level": 42,
+      "ingredients": [
+        "mf_drop_hawksbill_amber",
+        "glass_bell",
+        "pearl_lagoon_glow"
+      ],
+      "result_species_id": "mf_t3_sea_angel",
+      "result_name": "冰海精靈",
+      "hatch_sec": 3600
+    },
+    {
+      "id": "rec_mf_t4_albino_gold_turtle",
+      "unlock_level": 54,
+      "ingredients": [
+        "mf_drop_hawksbill_amber",
+        "mf_drop_sakura_crab_jade",
+        "drop_t3_koi_yamabuki"
+      ],
+      "result_species_id": "mf_t4_albino_gold_turtle",
+      "result_name": "白化金海龜",
+      "hatch_sec": 4200
+    },
+    {
+      "id": "rec_mf_t4_smiling_beluga",
+      "unlock_level": 64,
+      "ingredients": [
+        "mf_drop_manta_velvet",
+        "mf_drop_dugong_seagrass_orb",
+        "drop_t3_koi_platinum"
+      ],
+      "result_species_id": "mf_t4_smiling_beluga",
+      "result_name": "微笑白鯨",
+      "hatch_sec": 4800
+    },
+    {
+      "id": "rec_mf_t4_amazon_pink_dolphin",
+      "unlock_level": 72,
+      "ingredients": [
+        "mf_drop_dugong_seagrass_orb",
+        "mf_drop_sakura_crab_jade",
+        "drop_t3_koi_kohaku"
+      ],
+      "result_species_id": "mf_t4_amazon_pink_dolphin",
+      "result_name": "亞馬遜粉紅海豚",
+      "hatch_sec": 5100
+    },
+    {
+      "id": "rec_mf_t5_arctic_narwhal",
+      "unlock_level": 84,
+      "ingredients": [
+        "mf_drop_ornate_lobster_plume",
+        "mf_drop_bottlenose_crest",
+        "drop_t4_legend_01"
+      ],
+      "result_species_id": "mf_t5_arctic_narwhal",
+      "result_name": "北極獨角鯨",
+      "hatch_sec": 5700
+    },
+    {
+      "id": "rec_mf_t5_aurora_manta",
+      "unlock_level": 94,
+      "ingredients": [
+        "mf_drop_manta_velvet",
+        "mf_drop_bottlenose_crest",
+        "drop_t4_legend_03"
+      ],
+      "result_species_id": "mf_t5_aurora_manta",
+      "result_name": "極光魔鬼魚",
+      "hatch_sec": 6000
+    },
+    {
+      "id": "rec_mf_t5_crystal_king_crab",
+      "unlock_level": 104,
+      "ingredients": [
+        "mf_drop_ornate_lobster_plume",
+        "mf_drop_orca_midnight_fin",
+        "drop_t4_legend_06"
+      ],
+      "result_species_id": "mf_t5_crystal_king_crab",
+      "result_name": "水晶帝王蟹",
+      "hatch_sec": 6300
+    },
+    {
+      "id": "rec_mf_t6_nebula_narwhal",
+      "unlock_level": 122,
+      "ingredients": [
+        "mf_drop_humpback_song",
+        "mf_drop_orca_midnight_fin",
+        "drop_t4_legend_04"
+      ],
+      "result_species_id": "mf_t6_nebula_narwhal",
+      "result_name": "星雲獨角鯨",
+      "hatch_sec": 7200
+    },
+    {
+      "id": "rec_mf_t6_coral_guardian_turtle",
+      "unlock_level": 130,
+      "ingredients": [
+        "mf_drop_humpback_song",
+        "mf_drop_hawksbill_amber",
+        "mf_drop_sakura_crab_jade"
+      ],
+      "result_species_id": "mf_t6_coral_guardian_turtle",
+      "result_name": "珊瑚礁守護巨龜",
+      "hatch_sec": 7800
+    },
+    {
+      "id": "rec_mf_t6_starlight_beluga",
+      "unlock_level": 145,
+      "ingredients": [
+        "mf_drop_blue_whale_heart",
+        "mf_drop_humpback_song",
+        "drop_t4_legend_05"
+      ],
+      "result_species_id": "mf_t6_starlight_beluga",
+      "result_name": "星海夢幻白鯨",
+      "hatch_sec": 8400
     }
   ]
 }

@@ -24,7 +24,419 @@
     ctx.restore();
   }
 
+  function buildMarineFaunaFallbackCanvas(spec) {
+    const tpl = (spec && spec.body_template) || "fauna_shrimp";
+    const pal = (spec && spec.palette) || {};
+    const primary = pal.primary || "#EC6E54";
+    const secondary = pal.secondary || "#FBE8DC";
+    const finCol = pal.fin || "#FFD2C0";
+    const lineCol = pal.line || "#5C2E26";
+    const hiCol = pal.highlight || "#FFFDF8";
+    const glowCol = pal.glow || "#FFE4C8";
+
+    const W = 256;
+    const H = 192;
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const drawCuteEye = (ex, ey, r) => {
+      ctx.fillStyle = "#FFFDF8";
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(ex, ey, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#3E2F2C";
+      ctx.beginPath();
+      ctx.arc(ex + r * 0.2, ey + r * 0.05, r * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFFDF6";
+      ctx.beginPath();
+      ctx.arc(ex + r * 0.36, ey - r * 0.24, r * 0.26, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    if (tpl === "fauna_shrimp" || tpl === "fauna_lobster") {
+      // Swept graceful antennae
+      ctx.strokeStyle = finCol;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(186, 86);
+      ctx.bezierCurveTo(222, 48, 240, 34, 248, 42);
+      ctx.moveTo(190, 96);
+      ctx.bezierCurveTo(226, 78, 244, 72, 246, 88);
+      ctx.stroke();
+      // Tail fan
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(56, 114);
+      ctx.lineTo(22, 92);
+      ctx.lineTo(20, 118);
+      ctx.lineTo(36, 134);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Walking legs
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.2;
+      for (let i = 0; i < 4; i++) {
+        const lx = 104 + i * 20;
+        ctx.beginPath();
+        ctx.moveTo(lx, 126);
+        ctx.lineTo(lx + 4, 148);
+        ctx.lineTo(lx - 4, 158);
+        ctx.stroke();
+      }
+      // Segmented arched body
+      const sg = ctx.createLinearGradient(56, 76, 200, 128);
+      sg.addColorStop(0, primary);
+      sg.addColorStop(0.55, secondary);
+      sg.addColorStop(1, primary);
+      ctx.fillStyle = sg;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(52, 118);
+      ctx.bezierCurveTo(84, 62, 162, 60, 202, 98);
+      ctx.bezierCurveTo(188, 128, 114, 138, 52, 118);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Gentle shell band highlights
+      ctx.strokeStyle = hiCol;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 3.0;
+      for (const bx of [98, 126, 154]) {
+        ctx.beginPath();
+        ctx.moveTo(bx, 78);
+        ctx.quadraticCurveTo(bx - 6, 102, bx + 4, 124);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1.0;
+      if (tpl === "fauna_lobster") {
+        ctx.fillStyle = secondary;
+        ctx.strokeStyle = lineCol;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.ellipse(214, 118, 18, 10, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      drawCuteEye(184, 92, 9);
+    } else if (tpl === "fauna_crab") {
+      // Legs
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 5.0;
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo(128 + side * 42, 112 + i * 8);
+          ctx.lineTo(128 + side * (72 + i * 6), 124 + i * 10);
+          ctx.lineTo(128 + side * (80 + i * 4), 152 + i * 4);
+          ctx.stroke();
+        }
+      }
+      // Expressive waving pincers
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.ellipse(62, 82, 22, 16, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(196, 76, 26, 18, 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Round cozy carapace
+      const cg = ctx.createRadialGradient(118, 86, 10, 128, 108, 64);
+      cg.addColorStop(0, hiCol);
+      cg.addColorStop(0.45, primary);
+      cg.addColorStop(1, secondary);
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.ellipse(128, 110, 56, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Cute eye stalks
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(106, 78);
+      ctx.lineTo(102, 58);
+      ctx.moveTo(150, 78);
+      ctx.lineTo(154, 58);
+      ctx.stroke();
+      drawCuteEye(102, 54, 10);
+      drawCuteEye(154, 54, 10);
+      // Warm blush
+      ctx.fillStyle = "rgba(248, 148, 148, 0.36)";
+      ctx.beginPath();
+      ctx.ellipse(98, 118, 9, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(158, 118, 9, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (tpl === "fauna_garden_eel") {
+      // Vertical shy garden eel rising cleanly from bottom edge
+      const eg = ctx.createLinearGradient(104, 24, 152, 190);
+      eg.addColorStop(0, hiCol);
+      eg.addColorStop(0.35, primary);
+      eg.addColorStop(1, secondary);
+      ctx.fillStyle = eg;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.moveTo(114, 190);
+      ctx.bezierCurveTo(108, 134, 128, 92, 118, 44);
+      ctx.bezierCurveTo(118, 20, 148, 18, 154, 42);
+      ctx.bezierCurveTo(158, 62, 144, 108, 144, 190);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Signature spots
+      ctx.fillStyle = secondary;
+      ctx.globalAlpha = 0.7;
+      for (const [sx, sy, sr] of [[126, 72, 4.5], [138, 98, 5], [124, 128, 4.8], [134, 156, 4.2]]) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1.0;
+      drawCuteEye(140, 38, 7.5);
+    } else if (tpl === "fauna_turtle") {
+      // Front & rear graceful flippers
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.6;
+      ctx.beginPath();
+      ctx.ellipse(158, 132, 34, 13, 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(72, 128, 22, 10, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Head
+      ctx.fillStyle = finCol;
+      ctx.beginPath();
+      ctx.ellipse(204, 102, 26, 17, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Domed gouache carapace
+      const tg = ctx.createRadialGradient(116, 72, 12, 126, 98, 76);
+      tg.addColorStop(0, hiCol);
+      tg.addColorStop(0.45, primary);
+      tg.addColorStop(1, secondary);
+      ctx.fillStyle = tg;
+      ctx.beginPath();
+      ctx.moveTo(58, 118);
+      ctx.bezierCurveTo(66, 42, 174, 42, 188, 116);
+      ctx.quadraticCurveTo(124, 132, 58, 118);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Scute arcs
+      ctx.strokeStyle = hiCol;
+      ctx.globalAlpha = 0.46;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(124, 92, 26, Math.PI * 1.1, Math.PI * 1.9);
+      ctx.stroke();
+      ctx.globalAlpha = 1.0;
+      drawCuteEye(212, 96, 8.5);
+    } else if (tpl === "fauna_manta") {
+      // Flowing tail whip
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(78, 98);
+      ctx.quadraticCurveTo(42, 104, 18, 122);
+      ctx.stroke();
+      // Wide sweeping diamond wings
+      const mg = ctx.createLinearGradient(68, 42, 212, 146);
+      mg.addColorStop(0, primary);
+      mg.addColorStop(0.6, finCol);
+      mg.addColorStop(1, secondary);
+      ctx.fillStyle = mg;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      ctx.moveTo(222, 94);
+      ctx.bezierCurveTo(176, 56, 138, 16, 86, 46);
+      ctx.quadraticCurveTo(116, 94, 72, 102);
+      ctx.quadraticCurveTo(114, 110, 88, 152);
+      ctx.bezierCurveTo(138, 176, 176, 134, 222, 94);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = hiCol;
+      ctx.globalAlpha = 0.45;
+      for (const [sx, sy, r] of [[126, 78, 5], [148, 64, 4.5], [156, 98, 4], [134, 122, 4.8]]) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1.0;
+      drawCuteEye(198, 86, 7.2);
+    } else if (tpl === "fauna_dumbo_octo") {
+      // Cute ear flaps
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.ellipse(82, 72, 22, 12, -0.45, 0, Math.PI * 2);
+      ctx.ellipse(174, 72, 22, 12, 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Plump bell dome
+      const dg = ctx.createRadialGradient(118, 68, 10, 128, 98, 60);
+      dg.addColorStop(0, hiCol);
+      dg.addColorStop(0.5, primary);
+      dg.addColorStop(1, secondary);
+      ctx.fillStyle = dg;
+      ctx.beginPath();
+      ctx.moveTo(74, 132);
+      ctx.bezierCurveTo(72, 48, 184, 48, 182, 132);
+      ctx.quadraticCurveTo(156, 152, 140, 138);
+      ctx.quadraticCurveTo(128, 154, 114, 138);
+      ctx.quadraticCurveTo(96, 152, 74, 132);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      drawCuteEye(110, 96, 9);
+      drawCuteEye(146, 96, 9);
+    } else if (tpl === "fauna_sea_angel") {
+      // Translucent fluttering wings
+      ctx.save();
+      ctx.globalAlpha = 0.78;
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.0;
+      ctx.beginPath();
+      ctx.ellipse(90, 92, 34, 16, -0.25, 0, Math.PI * 2);
+      ctx.ellipse(166, 92, 34, 16, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const ag = ctx.createLinearGradient(128, 36, 128, 164);
+      ag.addColorStop(0, hiCol);
+      ag.addColorStop(0.55, primary);
+      ag.addColorStop(1, finCol);
+      ctx.fillStyle = ag;
+      ctx.beginPath();
+      ctx.moveTo(128, 38);
+      ctx.bezierCurveTo(156, 52, 158, 124, 128, 164);
+      ctx.bezierCurveTo(98, 124, 100, 52, 128, 38);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Glowing warm heart core
+      ctx.fillStyle = secondary;
+      ctx.beginPath();
+      ctx.arc(128, 92, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      // Beluga / Dugong / Dolphin / Orca / Narwhal / Deep Whale
+      const wg = ctx.createLinearGradient(44, 54, 214, 146);
+      wg.addColorStop(0, primary);
+      wg.addColorStop(0.68, primary);
+      wg.addColorStop(1, secondary);
+      ctx.fillStyle = wg;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.8;
+      // Tail flukes
+      ctx.beginPath();
+      ctx.moveTo(56, 98);
+      ctx.bezierCurveTo(32, 68, 16, 62, 18, 86);
+      ctx.quadraticCurveTo(32, 98, 18, 110);
+      ctx.bezierCurveTo(16, 134, 32, 128, 56, 100);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      if (tpl === "fauna_dolphin" || tpl === "fauna_orca") {
+        ctx.beginPath();
+        ctx.moveTo(116, 66);
+        ctx.quadraticCurveTo(106, 30, 142, 62);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      // Body contour
+      ctx.beginPath();
+      if (tpl === "fauna_dolphin") {
+        ctx.moveTo(234, 104);
+        ctx.bezierCurveTo(214, 96, 204, 58, 132, 58);
+        ctx.bezierCurveTo(78, 58, 50, 88, 48, 98);
+        ctx.bezierCurveTo(78, 130, 186, 140, 234, 104);
+      } else {
+        ctx.moveTo(222, 102);
+        ctx.bezierCurveTo(220, 56, 152, 46, 92, 66);
+        ctx.bezierCurveTo(64, 76, 48, 90, 48, 98);
+        ctx.bezierCurveTo(64, 124, 162, 144, 222, 102);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Soft belly wash
+      ctx.fillStyle = secondary;
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath();
+      ctx.ellipse(154, 116, 56, 14, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+      // Narwhal spiral horn
+      if (tpl === "fauna_narwhal") {
+        ctx.strokeStyle = "#F6E2AC";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(218, 90);
+        ctx.lineTo(250, 80);
+        ctx.stroke();
+      }
+      // Gentle pectoral flipper
+      ctx.fillStyle = finCol;
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.ellipse(152, 124, 24, 10, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Orca cheek patch
+      if (tpl === "fauna_orca") {
+        ctx.fillStyle = "#F4F8FC";
+        ctx.beginPath();
+        ctx.ellipse(186, 84, 14, 7, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Friendly smile & eye
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(204, 104, 10, 0.3, 1.5);
+      ctx.stroke();
+      drawCuteEye(192, 92, 6.8);
+    }
+
+    // Soft gouache top sheen
+    ctx.fillStyle = glowCol;
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath();
+    ctx.ellipse(134, 68, 42, 14, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+    return c;
+  }
+
   function buildFishFallbackCanvas(spec) {
+    if (spec && String(spec.body_template || "").startsWith("fauna_")) {
+      return buildMarineFaunaFallbackCanvas(spec);
+    }
     const pal = (spec && spec.palette) || {};
     const tpl = (spec && spec.body_template) || "guppy_fan";
     const primary = pal.primary || "#FFA55A";
@@ -1388,6 +1800,9 @@
       );
       this.effects = new root.LuminaParticles.EffectsSystem(this.width, this.height);
 
+      this.pelagicBgLayer = new PIXI.Container();
+      this.pelagicBgLayer.eventMode = "none";
+      this.benthicLayer = new PIXI.Container();
       this.fishLayer = new PIXI.Container();
       this.eventLayer = new PIXI.Container();
       this.synergyGfx = new PIXI.Graphics();
@@ -1398,11 +1813,13 @@
 
       this.app.stage.addChild(this.aquascape.bgLayer);
       this.app.stage.addChild(this.aquascape.backdropLayer);
+      this.app.stage.addChild(this.pelagicBgLayer);
       this.app.stage.addChild(this.aquascape.causticsLayer);
       this.app.stage.addChild(this.effects.rayLayer);
       this.app.stage.addChild(this.aquascape.substrateLayer);
       this.app.stage.addChild(this.aquascape.midLayer);
       this.app.stage.addChild(this.synergyGfx);
+      this.app.stage.addChild(this.benthicLayer);
       this.app.stage.addChild(this.petLayer);
       this.app.stage.addChild(this.fishLayer);
       this.app.stage.addChild(this.eventLayer);
@@ -1440,6 +1857,8 @@
       this.targetParallaxY = 0;
       this.parallaxX = 0;
       this.parallaxY = 0;
+      this.globalPointerX = -9999;
+      this.globalPointerY = -9999;
       this.hoveredFishUid = null;
       this._decorBubbleTimer = 1.4;
       this.crowdRotateTimer = 9.0;
@@ -1730,6 +2149,78 @@
       return this.textureCache.has(`override:${id}`);
     }
 
+    _getBaseSpriteStem(spec) {
+      if (!spec || !spec.base_sprite) return "";
+      const parts = String(spec.base_sprite).split("/");
+      const fname = parts[parts.length - 1] || "";
+      return fname.replace(/\.png$/i, "");
+    }
+
+    _tintCanvasFromTexture(tex, tintPalette) {
+      const src = tex && tex.baseTexture && tex.baseTexture.resource && tex.baseTexture.resource.source;
+      if (!src) return null;
+      const w = Math.max(16, Math.min(512, tex.width || src.width || 256));
+      const h = Math.max(16, Math.min(512, tex.height || src.height || 192));
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d");
+      const tp = tintPalette || {};
+      const hue = Number(tp.hue_shift || 0);
+      const sat = typeof tp.saturation === "number" ? tp.saturation : 1.0;
+      const bri = typeof tp.brightness === "number" ? tp.brightness : 1.0;
+      const isIdentity = Boolean(tp.identity) || (hue === 0 && sat === 1 && bri === 1 && !tp.tint_hex);
+      if (isIdentity) {
+        ctx.drawImage(src, 0, 0, w, h);
+        return c;
+      }
+      if ("filter" in ctx) {
+        ctx.filter = `hue-rotate(${hue}deg) saturate(${sat}) brightness(${bri})`;
+      }
+      ctx.drawImage(src, 0, 0, w, h);
+      if ("filter" in ctx) ctx.filter = "none";
+      if (tp.tint_hex) {
+        ctx.globalCompositeOperation = "soft-light";
+        ctx.globalAlpha = 0.52;
+        ctx.fillStyle = tp.tint_hex;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.globalAlpha = 1.0;
+        ctx.drawImage(src, 0, 0, w, h);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      return c;
+    }
+
+    _getLayerForEntity(ent) {
+      if (!ent) return this.fishLayer;
+      if (ent.motionProfile === "deep_whale") return this.pelagicBgLayer;
+      if (ent.ecologyLayer === "benthic") return this.benthicLayer;
+      return this.fishLayer;
+    }
+
+    _removeEntityContainer(ent) {
+      if (!ent || !ent.container) return;
+      if (ent.container.parent) ent.container.parent.removeChild(ent.container);
+    }
+
+    _getEnvWhaleTint() {
+      const pal = (this.tankSpec && this.tankSpec.water_palette) || {};
+      const top = String(pal.top || "#9AC8E8").replace("#", "");
+      if (top.length !== 6) return 0xd4e8f8;
+      const r = Math.min(255, Math.round(parseInt(top.slice(0, 2), 16) * 0.45 + 255 * 0.55));
+      const g = Math.min(255, Math.round(parseInt(top.slice(2, 4), 16) * 0.45 + 255 * 0.55));
+      const b = Math.min(255, Math.round(parseInt(top.slice(4, 6), 16) * 0.45 + 255 * 0.55));
+      return (r << 16) | (g << 8) | b;
+    }
+
+    setGlobalPointer(x, y) {
+      if (typeof x === "number" && typeof y === "number" && Number.isFinite(x) && Number.isFinite(y)) {
+        this.globalPointerX = x;
+        this.globalPointerY = y;
+      }
+    }
+
     getPreviewUrl(id, kind, spec, variant) {
       if (this.assetOverrides[id]) {
         return this.assetOverrides[id];
@@ -1753,6 +2244,21 @@
         canvas = buildPetFallbackCanvas(spec);
       } else if (kind === "decor") {
         canvas = buildDecorFallbackCanvas(spec);
+      } else if (kind === "fish" && spec && String(spec.body_template || "").startsWith("fauna_")) {
+        const baseStem = this._getBaseSpriteStem(spec);
+        if (baseStem && !spec.prefer_fallback_when_base_only) {
+          if (this.textureCache.has(`override:${baseStem}`)) {
+            const tinted = this._tintCanvasFromTexture(this.textureCache.get(`override:${baseStem}`), spec.tint_palette);
+            if (tinted) {
+              const tintedUrl = tinted.toDataURL("image/png");
+              this.previewUrls.set(varKey, tintedUrl);
+              return tintedUrl;
+            }
+          } else if (this.assetOverrides && this.assetOverrides[baseStem]) {
+            this.ensureAssetLoaded(baseStem);
+          }
+        }
+        canvas = buildMarineFaunaFallbackCanvas(spec);
       } else if (root.LuminaFishDNA && typeof root.LuminaFishDNA.composeFishCanvas === "function" && spec && !String(spec.id || "").startsWith("t1_") && !String(spec.id || "").startsWith("t2_")) {
         canvas = root.LuminaFishDNA.composeFishCanvas(spec, variant || spec.default_variant || "normal");
       } else {
@@ -1791,6 +2297,29 @@
       if (this.assetOverrides && this.assetOverrides[id]) {
         this.ensureAssetLoaded(id);
       }
+      // v5.2 Priority 2: 7 core base_sprite + tint_palette soft-light recolor
+      if (kind === "fish" && spec && spec.base_sprite && !spec.prefer_fallback_when_base_only) {
+        const baseStem = this._getBaseSpriteStem(spec);
+        if (baseStem) {
+          const tintKey = `tinted:${id}`;
+          if (this.textureCache.has(tintKey)) {
+            const ct = this.textureCache.get(tintKey);
+            if (this._isTextureUsable(ct)) return ct;
+            this.textureCache.delete(tintKey);
+          }
+          const baseOvKey = `override:${baseStem}`;
+          if (this.textureCache.has(baseOvKey)) {
+            const tintedCanvas = this._tintCanvasFromTexture(this.textureCache.get(baseOvKey), spec.tint_palette);
+            if (tintedCanvas) {
+              const tTex = PIXI.Texture.from(tintedCanvas);
+              this.textureCache.set(tintKey, tTex);
+              return tTex;
+            }
+          } else if (this.assetOverrides && this.assetOverrides[baseStem]) {
+            this.ensureAssetLoaded(baseStem);
+          }
+        }
+      }
       const texKey = (kind === "fish" && variant && variant !== "normal") ? `${id}:${variant}` : id;
       if (this.textureCache.has(texKey)) {
         const cached = this.textureCache.get(texKey);
@@ -1808,6 +2337,8 @@
         canvas = buildPetFallbackCanvas(spec);
       } else if (kind === "decor") {
         canvas = buildDecorFallbackCanvas(spec);
+      } else if (kind === "fish" && spec && String(spec.body_template || "").startsWith("fauna_")) {
+        canvas = buildMarineFaunaFallbackCanvas(spec);
       } else if (root.LuminaFishDNA && typeof root.LuminaFishDNA.composeFishCanvas === "function" && spec && !String(spec.id || "").startsWith("t1_") && !String(spec.id || "").startsWith("t2_")) {
         canvas = root.LuminaFishDNA.composeFishCanvas(spec, variant || spec.default_variant || "normal");
       } else {
@@ -1861,10 +2392,33 @@
           ];
           this.textureCache.set(overrideKey, tex);
 
+          if (id.startsWith("mf_base_")) {
+            // Invalidate cached fallback preview URLs for every species derived from this master sprite
+            for (const sp of Object.values(this.fishById)) {
+              if (!sp || !sp.id || sp.prefer_fallback_when_base_only || this.hasOverride(sp.id)) continue;
+              if (this._getBaseSpriteStem(sp) === id) {
+                this.previewUrls.delete(sp.id);
+                this.textureCache.delete(`tinted:${sp.id}`);
+              }
+            }
+          }
           // Swap ALL live entities onto the new texture BEFORE disposing any old texture
           for (const ent of this.fishEntities.values()) {
             if (ent.spec && ent.spec.id === id) {
               try { ent.setTexture(tex); } catch (_e) {}
+            } else if (
+              ent.spec &&
+              id.startsWith("mf_base_") &&
+              !ent.spec.prefer_fallback_when_base_only &&
+              !this.hasOverride(ent.spec.id) &&
+              this._getBaseSpriteStem(ent.spec) === id
+            ) {
+              const tintedCanvas = this._tintCanvasFromTexture(tex, ent.spec.tint_palette);
+              if (tintedCanvas) {
+                const tTex = PIXI.Texture.from(tintedCanvas);
+                this.textureCache.set(`tinted:${ent.spec.id}`, tTex);
+                try { ent.setTexture(tTex); } catch (_e) {}
+              }
             }
           }
           for (const pent of this.petEntities.values()) {
@@ -1978,11 +2532,18 @@
       } else {
         rawTargets.push(activeBgId);
         for (const ent of this.fishEntities.values()) {
-          if (ent.spec && ent.spec.id) rawTargets.push(ent.spec.id);
+          if (ent.spec && ent.spec.id) {
+            rawTargets.push(ent.spec.id);
+            const bStem = this._getBaseSpriteStem(ent.spec);
+            if (bStem && !ent.spec.prefer_fallback_when_base_only) rawTargets.push(bStem);
+          }
         }
         for (const pid of this.petEntities.keys()) rawTargets.push(pid);
         for (const evItem of this.eventSprites.values()) {
           if (evItem.kind) rawTargets.push(evItem.kind);
+        }
+        for (const key of Object.keys(manifest)) {
+          if (key.startsWith("mf_base_")) rawTargets.push(key);
         }
         for (const did of eqIds) rawTargets.push(did);
       }
@@ -2048,8 +2609,34 @@
       ent.hungry = Boolean(f.hungry);
       ent.feedingCdUntil = Number(f.feeding_cd_until || 0);
       ent.isSelected = Boolean(this.selectedFishUid && f.uid === this.selectedFishUid);
+      ent.envTintHex = this._getEnvWhaleTint();
 
-      if (spawnAtEdge) {
+      if (ent.motionProfile === "garden_eel") {
+        ent.burrowX = clamp((f.x_norm || (0.18 + Math.random() * 0.64)) * this.width, 72, this.width - 72);
+        ent.x = ent.burrowX;
+        ent.burrowSandY = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) + 4;
+        ent.y = ent.burrowSandY;
+        ent.vx = 0;
+        ent.vy = 0;
+        ent.entering = false;
+      } else if (ent.motionProfile === "deep_whale") {
+        const fromLeft = Math.random() < 0.5;
+        ent.x = fromLeft ? -this.width * 0.35 : this.width * 1.35;
+        ent.facing = fromLeft ? 1 : -1;
+        ent.vx = ent.facing * 20;
+        ent.targetX = fromLeft ? this.width * 1.65 : -this.width * 0.65;
+        const tTop = root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(this.width * 0.5, this.monitors) : 0;
+        const tBot = root.LuminaAquascape.getSandY(this.width * 0.5, this.width, this.height, this.monitors);
+        ent.y = tTop + Math.max(120, (tBot - tTop) * (0.28 + Math.random() * 0.22));
+        ent.targetY = ent.y;
+        ent.entering = false;
+      } else if (ent.ecologyLayer === "benthic") {
+        ent.x = clamp((f.x_norm || (0.14 + Math.random() * 0.72)) * this.width, 64, this.width - 64);
+        const floorB = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) - 10 * this.viewportScale;
+        ent.y = floorB;
+        ent.targetX = this.width * (0.10 + Math.random() * 0.80);
+        ent.targetY = floorB;
+      } else if (spawnAtEdge) {
         const fromLeft = Math.random() < 0.5;
         ent.x = fromLeft ? -110 : this.width + 110;
         ent.facing = fromLeft ? 1 : -1;
@@ -2060,13 +2647,15 @@
         ent.x = (f.x_norm || 0.5) * this.width;
         ent.targetX = this.width * (0.08 + Math.random() * 0.84);
       }
-      const floorAtX = root.LuminaAquascape.getSandY(clamp(ent.x, 40, this.width - 40), this.width, this.height, this.monitors);
-      const topAtX = root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(clamp(ent.x, 40, this.width - 40), this.monitors) : 0;
-      ent.y = spawnAtEdge
-        ? topAtX + 95 + Math.random() * Math.max(120, floorAtX - topAtX - 210)
-        : clamp((f.y_norm || 0.45) * this.height, topAtX + 80, floorAtX - 70);
-      ent.targetY = topAtX + 95 + Math.random() * Math.max(120, floorAtX - topAtX - 210);
-      this.fishLayer.addChild(ent.container);
+      if (ent.ecologyLayer !== "benthic" && ent.motionProfile !== "deep_whale") {
+        const floorAtX = root.LuminaAquascape.getSandY(clamp(ent.x, 40, this.width - 40), this.width, this.height, this.monitors);
+        const topAtX = root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(clamp(ent.x, 40, this.width - 40), this.monitors) : 0;
+        ent.y = spawnAtEdge
+          ? topAtX + 95 + Math.random() * Math.max(120, floorAtX - topAtX - 210)
+          : clamp((f.y_norm || 0.45) * this.height, topAtX + 80, floorAtX - 70);
+        ent.targetY = topAtX + 95 + Math.random() * Math.max(120, floorAtX - topAtX - 210);
+      }
+      this._getLayerForEntity(ent).addChild(ent.container);
       this.fishEntities.set(f.uid, ent);
       return ent;
     }
@@ -2117,7 +2706,7 @@
 
       for (const [uid, ent] of this.fishEntities.entries()) {
         if (!activeOwnedUids.has(uid)) {
-          this.fishLayer.removeChild(ent.container);
+          this._removeEntityContainer(ent);
           ent.destroy();
           this.fishEntities.delete(uid);
         }
@@ -2126,9 +2715,11 @@
       // Self-heal any fish entity whose texture got destroyed, container detached, or coords became NaN
       for (const ent of this.fishEntities.values()) {
         if (!ent || !ent.container || ent.container.destroyed) continue;
-        if (ent.container.parent !== this.fishLayer) {
-          this.fishLayer.addChild(ent.container);
+        const desiredLayer = this._getLayerForEntity(ent);
+        if (ent.container.parent !== desiredLayer) {
+          desiredLayer.addChild(ent.container);
         }
+        ent.envTintHex = this._getEnvWhaleTint();
         if (ent.rope && !this._isTextureUsable(ent.rope.texture) && ent.spec) {
           try { ent.setTexture(this.getTexture(ent.spec.id, "fish", ent.spec, ent.variant)); } catch (_e) {}
         }
@@ -2140,9 +2731,29 @@
         }
       }
 
-      if (this.ownedFishRecords.length <= limit) {
-        // Show ONLY the player's actual owned fish (zero fake visitor fish!)
-        for (const f of this.ownedFishRecords) {
+      const isDedicatedSlot = (f) => {
+        const sp = this.fishById[f.species_id];
+        return Boolean(sp && (sp.ecology_layer === "benthic" || sp.ecology_layer === "pelagic_show"));
+      };
+      // Always display dedicated benthic & pelagic_show fauna regardless of mid-water displayFishLimit
+      for (const f of this.ownedFishRecords) {
+        if (!isDedicatedSlot(f)) continue;
+        let ent = this.fishEntities.get(f.uid);
+        if (!ent) ent = this._spawnOwnedEntity(f, false);
+        if (ent) {
+          ent.exiting = false;
+          ent.stage = f.stage || 0;
+          ent.quality = f.quality || null;
+          ent.qualityRevealed = Boolean(f.quality_revealed);
+          ent.hungry = Boolean(f.hungry);
+          ent.feedingCdUntil = Number(f.feeding_cd_until || 0);
+          ent.isSelected = Boolean(this.selectedFishUid && f.uid === this.selectedFishUid);
+        }
+      }
+
+      const regularRecords = this.ownedFishRecords.filter((f) => !isDedicatedSlot(f));
+      if (regularRecords.length <= limit) {
+        for (const f of regularRecords) {
           let ent = this.fishEntities.get(f.uid);
           if (!ent) ent = this._spawnOwnedEntity(f, false);
           if (ent) {
@@ -2167,10 +2778,10 @@
             ent.feedingCdUntil = Number(rec.feeding_cd_until || 0);
             ent.isSelected = Boolean(this.selectedFishUid && ent.uid === this.selectedFishUid);
           }
-          if (!ent.exiting) visibleCount++;
+          if (!ent.exiting && ent.ecologyLayer !== "benthic" && ent.ecologyLayer !== "pelagic_show") visibleCount++;
         }
         if (visibleCount < limit) {
-          const waiting = this.ownedFishRecords
+          const waiting = regularRecords
             .filter((f) => !this.fishEntities.has(f.uid))
             .sort((a, b) => Number(a.cooldown_remain || 99999) - Number(b.cooldown_remain || 99999));
           for (const f of waiting) {
@@ -2182,7 +2793,7 @@
           let toExit = visibleCount - limit;
           for (const ent of this.fishEntities.values()) {
             if (toExit <= 0) break;
-            if (!ent.exiting && ent.uid !== this.selectedFishUid) {
+            if (!ent.exiting && ent.uid !== this.selectedFishUid && ent.ecologyLayer !== "benthic" && ent.ecologyLayer !== "pelagic_show") {
               ent.exiting = true;
               ent.exitDir = ent.x < this.width * 0.5 ? -1 : 1;
               toExit--;
@@ -2398,7 +3009,7 @@
         this.enterBeams = [];
         if (this.effects && this.effects.clearFeverRain) this.effects.clearFeverRain();
         for (const ent of this.fishEntities.values()) {
-          this.fishLayer.removeChild(ent.container);
+          this._removeEntityContainer(ent);
           ent.destroy();
         }
         this.fishEntities.clear();
@@ -2630,6 +3241,7 @@
     }
 
     handlePointerMove(x, y) {
+      this.setGlobalPointer(x, y);
       if (this.decorMode) {
         this.handleDecorPointerMove(x, y);
         return;
@@ -2919,6 +3531,147 @@
       if (!Number.isFinite(ent.vx)) ent.vx = 40;
       if (!Number.isFinite(ent.vy)) ent.vy = 0;
       const slow = ent.hungry && ent.feedingCdUntil <= nowSec ? 0.55 : 1.0;
+      const mp = ent.motionProfile || "";
+
+      // v5.2 Specialized Ecology Kinematics
+      if (mp === "garden_eel") {
+        ent.burrowX = ent.burrowX != null ? ent.burrowX : clamp(ent.x, 72, this.width - 72);
+        ent.x = ent.burrowX;
+        ent.burrowSandY = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) + 4;
+        ent.y = ent.burrowSandY;
+        const headY = ent.burrowSandY - 34 * this.viewportScale;
+        const distCursor = Math.hypot(this.globalPointerX - ent.x, this.globalPointerY - headY);
+        const shyRadius = 125 * this.viewportScale;
+        if (ent.eelShyCooldown > 0) ent.eelShyCooldown = Math.max(0, ent.eelShyCooldown - dt);
+        if (distCursor < shyRadius) {
+          if (ent.eelEmerge > 0.72 && ent.eelShyCooldown <= 0 && this.effects) {
+            this.effects.spawnBubble(ent.x - 6, ent.burrowSandY - 6, false, 0.42);
+            this.effects.spawnBubble(ent.x + 8, ent.burrowSandY - 4, false, 0.36);
+            ent.eelShyCooldown = 2.0;
+          }
+          ent.eelHideTimer = 1.5;
+          ent.eelEmerge = Math.max(0.0, ent.eelEmerge - dt * 5.2);
+        } else if (ent.eelHideTimer > 0) {
+          ent.eelHideTimer = Math.max(0, ent.eelHideTimer - dt);
+          ent.eelEmerge = Math.max(0.0, ent.eelEmerge - dt * 1.4);
+        } else {
+          ent.eelEmerge = Math.min(1.0, ent.eelEmerge + dt * 0.95);
+        }
+        ent.vx = 0;
+        ent.vy = 0;
+        ent.pitch = 0;
+        if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+        return false;
+      }
+
+      if (mp === "deep_whale") {
+        // Distant misty giant whale cruising smoothly across 3x wide open ocean [-W, +2W]
+        const dir = ent.facing >= 0 ? 1 : -1;
+        const whaleSpd = 18 * slow * (0.85 + 0.15 * speedBoost);
+        ent.vx = dir * whaleSpd;
+        ent.vy = Math.sin(this.simTime * 0.45 + ent.phase) * 4.5;
+        ent.x += ent.vx * dt;
+        const tTop = root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(clamp(ent.x, 40, this.width - 40), this.monitors) : 0;
+        const tBot = root.LuminaAquascape.getSandY(clamp(ent.x, 40, this.width - 40), this.width, this.height, this.monitors);
+        ent.y = clamp(ent.y + ent.vy * dt, tTop + 96, Math.max(tTop + 140, tBot * 0.62));
+        if (dir > 0 && ent.x > this.width * 2.0) {
+          ent.facing = -1;
+          ent.triggerFlip(-1, true);
+        } else if (dir < 0 && ent.x < -this.width) {
+          ent.facing = 1;
+          ent.triggerFlip(1, true);
+        }
+        ent.planktonTimer -= dt;
+        if (ent.planktonTimer <= 0 && ent.x > -80 && ent.x < this.width + 80 && this.effects && this.effects.spawnPlanktonMote) {
+          ent.planktonTimer = this.lowPowerMode ? 1.4 : 0.62;
+          const tailX = ent.x - ent.facing * 92 * this.viewportScale;
+          const tailY = ent.y + (Math.random() - 0.5) * 34 * this.viewportScale;
+          this.effects.spawnPlanktonMote(tailX, tailY, this._getEnvWhaleTint());
+        }
+        ent.pitch = Math.sin(this.simTime * 0.45 + ent.phase) * 0.04;
+        if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+        return false;
+      }
+
+      if (mp === "crab_walk" || mp === "shrimp_hop") {
+        // Benthic shrimp & crab scurry locked to sand bed with occasional gentle hop & claw wave
+        ent.wanderTimer -= dt;
+        if (ent.pauseTimer > 0) {
+          ent.pauseTimer = Math.max(0, ent.pauseTimer - dt);
+          ent.vx *= 0.8;
+        } else {
+          if (ent.wanderTimer <= 0 || Math.abs(ent.targetX - ent.x) < 18) {
+            if (Math.random() < 0.36) ent.pauseTimer = 0.8 + Math.random() * 1.6;
+            ent.targetX = this.width * (0.08 + Math.random() * 0.84);
+            ent.wanderTimer = 3.2 + Math.random() * 4.4;
+          }
+          const dx = ent.targetX - ent.x;
+          const dir = dx >= 0 ? 1 : -1;
+          const scurrySpd = (mp === "crab_walk" ? 28 : 34) * slow * (0.85 + 0.15 * speedBoost);
+          ent.vx += (dir * scurrySpd - ent.vx) * Math.min(1, 5.2 * dt);
+          if (Math.abs(ent.vx) > 8) ent.triggerFlip(ent.vx >= 0 ? 1 : -1);
+        }
+        // Occasional playful shrimp/crab hop
+        ent.hopTimer -= dt;
+        if (ent.hopTimer <= 0 && ent.hopProgress <= 0) {
+          ent.hopProgress = 0.001;
+          ent.hopTimer = mp === "shrimp_hop" ? (3.2 + Math.random() * 3.0) : (6.0 + Math.random() * 4.5);
+        }
+        if (ent.hopProgress > 0) {
+          ent.hopProgress += dt * (mp === "shrimp_hop" ? 1.85 : 2.1);
+          if (ent.hopProgress >= 1.0) {
+            ent.hopProgress = 0.0;
+            ent.hopHeight = 0.0;
+          } else {
+            ent.hopHeight = Math.sin(ent.hopProgress * Math.PI) * (mp === "shrimp_hop" ? 28 : 16) * this.viewportScale;
+          }
+        } else {
+          ent.hopHeight = 0.0;
+        }
+        // Periodic crab claw wave
+        if (mp === "crab_walk") {
+          if (ent.clawWaveActive > 0) {
+            ent.clawWaveActive = Math.max(0, ent.clawWaveActive - dt);
+          } else {
+            ent.clawWaveTimer -= dt;
+            if (ent.clawWaveTimer <= 0) {
+              ent.clawWaveActive = 0.72;
+              ent.clawWaveTimer = 4.2 + Math.random() * 4.0;
+            }
+          }
+        }
+        ent.x = clamp(ent.x + ent.vx * dt, 52, this.width - 52);
+        const floorB = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) - 10 * this.viewportScale;
+        const stepBob = Math.abs(ent.vx) > 6 ? Math.abs(Math.sin(this.simTime * 11.5 + ent.phase)) * 2.5 : 0;
+        ent.y = floorB - stepBob;
+        ent.vy = 0;
+        ent.pitch = 0;
+        // Let benthic shrimp/crabs nibble resting sand pellets
+        if (allowEat && ent.feedingCdUntil <= nowSec && this.foodPellets.length > 0) {
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            if (Math.hypot(p.x - ent.x, p.y - ent.y) < 38 * this.viewportScale) {
+              this.foodLayer.removeChild(p.sprite);
+              p.sprite.destroy();
+              this.foodPellets.splice(i, 1);
+              ent.triggerEatBounce();
+              ent.feedingCdUntil = nowSec + 22;
+              if (this.cb.onFeedFish) this.cb.onFeedFish(ent.uid, p.golden);
+              break;
+            }
+          }
+        }
+        if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+        return false;
+      }
+
+      if (mp === "beluga_cruise" && ent.spec && ent.spec.bubble_ring && this.effects && this.effects.spawnBubbleRing) {
+        ent.bubbleRingTimer -= dt;
+        if (ent.bubbleRingTimer <= 0 && ent.x > 80 && ent.x < this.width - 80) {
+          ent.bubbleRingTimer = 25.0 + Math.random() * 15.0;
+          this.effects.spawnBubbleRing(ent.x + ent.facing * 42 * this.viewportScale, ent.y - 12 * this.viewportScale);
+        }
+      }
       if (ent.exiting) {
         const exitX = ent.exitDir > 0 ? this.width + 150 : -150;
         const dx = exitX - ent.x;
@@ -3179,7 +3932,7 @@
         for (const [uid, ent] of Array.from(this.fishEntities.entries())) {
           const doneExit = this._updateFishKinematics(ent, stepDt, nowSec, speedBoost, true, updateVisuals);
           if (doneExit) {
-            this.fishLayer.removeChild(ent.container);
+            this._removeEntityContainer(ent);
             ent.destroy();
             this.fishEntities.delete(uid);
             ownedExited = true;
@@ -3190,8 +3943,13 @@
 
       // Periodic gentle depth sort by Y position for natural overlap
       this._zSortCounter = (this._zSortCounter + 1) % 10;
-      if (this._zSortCounter === 0 && this.fishLayer.children.length > 1) {
-        this.fishLayer.children.sort((a, b) => a.y - b.y);
+      if (this._zSortCounter === 0) {
+        if (this.fishLayer.children.length > 1) {
+          this.fishLayer.children.sort((a, b) => a.y - b.y);
+        }
+        if (this.benthicLayer && this.benthicLayer.children.length > 1) {
+          this.benthicLayer.children.sort((a, b) => a.y - b.y);
+        }
       }
 
       // Update drops floating gently toward local visible sand bed

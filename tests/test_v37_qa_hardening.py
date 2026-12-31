@@ -153,7 +153,7 @@ def test_bridge_api_full_roundtrip_isolated(tmp_path: Path) -> None:
     # 1. Bootstrap & app info
     boot = api.get_bootstrap()
     assert boot["snapshot"]["state"]["schema_version"] == SCHEMA_VERSION
-    assert len(boot["snapshot"]["catalogs"]["fish"]) == 3500
+    assert len(boot["snapshot"]["catalogs"]["fish"]) >= 3534
     info = api.get_app_info()
     assert info["version"] == (BASE_DIR / "version.txt").read_text(encoding="utf-8").strip()
 

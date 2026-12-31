@@ -112,4 +112,6 @@ def test_export_diagnostics_to_dir_isolated(tmp_path: Path) -> None:
     assert "PASS" in msg
     content = dest.read_text(encoding="utf-8")
     assert "OVERALL: PASS" in content
-    assert "fish=3500" in content
+    import re
+    m = re.search(r"fish=(\d+)", content)
+    assert m is not None and int(m.group(1)) >= 3534

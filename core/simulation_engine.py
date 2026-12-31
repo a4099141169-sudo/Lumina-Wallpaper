@@ -26,7 +26,11 @@ from core.fusion_engine import FusionEngine
 from core.input_engine import InputProcessor
 from core.progression_manager import ProgressionManager
 from core.save_manager import (
+    BENTHIC_SLOTS_DEFAULT,
+    BENTHIC_SLOTS_MAX,
     DEPRECATED_SETTING_KEYS,
+    PELAGIC_SHOW_SLOTS_DEFAULT,
+    PELAGIC_SHOW_SLOTS_MAX,
     QUALITY_TIERS,
     SCHEMA_VERSION,
     _ensure_fish_profile,
@@ -258,6 +262,8 @@ class SimulationEngine:
             "equipped_pets": [],
             "equipped_decor": default_eq_decor,
             "placed_decor": [],
+            "benthic_slots": BENTHIC_SLOTS_DEFAULT,
+            "pelagic_show_slots": PELAGIC_SHOW_SLOTS_DEFAULT,
             "water_quality": 100.0,
             "algae_level": 0.0,
             "pending_drops": [],
@@ -431,6 +437,14 @@ class SimulationEngine:
                     for f in (src.get("fish") or [])
                     if isinstance(f, dict) and f.get("species_id") in self.fish_by_id
                 ]
+                try:
+                    raw_b_slots = int(src.get("benthic_slots", BENTHIC_SLOTS_DEFAULT))
+                except (TypeError, ValueError):
+                    raw_b_slots = BENTHIC_SLOTS_DEFAULT
+                try:
+                    raw_p_slots = int(src.get("pelagic_show_slots", PELAGIC_SHOW_SLOTS_DEFAULT))
+                except (TypeError, ValueError):
+                    raw_p_slots = PELAGIC_SHOW_SLOTS_DEFAULT
                 tanks_out[tid] = {
                     "fish": clean_fish,
                     "equipped_pets": list(src.get("equipped_pets") or []),
@@ -440,6 +454,8 @@ class SimulationEngine:
                         for p in (src.get("placed_decor") or [])
                         if isinstance(p, dict) and p.get("decor_id") in self.decor_by_id
                     ],
+                    "benthic_slots": max(BENTHIC_SLOTS_DEFAULT, min(BENTHIC_SLOTS_MAX, raw_b_slots)),
+                    "pelagic_show_slots": max(PELAGIC_SHOW_SLOTS_DEFAULT, min(PELAGIC_SHOW_SLOTS_MAX, raw_p_slots)),
                     "water_quality": max(30.0, min(100.0, float(src.get("water_quality", 100.0)))),
                     "algae_level": max(0.0, min(100.0, float(src.get("algae_level", 0.0)))),
                     "pending_drops": list(src.get("pending_drops") or []),
@@ -456,6 +472,8 @@ class SimulationEngine:
                 "equipped_pets": list(saved.get("equipped_pets") or []),
                 "equipped_decor": list(saved.get("equipped_decor") or st["equipped_decor"]),
                 "placed_decor": [],
+                "benthic_slots": BENTHIC_SLOTS_DEFAULT,
+                "pelagic_show_slots": PELAGIC_SHOW_SLOTS_DEFAULT,
                 "water_quality": max(30.0, min(100.0, float(saved.get("water_quality", 100.0)))),
                 "algae_level": max(0.0, min(100.0, float(saved.get("algae_level", 0.0)))),
                 "pending_drops": list(saved.get("pending_drops") or []),
@@ -913,7 +931,69 @@ class SimulationEngine:
     def is_shop_fish(self, spec: dict[str, Any] | None) -> bool:
         if not spec:
             return False
+        if bool(spec.get("fusion_only")) or str(spec.get("acquisition") or "") == "fusion":
+            return False
         return str(spec.get("pavilion") or "") not in FUSION_ONLY_PAVILIONS
+
+    def get_species_ecology_layer(self, species_id: str) -> str:
+        spec = self.fish_by_id.get(species_id) or {}
+        layer = str(spec.get("ecology_layer") or "mid")
+        if layer in ("benthic", "mid_glider", "pelagic_show"):
+            return layer
+        return "mid"
+
+    def get_slot_kind_for_species(self, species_id: str) -> str:
+        layer = self.get_species_ecology_layer(species_id)
+        if layer == "benthic":
+            return "benthic"
+        if layer == "pelagic_show":
+            return "pelagic_show"
+        return "fish"
+
+    def count_tank_slots(self, tank_id: str | None = None) -> dict[str, int]:
+        tid = tank_id or self.state["active_tank"]
+        bucket = self.state["tanks"].get(tid) or {}
+        counts = {"fish": 0, "benthic": 0, "pelagic_show": 0}
+        for f in bucket.get("fish") or []:
+            kind = self.get_slot_kind_for_species(str(f.get("species_id") or ""))
+            counts[kind] += 1
+        return counts
+
+    def get_effective_benthic_cap(self, tank_id: str | None = None) -> int:
+        tid = tank_id or self.state["active_tank"]
+        bucket = self.state["tanks"].get(tid) or {}
+        try:
+            raw = int(bucket.get("benthic_slots", BENTHIC_SLOTS_DEFAULT))
+        except (TypeError, ValueError):
+            raw = BENTHIC_SLOTS_DEFAULT
+        return max(BENTHIC_SLOTS_DEFAULT, min(BENTHIC_SLOTS_MAX, raw))
+
+    def get_effective_pelagic_show_cap(self, tank_id: str | None = None) -> int:
+        tid = tank_id or self.state["active_tank"]
+        bucket = self.state["tanks"].get(tid) or {}
+        try:
+            raw = int(bucket.get("pelagic_show_slots", PELAGIC_SHOW_SLOTS_DEFAULT))
+        except (TypeError, ValueError):
+            raw = PELAGIC_SHOW_SLOTS_DEFAULT
+        return max(PELAGIC_SHOW_SLOTS_DEFAULT, min(PELAGIC_SHOW_SLOTS_MAX, raw))
+
+    def _check_slot_capacity(self, tank_id: str, species_id: str) -> tuple[bool, str]:
+        counts = self.count_tank_slots(tank_id)
+        kind = self.get_slot_kind_for_species(species_id)
+        if kind == "benthic":
+            cap = self.get_effective_benthic_cap(tank_id)
+            if counts["benthic"] >= cap:
+                return False, f"此水箱底棲生態位已滿 ({counts['benthic']}/{cap} 格)"
+            return True, ""
+        if kind == "pelagic_show":
+            cap = self.get_effective_pelagic_show_cap(tank_id)
+            if counts["pelagic_show"] >= cap:
+                return False, f"此水箱海域巡遊主秀位已滿 ({counts['pelagic_show']}/{cap} 席)"
+            return True, ""
+        cap = self.get_effective_fish_cap(tank_id)
+        if counts["fish"] >= cap:
+            return False, f"目前水箱已達上限 ({cap} 隻)"
+        return True, ""
 
     def get_quality_probabilities(
         self,
@@ -1288,21 +1368,21 @@ class SimulationEngine:
         tid = target_tank_id or self.state["active_tank"]
         if tid not in self.state.get("unlocked_tanks", []):
             return False, "目標水箱尚未解鎖"
-        dest = self.state["tanks"][tid]
-        cap = self.get_effective_fish_cap(tid)
-        if len(dest["fish"]) >= cap:
-            return False, f"目標水箱已達上限 ({cap} 隻)"
         pool = self.state.setdefault("reserve_pool", [])
-        for idx, fish in enumerate(pool):
-            if fish.get("uid") != fish_uid:
-                continue
-            moved = pool.pop(idx)
-            dest["fish"].append(moved)
-            name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
-            tname = self.tanks_by_id.get(tid, {}).get("name", tid)
-            self._sync_active_mirrors()
-            return True, f"已將 {name} 放回 {tname}"
-        return False, "備用水池中找不到該條魚"
+        target_idx = next((i for i, f in enumerate(pool) if f.get("uid") == fish_uid), -1)
+        if target_idx < 0:
+            return False, "備用水池中找不到該條魚"
+        candidate = pool[target_idx]
+        ok_slot, slot_msg = self._check_slot_capacity(tid, str(candidate.get("species_id") or ""))
+        if not ok_slot:
+            return False, slot_msg
+        dest = self.state["tanks"][tid]
+        moved = pool.pop(target_idx)
+        dest["fish"].append(moved)
+        name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
+        tname = self.tanks_by_id.get(tid, {}).get("name", tid)
+        self._sync_active_mirrors()
+        return True, f"已將 {name} 放回 {tname}"
 
     def build_pavilion_recipe(self, species_id: str) -> dict[str, Any] | None:
         """Deterministically synthesize a Fusion Lab recipe for any theme-pavilion species (lazy)."""
@@ -1705,18 +1785,35 @@ class SimulationEngine:
                 "shells": int(round(3500 * (1.35 ** cur))),
                 "star_pearls": 3 * (cur + 1),
             }
+        if kind == "benthic":
+            return self.economy.get_benthic_slot_expand_cost(self.get_effective_benthic_cap(tank_id))
+        if kind == "pelagic_show":
+            return self.economy.get_pelagic_show_slot_expand_cost(self.get_effective_pelagic_show_cap(tank_id))
         return None
 
     def expand_tank_capacity(self, tank_id: str, kind: str) -> tuple[bool, str]:
         if tank_id not in self.state.get("unlocked_tanks", []):
             return False, "該水箱尚未解鎖"
-        if kind not in ("fish", "pet"):
+        if kind not in ("fish", "pet", "benthic", "pelagic_show"):
             return False, "無效的擴容類型"
         cost = self.get_tank_expansion_cost(tank_id, kind)
         if cost is None:
             return False, "該水箱此項容量已擴充至上限"
         if not self.economy.spend(self.state, cost):
             return False, "海貝幣或星輝珍珠不足"
+        tname = self.tanks_by_id.get(tank_id, {}).get("name", tank_id)
+        if kind == "benthic":
+            bucket = self.state["tanks"][tank_id]
+            new_val = min(BENTHIC_SLOTS_MAX, self.get_effective_benthic_cap(tank_id) + 1)
+            bucket["benthic_slots"] = new_val
+            self._sync_active_mirrors()
+            return True, f"{tname} 擴容成功！（底棲位 {new_val}/{BENTHIC_SLOTS_MAX}）"
+        if kind == "pelagic_show":
+            bucket = self.state["tanks"][tank_id]
+            new_val = min(PELAGIC_SHOW_SLOTS_MAX, self.get_effective_pelagic_show_cap(tank_id) + 1)
+            bucket["pelagic_show_slots"] = new_val
+            self._sync_active_mirrors()
+            return True, f"{tname} 擴容成功！（巡遊位 {new_val}/{PELAGIC_SHOW_SLOTS_MAX}）"
         exps = self.state.setdefault("tank_expansions", {})
         cur = self.get_tank_expansion(tank_id)
         if kind == "fish":
@@ -1726,7 +1823,6 @@ class SimulationEngine:
             cur["pet_bonus"] = min(TANK_MAX_PET_BONUS, cur["pet_bonus"] + 1)
             label = f"寵物槽 +{cur['pet_bonus']}/{TANK_MAX_PET_BONUS}"
         exps[tank_id] = cur
-        tname = self.tanks_by_id.get(tank_id, {}).get("name", tank_id)
         self._sync_active_mirrors()
         return True, f"{tname} 擴容成功！（{label}）"
 
@@ -2000,21 +2096,21 @@ class SimulationEngine:
             return False, "目標水箱尚未解鎖"
         if target_tank_id == active:
             return False, "魚兒已經在該水箱中"
-        dest_bucket = self.state["tanks"][target_tank_id]
-        cap = self.get_effective_fish_cap(target_tank_id)
-        if len(dest_bucket["fish"]) >= cap:
-            return False, f"目標水箱已達上限 ({cap} 隻)"
         src_bucket = self._active_bucket()
-        for idx, fish in enumerate(src_bucket["fish"]):
-            if fish.get("uid") != fish_uid:
-                continue
-            moved = src_bucket["fish"].pop(idx)
-            dest_bucket["fish"].append(moved)
-            name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
-            tname = self.tanks_by_id.get(target_tank_id, {}).get("name", target_tank_id)
-            self._sync_active_mirrors()
-            return True, f"已將 {name} 移至 {tname}"
-        return False, "找不到該條魚"
+        target_idx = next((i for i, f in enumerate(src_bucket["fish"]) if f.get("uid") == fish_uid), -1)
+        if target_idx < 0:
+            return False, "找不到該條魚"
+        candidate = src_bucket["fish"][target_idx]
+        ok_slot, slot_msg = self._check_slot_capacity(target_tank_id, str(candidate.get("species_id") or ""))
+        if not ok_slot:
+            return False, slot_msg
+        dest_bucket = self.state["tanks"][target_tank_id]
+        moved = src_bucket["fish"].pop(target_idx)
+        dest_bucket["fish"].append(moved)
+        name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
+        tname = self.tanks_by_id.get(target_tank_id, {}).get("name", target_tank_id)
+        self._sync_active_mirrors()
+        return True, f"已將 {name} 移至 {tname}"
 
     def get_evolution_options(self, fish_uid: str) -> list[dict[str, Any]]:
         b = self._active_bucket()
@@ -2246,6 +2342,20 @@ class SimulationEngine:
         return False, "找不到該圖鑑里程碑", []
 
     def claim_fusion(self, pod_id: str) -> tuple[bool, str, dict[str, Any] | None]:
+        active = self.state["active_tank"]
+        pods = self.state.get("fusion_pods") or []
+        pre_pod = next((p for p in pods if p.get("pod_id") == pod_id), None)
+        if pre_pod is None:
+            return False, "找不到融合槽", None
+        if not pre_pod.get("ready") and float(pre_pod.get("remain_sec", 1.0)) > 0.0:
+            return False, "融合孵化尚未完成", None
+        pre_sid = str(pre_pod.get("result_species_id") or "")
+        if pre_sid not in self.fish_by_id:
+            return False, "孵化魚種不存在", None
+        ok_slot, slot_msg = self._check_slot_capacity(active, pre_sid)
+        if not ok_slot:
+            return False, slot_msg, None
+
         ok, msg, pod = self.fusion.claim_pod(self.state, pod_id)
         if not ok or not pod:
             return False, msg, None
@@ -2253,7 +2363,6 @@ class SimulationEngine:
         spec = self.fish_by_id.get(sid)
         if not spec:
             return False, "孵化魚種不存在", None
-        active = self.state["active_tank"]
         variant = self._roll_variant(active, species_id=sid, allow_crystal=True)
         uid = f"f_{self.state['next_fish_uid']}"
         self.state["next_fish_uid"] = int(self.state["next_fish_uid"]) + 1
@@ -2276,8 +2385,8 @@ class SimulationEngine:
         # Elder Alchemy Turtle: 15% base twin hatch (scales with pet level up to 40%)
         twin_chance = min(0.40, 0.15 * self.get_pet_power_mult("pet_turtle_master"))
         if self.has_equipped_pet("pet_turtle_master", active) and self.rng.random() < twin_chance:
-            cap = self.get_effective_fish_cap(active)
-            if len(self._active_bucket()["fish"]) < cap:
+            twin_ok, _twin_msg = self._check_slot_capacity(active, sid)
+            if twin_ok:
                 uid2 = f"f_{self.state['next_fish_uid']}"
                 self.state["next_fish_uid"] = int(self.state["next_fish_uid"]) + 1
                 twin = _ensure_fish_profile({
@@ -2955,9 +3064,9 @@ class SimulationEngine:
         if not self.progression.is_unlocked(lv, int(spec.get("unlock_level", 1))):
             return False, f"需要飼養員 Lv.{spec['unlock_level']} 解鎖", None
         b = self._active_bucket()
-        cap = self.get_effective_fish_cap()
-        if len(b["fish"]) >= cap:
-            return False, f"目前水箱已達上限 ({cap} 隻)", None
+        ok_slot, slot_msg = self._check_slot_capacity(self.state["active_tank"], species_id)
+        if not ok_slot:
+            return False, slot_msg, None
         max_per_species = spec.get("max_owned_per_tank")
         if isinstance(max_per_species, int) and max_per_species > 0:
             owned_same = sum(1 for f in b["fish"] if f.get("species_id") == species_id)
@@ -3351,6 +3460,11 @@ class SimulationEngine:
                 "max_level": self.progression.max_level,
                 "fish_cap": self.get_effective_fish_cap(),
                 "pet_cap": self.get_effective_pet_cap(),
+                "slot_counts": self.count_tank_slots(),
+                "benthic_slots": self.get_effective_benthic_cap(),
+                "benthic_slots_max": BENTHIC_SLOTS_MAX,
+                "pelagic_show_slots": self.get_effective_pelagic_show_cap(),
+                "pelagic_show_slots_max": PELAGIC_SHOW_SLOTS_MAX,
                 "tank_expansion_info": {
                     tid: {
                         **self.get_tank_expansion(tid),
@@ -3358,6 +3472,13 @@ class SimulationEngine:
                         "pet_max": TANK_MAX_PET_BONUS,
                         "fish_cost": self.get_tank_expansion_cost(tid, "fish"),
                         "pet_cost": self.get_tank_expansion_cost(tid, "pet"),
+                        "benthic_slots": self.get_effective_benthic_cap(tid),
+                        "benthic_max": BENTHIC_SLOTS_MAX,
+                        "benthic_cost": self.get_tank_expansion_cost(tid, "benthic"),
+                        "pelagic_show_slots": self.get_effective_pelagic_show_cap(tid),
+                        "pelagic_show_max": PELAGIC_SHOW_SLOTS_MAX,
+                        "pelagic_show_cost": self.get_tank_expansion_cost(tid, "pelagic_show"),
+                        "slot_counts": self.count_tank_slots(tid),
                     }
                     for tid in self.state.get("unlocked_tanks", ["tank01_reef"])
                 },

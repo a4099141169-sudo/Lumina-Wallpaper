@@ -132,7 +132,7 @@ def test_permanent_pre_v17_snapshot_survives_rolling_backups(tmp_path: Path) -> 
     mgr = SaveManager(save_path, backup_dir=bak_dir)
     loaded, src = mgr.load()
     assert src == "save.json"
-    assert loaded is not None and loaded["schema_version"] == SCHEMA_VERSION == 17
+    assert loaded is not None and loaded["schema_version"] == SCHEMA_VERSION and SCHEMA_VERSION >= 17
 
     snaps = list(bak_dir.glob("save_pre_v17_snapshot_*.json"))
     assert len(snaps) == 1
@@ -368,19 +368,20 @@ def test_save_manager_downgrade_shield_codex_union_and_reserve_guard(tmp_path: P
     bdir = tmp_path / "backups"
     mgr = SaveManager(save_path, backup_dir=bdir)
 
-    # 1) Newer-schema downgrade shield (v18 save MUST never be overwritten by v17 build)
-    v18 = {
-        "schema_version": 18,
+    # 1) Newer-schema downgrade shield (v(N+1) save MUST never be overwritten by vN build)
+    future_ver = SCHEMA_VERSION + 1
+    v_future = {
+        "schema_version": future_ver,
         "level": 50,
         "future_field": {"keep": True},
         "codex_v2": {"t1_guppy_sun": {"seen_qualities": ["prism"], "crowned_qualities": ["prism"], "pity_prism_bonus": 0.9}},
     }
-    save_path.write_text(json.dumps(v18), encoding="utf-8")
+    save_path.write_text(json.dumps(v_future), encoding="utf-8")
     loaded, src = mgr.load()
     assert src == "save.json" and loaded is not None and loaded["future_field"] == {"keep": True}
-    assert mgr.save({"schema_version": 17, "level": 1}) is False
+    assert mgr.save({"schema_version": SCHEMA_VERSION, "level": 1}) is False
     on_disk = json.loads(save_path.read_text(encoding="utf-8"))
-    assert on_disk["schema_version"] == 18 and on_disk["future_field"] == {"keep": True}
+    assert on_disk["schema_version"] == future_ver and on_disk["future_field"] == {"keep": True}
     assert len(list(bdir.glob("save_newer_schema_snapshot_*.json"))) == 1
 
     # 2) Monotonic codex_v2 union + max(reserve_pool_cap) + unexpected reserve drop snapshot
@@ -388,7 +389,7 @@ def test_save_manager_downgrade_shield_codex_union_and_reserve_guard(tmp_path: P
     bdir2 = tmp_path / "backups2"
     mgr2 = SaveManager(save2, backup_dir=bdir2)
     initial = {
-        "schema_version": 17,
+        "schema_version": SCHEMA_VERSION,
         "level": 12,
         "reserve_pool_cap": 200,
         "reserve_pool": [{"uid": "r1", "species_id": "t1_guppy_sun"}, {"uid": "r2", "species_id": "t1_neon_tetra"}],
@@ -402,7 +403,7 @@ def test_save_manager_downgrade_shield_codex_union_and_reserve_guard(tmp_path: P
     }
     save2.write_text(json.dumps(initial), encoding="utf-8")
     stale_write = {
-        "schema_version": 17,
+        "schema_version": SCHEMA_VERSION,
         "level": 12,
         "reserve_pool_cap": 30,
         "reserve_pool": [],

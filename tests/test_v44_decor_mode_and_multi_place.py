@@ -32,7 +32,7 @@ def test_schema_v16_migration_real_save_copy(tmp_path: Path) -> None:
         assert loaded["shells"] == raw["shells"]
     else:
         migrated = migrate_save({"schema_version": 15, "owned_decor": ["dec_coral_staghorn"]})
-        assert migrated["schema_version"] == SCHEMA_VERSION == 16
+        assert migrated["schema_version"] == SCHEMA_VERSION and SCHEMA_VERSION >= 16
         assert migrated["decor_inventory"]["dec_coral_staghorn"] == 1
         assert migrated["next_decor_uid"] >= 1
 

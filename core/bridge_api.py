@@ -197,6 +197,7 @@ class AppCoordinator:
         self._post_reveal_nudged = False
         self._boot_mounted_at = 0.0
         self._occluded = False
+        self._last_hover_push_ts = 0.0
         self._mode_lock = threading.Lock()
         self._stop_event = threading.Event()
         self._shutdown_done = threading.Event()
@@ -594,25 +595,39 @@ class AppCoordinator:
                     "{ window.LuminaBridge.onNativeEscape(); }"
                 )
 
-            if mouse_items and self.is_interactive():
+            if mouse_items:
                 last_move: tuple[int, int] | None = None
-                for kind, sx, sy, wdelta in mouse_items:
-                    if kind == "move":
-                        last_move = (sx, sy)
-                        continue
-                    ok, rx, ry = self.wallpaper.map_interactive_point(sx, sy)
-                    if ok:
-                        js_scripts.append(
-                            "if (window.LuminaBridge && window.LuminaBridge.onNativeMouse) "
-                            f"{{ window.LuminaBridge.onNativeMouse({json.dumps(kind)}, {rx:.6f}, {ry:.6f}, {int(wdelta)}); }}"
-                        )
-                if last_move is not None:
-                    ok, rx, ry = self.wallpaper.map_interactive_point(last_move[0], last_move[1])
-                    if ok:
-                        js_scripts.append(
-                            "if (window.LuminaBridge && window.LuminaBridge.onNativeMouse) "
-                            f'{{ window.LuminaBridge.onNativeMouse("move", {rx:.6f}, {ry:.6f}, 0); }}'
-                        )
+                if self.is_interactive():
+                    for kind, sx, sy, wdelta in mouse_items:
+                        if kind == "move":
+                            last_move = (sx, sy)
+                            continue
+                        ok, rx, ry = self.wallpaper.map_interactive_point(sx, sy)
+                        if ok:
+                            js_scripts.append(
+                                "if (window.LuminaBridge && window.LuminaBridge.onNativeMouse) "
+                                f"{{ window.LuminaBridge.onNativeMouse({json.dumps(kind)}, {rx:.6f}, {ry:.6f}, {int(wdelta)}); }}"
+                            )
+                    if last_move is not None:
+                        ok, rx, ry = self.wallpaper.map_interactive_point(last_move[0], last_move[1])
+                        if ok:
+                            js_scripts.append(
+                                "if (window.LuminaBridge && window.LuminaBridge.onNativeMouse) "
+                                f'{{ window.LuminaBridge.onNativeMouse("move", {rx:.6f}, {ry:.6f}, 0); }}'
+                            )
+                else:
+                    # Passthrough mode: forward throttled hover coords (~12 Hz) for shy garden eels
+                    for kind, sx, sy, _wdelta in mouse_items:
+                        if kind == "move":
+                            last_move = (sx, sy)
+                    if last_move is not None and (now_mono - self._last_hover_push_ts) >= 0.08:
+                        self._last_hover_push_ts = now_mono
+                        ok, rx, ry = self.wallpaper.map_interactive_point(last_move[0], last_move[1])
+                        if ok:
+                            js_scripts.append(
+                                "if (window.LuminaBridge && window.LuminaBridge.onPointerHover) "
+                                f"{{ window.LuminaBridge.onPointerHover({rx:.6f}, {ry:.6f}); }}"
+                            )
 
             # 2) Thread-safe simulation updates under _sim_lock (never call _eval_js inside lock)
             auto_rotated = False

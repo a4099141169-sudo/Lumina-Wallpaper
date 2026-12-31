@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from core.bridge_api import AppCoordinator, BridgeApi
-from core.save_manager import SaveManager
+from core.save_manager import SCHEMA_VERSION, SaveManager
 from core.simulation_engine import SimulationEngine
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,5 +59,5 @@ def test_bridge_api_buy_fish_saves_unrevealed_baby(tmp_path: Path) -> None:
     assert res["fish"] is not None
     assert res["fish"]["quality_revealed"] is False
     persisted = json.loads(isolated_save.read_text(encoding="utf-8"))
-    assert persisted["schema_version"] == 17
+    assert persisted["schema_version"] == SCHEMA_VERSION
     assert any(f["uid"] == res["fish"]["uid"] for f in persisted["tanks"]["tank01_reef"]["fish"])

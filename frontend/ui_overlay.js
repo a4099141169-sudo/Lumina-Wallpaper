@@ -30,8 +30,22 @@
     seasonal: "季節",
     evolution_branch: "進化",
     ocean_kingdom: "海國",
-    celestial: "星界"
+    celestial: "星界",
+    marine_fauna: "海洋珍靈"
   };
+
+  const ECOLOGY_LAYER_META = {
+    benthic: { label: "底棲", cls: "eco-benthic" },
+    mid_glider: { label: "慢活", cls: "eco-mid-glider" },
+    pelagic_show: { label: "巡遊主秀", cls: "eco-pelagic" }
+  };
+
+  function renderEcologyTagHtml(spec) {
+    if (!spec || !spec.ecology_layer) return "";
+    const meta = ECOLOGY_LAYER_META[spec.ecology_layer];
+    if (!meta) return "";
+    return `<span class="eco-tag ${meta.cls}">${escapeHtml(meta.label)}</span>`;
+  }
 
   const PET_ARCHETYPE_LABELS = {
     all: "全部",
@@ -1654,6 +1668,7 @@
         { value: "T4", label: "T4" },
         { value: "T5", label: "T5" },
         { value: "T6", label: "T6" },
+        { value: "marine_fauna", label: "海洋珍靈" },
         { value: "tropical_ext", label: "熱帶" }
       ];
       setToolbarContent(
@@ -1748,6 +1763,7 @@
       const kw = shopSearch.toLowerCase();
       const fusionOnlySet = new Set(st.fusion_only_pavilions || FUSION_PAVILION_LIST.map((x) => x[0]));
       const filtered = allFish.filter((f) => {
+        if (f.fusion_only || f.acquisition === "fusion") return false;
         if (fusionOnlySet.has(f.pavilion || "")) return false;
         if (shopUnlockedOnly && st.level < (f.unlock_level || 1)) return false;
         if (shopFilter.startsWith("T")) {
@@ -1781,8 +1797,11 @@
       }
 
       const visibleFish = sorted.slice(0, shopVisibleCount);
+      const slotCounts = st.slot_counts || { fish: (st.fish || []).length, benthic: 0, pelagic_show: 0 };
+      const benthicCap = Number(st.benthic_slots || 3);
+      const pelagicCap = Number(st.pelagic_show_slots || 1);
       drawerTitle.textContent = "魚群商店（含購買前情報預覽）";
-      drawerMeta.textContent = `持有 ${(st.fish || []).length}/${st.fish_cap} 隻 · 符合 ${filtered.length} 種${discount > 0 ? ` · 狸貓折扣 -${discount}%` : ""}`;
+      drawerMeta.textContent = `魚位 ${slotCounts.fish}/${st.fish_cap} · 底棲 ${slotCounts.benthic}/${benthicCap} · 巡遊 ${slotCounts.pelagic_show}/${pelagicCap} · 符合 ${filtered.length} 種${discount > 0 ? ` · 狸貓折扣 -${discount}%` : ""}`;
 
       const countBySpecies = {};
       for (const ownedFish of st.fish || []) {
@@ -1807,10 +1826,11 @@
         const tierNum = Math.max(1, Math.min(6, Number(String(tierLabel).replace(/[^\d]/g, "")) || 1));
         const card = document.createElement("div");
         card.className = `card card-tier-${tierNum}${locked ? " locked" : ""}`;
+        const ecoTagHtml = renderEcologyTagHtml(f);
         card.innerHTML =
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(f.name)}" /></div>` +
           (locked ? `<span class="lock-overlay">${LOCK_SVG}Lv.${f.unlock_level}</span>` : "") +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(f.name)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${affordable ? '<span class="card-afford-tag">可購買</span>' : ""}<span class="card-badge">${escapeHtml(tierLabel)}</span></span></div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(f.name)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${ecoTagHtml}${affordable ? '<span class="card-afford-tag">可購買</span>' : ""}<span class="card-badge">${escapeHtml(tierLabel)}</span></span></div>` +
           `<div class="card-spec-grid">` +
             `<div class="card-spec-cell"><span>產值 (${escapeHtml(dropName)})</span><strong>${dropVal} 海貝</strong></div>` +
             `<div class="card-spec-cell"><span>週期 / 成長</span><strong>${cycleText} · 成長${needFeeds}次</strong></div>` +
@@ -2237,15 +2257,27 @@
               `<button class="card-btn secondary tank-expand-btn" type="button" data-exp-kind="pet" ${expInfo.pet_cost ? "" : "disabled"}>` +
                 `${expInfo.pet_cost ? `寵槽+1 (${fmtExp(expInfo.pet_cost)})` : `寵槽已滿`}` +
               `</button>` +
+            `</div>` +
+            `<div class="tank-expand-row">` +
+              `<button class="card-btn secondary tank-expand-btn" type="button" data-exp-kind="benthic" ${expInfo.benthic_cost ? "" : "disabled"}>` +
+                `${expInfo.benthic_cost ? `底棲+1 (${fmtExp(expInfo.benthic_cost)})` : `底棲已滿`}` +
+              `</button>` +
+              `<button class="card-btn secondary tank-expand-btn" type="button" data-exp-kind="pelagic_show" ${expInfo.pelagic_show_cost ? "" : "disabled"}>` +
+                `${expInfo.pelagic_show_cost ? `巡遊+1 (${fmtExp(expInfo.pelagic_show_cost)})` : `巡遊已滿`}` +
+              `</button>` +
             `</div>`
           : "";
         const card = document.createElement("div");
         card.className = `card${locked ? " locked" : ""}`;
+        const tCounts = (expInfo && expInfo.slot_counts) || { fish: 0, benthic: 0, pelagic_show: 0 };
+        const ecoCapNote = expInfo
+          ? ` · 魚${tCounts.fish} 底棲${tCounts.benthic}/${expInfo.benthic_slots || 3} 巡遊${tCounts.pelagic_show}/${expInfo.pelagic_show_slots || 1}`
+          : "";
         card.innerHTML =
           `<div class="card-preview-box tank-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(t.name)}" /></div>` +
           (locked ? `<span class="lock-overlay">${LOCK_SVG}Lv.${t.unlock_level}</span>` : "") +
           `<div class="card-title">${escapeHtml(t.name)}</div>` +
-          `<div class="card-sub">${bonusTxt} · Lv.${t.unlock_level} 開放${expInfo ? ` · 擴容 魚+${expInfo.fish_bonus}/${expInfo.fish_max} 寵+${expInfo.pet_bonus}/${expInfo.pet_max}` : ""}</div>` +
+          `<div class="card-sub">${bonusTxt} · Lv.${t.unlock_level} 開放${ecoCapNote}</div>` +
           `<button class="card-btn btn-tank-main${isActive ? " equipped" : ""}" type="button" ${locked || isActive ? "disabled" : ""}>` +
           `${isActive ? "目前使用中" : isUnlocked ? "切換水箱" : locked ? `Lv.${t.unlock_level} 解鎖` : costText}</button>` +
           expandHtml;
@@ -2275,7 +2307,8 @@
 
       const rosterTitle = document.createElement("div");
       rosterTitle.className = "section-title-row";
-      rosterTitle.innerHTML = `<span>當前水箱魚群名冊 (${fishList.length}/${st.fish_cap || 0})</span><span>點卡片勾選淘汰 · 點「檢視」查看檔案卡</span>`;
+      const rCounts = st.slot_counts || { fish: fishList.length, benthic: 0, pelagic_show: 0 };
+      rosterTitle.innerHTML = `<span>魚位 ${rCounts.fish}/${st.fish_cap || 0} · 底棲位 ${rCounts.benthic}/${st.benthic_slots || 3} · 巡遊位 ${rCounts.pelagic_show}/${st.pelagic_show_slots || 1}</span><span>點卡片勾選淘汰 · 點「檢視」查看檔案卡</span>`;
       drawerCustom.appendChild(rosterTitle);
 
       // Clear stale selections on tank switch or sold fish
@@ -2459,10 +2492,11 @@
         const card = document.createElement("div");
         card.className = `card card-tier-${tierNum} roster-fish-card${isSelected ? " selected" : ""}`;
         card.setAttribute("data-roster-uid", f.uid);
+        const ecoTagRoster = renderEcologyTagHtml(sp);
         card.innerHTML =
           `<span class="roster-select-check">${isSelected ? "已選" : "選取"}</span>` +
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(label)}" /></div>` +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(label)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${varHtml}${starHtml}<span class="card-badge">${escapeHtml(stageTxt)}</span></span></div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(label)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${ecoTagRoster}${varHtml}${starHtml}<span class="card-badge">${escapeHtml(stageTxt)}</span></span></div>` +
           `<div class="card-spec-grid">` +
             `<div class="card-spec-cell"><span>產出倒數</span><strong>${escapeHtml(cdTxt)}</strong></div>` +
             `<div class="card-spec-cell"><span>放生價值</span><strong>${escapeHtml(sellTxt)}</strong></div>` +
@@ -2632,10 +2666,14 @@
             );
           })
           .join("");
+        const resSpec = findFishSpec(r.result_species_id);
+        const resPreview = resSpec ? pixiApp.getPreviewUrl(resSpec.id, "fish", resSpec) : "";
+        const resEco = renderEcologyTagHtml(resSpec);
         const card = document.createElement("div");
         card.className = `card${locked ? " locked" : ""}`;
         card.innerHTML =
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(r.result_name)}</span><span class="card-badge">${Math.round((r.hatch_sec || 1800) / 60)}m</span></div>` +
+          (resPreview ? `<div class="card-preview-box"><img class="card-preview" loading="lazy" src="${resPreview}" alt="${escapeHtml(r.result_name)}" /></div>` : "") +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(r.result_name)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${resEco}<span class="card-badge">${Math.round((r.hatch_sec || 1800) / 60)}m</span></span></div>` +
           `<div class="ing-list">${ingHtml}</div>` +
           `<button class="card-btn" type="button" ${canCraft ? "" : "disabled"}>${locked ? `Lv.${r.unlock_level} 解鎖` : pods.length >= 3 ? "槽位已滿" : canCraft ? "開始融合" : "素材不足"}</button>`;
         card.querySelectorAll(".ing-pill[data-item-id]").forEach((pill) => {
@@ -2796,9 +2834,10 @@
         const isFresh = recentReserveUids.has(f.uid);
         const card = document.createElement("div");
         card.className = `card${isFresh ? " reserve-card-new" : ""}`;
+        const ecoRes = renderEcologyTagHtml(spec);
         card.innerHTML =
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" src="${previewUrl}" alt="${escapeHtml(name)}" /></div>` +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(name)}</span>${starLv > 0 ? `<span class="card-badge">${starLv}★</span>` : ""}</div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(name)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${ecoRes}${starLv > 0 ? `<span class="card-badge">${starLv}★</span>` : ""}</span></div>` +
           `<div class="q-badge-row">${qBadge}</div>` +
           `<div class="card-sub">已陪伴 ${days} 天 · 累計 ${Number(f.total_value_shells || 0).toLocaleString()} 海貝 / ${Number(f.total_value_pearls || 0)} 珍珠</div>` +
           `<button class="card-btn" type="button">放回目前水箱</button>`;
@@ -3085,9 +3124,10 @@
         ).join("");
         const card = document.createElement("div");
         card.className = `card${discovered ? "" : " locked"}`;
+        const ecoCodex = renderEcologyTagHtml(f);
         card.innerHTML =
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(f.name)}" /></div>` +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(discovered ? f.name : "未發現魚種")}</span>${stars > 0 ? `<span class="card-badge">圖鑑星 ×${stars}</span>` : ""}</div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(discovered ? f.name : "未發現魚種")}</span><span style="display:inline-flex;align-items:center;gap:4px;">${ecoCodex}${stars > 0 ? `<span class="card-badge">圖鑑星 ×${stars}</span>` : ""}</span></div>` +
           `<div class="q-badge-row">${badgesHtml}</div>` +
           (crownSet.size >= 5 ? `<div class="q-all-crown-tag">全冠制霸</div>` : (Number(pityPct) > 0 ? `<div class="card-sub">虹霓保底 +${pityPct}%</div>` : ""));
         drawerGrid.appendChild(card);
@@ -4542,6 +4582,13 @@
         },
         onUpdateProgress(pct, text) {
           setUpdateProgress(pct, text);
+        },
+        onPointerHover(rx, ry) {
+          if (pixiApp && pixiApp.setGlobalPointer) {
+            const cx = Math.max(0, Math.min(window.innerWidth - 1, Number(rx || 0) * window.innerWidth));
+            const cy = Math.max(0, Math.min(window.innerHeight - 1, Number(ry || 0) * window.innerHeight));
+            pixiApp.setGlobalPointer(cx, cy);
+          }
         },
         onNativeEscape() {
           if (!interactive) return;

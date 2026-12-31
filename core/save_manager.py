@@ -1,4 +1,4 @@
-"""Atomic dual-backup save manager with forward-compatible schema migrations (v1 -> v17)."""
+"""Atomic dual-backup save manager with forward-compatible schema migrations (v1 -> v18)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,11 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-SCHEMA_VERSION = 17
+SCHEMA_VERSION = 18
+BENTHIC_SLOTS_DEFAULT = 3
+BENTHIC_SLOTS_MAX = 6
+PELAGIC_SHOW_SLOTS_DEFAULT = 1
+PELAGIC_SHOW_SLOTS_MAX = 2
 ALLOWED_TARGET_FPS = (60, 30, 24)
 QUALITY_TIERS: tuple[str, ...] = ("normal", "jade", "azure", "astral", "prism")
 DEPRECATED_SETTING_KEYS: tuple[str, ...] = (
@@ -490,6 +494,39 @@ def migrate_v16_to_v17(data: dict[str, Any]) -> dict[str, Any]:
     return migrated
 
 
+def _normalize_tank_ecology_slots(bucket: dict[str, Any]) -> dict[str, Any]:
+    """Ensure a tank bucket carries valid benthic_slots (3..6) and pelagic_show_slots (1..2)."""
+    b = dict(bucket)
+    try:
+        raw_benthic = int(b.get("benthic_slots", BENTHIC_SLOTS_DEFAULT))
+    except (TypeError, ValueError):
+        raw_benthic = BENTHIC_SLOTS_DEFAULT
+    try:
+        raw_pelagic = int(b.get("pelagic_show_slots", PELAGIC_SHOW_SLOTS_DEFAULT))
+    except (TypeError, ValueError):
+        raw_pelagic = PELAGIC_SHOW_SLOTS_DEFAULT
+    b["benthic_slots"] = max(BENTHIC_SLOTS_DEFAULT, min(BENTHIC_SLOTS_MAX, raw_benthic))
+    b["pelagic_show_slots"] = max(PELAGIC_SHOW_SLOTS_DEFAULT, min(PELAGIC_SHOW_SLOTS_MAX, raw_pelagic))
+    return b
+
+
+def migrate_v17_to_v18(data: dict[str, Any]) -> dict[str, Any]:
+    """Zero-loss deep-copy migration from schema v17 to v18 (v5.2 Marine Fauna Ecology Slots)."""
+    migrated = copy.deepcopy(data)
+    migrated["schema_version"] = 18
+
+    tanks = migrated.get("tanks")
+    if isinstance(tanks, dict):
+        new_tanks: dict[str, Any] = {}
+        for tid, bucket in tanks.items():
+            if isinstance(bucket, dict):
+                new_tanks[tid] = _normalize_tank_ecology_slots(bucket)
+            else:
+                new_tanks[tid] = bucket
+        migrated["tanks"] = new_tanks
+    return migrated
+
+
 MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     0: _migrate_v0_to_v1,
     1: _migrate_v1_to_v2,
@@ -508,6 +545,7 @@ MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     14: _migrate_v14_to_v15,
     15: _migrate_v15_to_v16,
     16: migrate_v16_to_v17,
+    17: migrate_v17_to_v18,
 }
 
 
@@ -535,7 +573,7 @@ def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
             if not isinstance(bucket, dict):
                 new_tanks[tid] = bucket
                 continue
-            b = dict(bucket)
+            b = _normalize_tank_ecology_slots(bucket)
             if isinstance(b.get("fish"), list):
                 b["fish"] = [
                     _ensure_fish_profile(f, now_ts) for f in b["fish"] if isinstance(f, dict)
@@ -624,6 +662,10 @@ class SaveManager:
         """Copy raw pre-v17 save to a permanent snapshot outside the 5-file rolling rotation."""
         return self._write_permanent_snapshot(source_path, "save_pre_v17_snapshot")
 
+    def _snapshot_pre_v18(self, source_path: Path) -> Path | None:
+        """Copy raw pre-v18 save to a permanent snapshot outside the 5-file rolling rotation."""
+        return self._write_permanent_snapshot(source_path, "save_pre_v18_snapshot")
+
     @staticmethod
     def _union_codex_v2(base_codex: dict[str, Any], incoming_codex: dict[str, Any]) -> dict[str, Any]:
         """Monotonically union codex_v2 entries so discoveries/crowns never regress."""
@@ -653,6 +695,8 @@ class SaveManager:
             return copy.deepcopy(raw)
         if raw_ver < 17:
             self._snapshot_pre_v17(source_path)
+        if raw_ver < 18:
+            self._snapshot_pre_v18(source_path)
         try:
             migrated = migrate_save(copy.deepcopy(raw))
             if not isinstance(migrated, dict) or int(migrated.get("schema_version", 0) or 0) != SCHEMA_VERSION:

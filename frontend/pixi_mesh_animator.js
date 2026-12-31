@@ -307,7 +307,22 @@
     goldfish_veil:   { style: "serene",  cruiseMin: 34, cruiseMax: 48, chase: 204, depthMin: 0.32, depthMax: 0.80, steerMul: 0.84, bobAmp: 7, pauseChance: 0.28, pauseMin: 1.1, pauseMax: 2.4, burstChance: 0.06, burstMul: 1.20, wagMul: 0.86, ampMul: 1.10 },
     ryukin_arch:     { style: "serene",  cruiseMin: 32, cruiseMax: 46, chase: 200, depthMin: 0.38, depthMax: 0.84, steerMul: 0.82, bobAmp: 8, pauseChance: 0.32, pauseMin: 1.1, pauseMax: 2.5, burstChance: 0.05, burstMul: 1.18, wagMul: 0.88, ampMul: 1.04 },
     angel_ribbon:    { style: "regal",   cruiseMin: 26, cruiseMax: 40, chase: 192, depthMin: 0.20, depthMax: 0.74, steerMul: 0.76, bobAmp: 5, pauseChance: 0.42, pauseMin: 1.3, pauseMax: 2.9, burstChance: 0.04, burstMul: 1.18, wagMul: 0.78, ampMul: 1.08 },
-    puffer_chubby:   { style: "hover",   cruiseMin: 24, cruiseMax: 36, chase: 184, depthMin: 0.36, depthMax: 0.84, steerMul: 0.78, bobAmp: 9, pauseChance: 0.46, pauseMin: 1.3, pauseMax: 3.0, burstChance: 0.06, burstMul: 1.22, wagMul: 0.96, ampMul: 0.82 }
+    puffer_chubby:   { style: "hover",   cruiseMin: 24, cruiseMax: 36, chase: 184, depthMin: 0.36, depthMax: 0.84, steerMul: 0.78, bobAmp: 9, pauseChance: 0.46, pauseMin: 1.3, pauseMax: 3.0, burstChance: 0.06, burstMul: 1.22, wagMul: 0.96, ampMul: 0.82 },
+    // v5.2 Marine Fauna motion profiles
+    fauna_shrimp:     { style: "shrimp_hop",    cruiseMin: 26, cruiseMax: 40, chase: 140, depthMin: 0.88, depthMax: 0.98, steerMul: 1.35, bobAmp: 2, pauseChance: 0.36, pauseMin: 0.9, pauseMax: 2.2, burstChance: 0.14, burstMul: 1.35, wagMul: 0.82, ampMul: 0.42 },
+    fauna_crab:       { style: "crab_walk",     cruiseMin: 22, cruiseMax: 34, chase: 118, depthMin: 0.92, depthMax: 0.99, steerMul: 1.4,  bobAmp: 1, pauseChance: 0.42, pauseMin: 1.0, pauseMax: 2.5, burstChance: 0.10, burstMul: 1.28, wagMul: 0.55, ampMul: 0.22 },
+    fauna_lobster:    { style: "crab_walk",     cruiseMin: 20, cruiseMax: 32, chase: 110, depthMin: 0.92, depthMax: 0.99, steerMul: 1.2,  bobAmp: 1, pauseChance: 0.44, pauseMin: 1.2, pauseMax: 2.8, burstChance: 0.08, burstMul: 1.25, wagMul: 0.52, ampMul: 0.24 },
+    fauna_garden_eel: { style: "garden_eel",    cruiseMin: 0,  cruiseMax: 0,  chase: 0,   depthMin: 0.95, depthMax: 0.99, steerMul: 0.0,  bobAmp: 0, pauseChance: 1.0,  pauseMin: 2.0, pauseMax: 4.0, burstChance: 0.0,  burstMul: 1.0,  wagMul: 0.42, ampMul: 0.25 },
+    fauna_turtle:     { style: "slow_glide",    cruiseMin: 18, cruiseMax: 28, chase: 146, depthMin: 0.28, depthMax: 0.72, steerMul: 0.62, bobAmp: 4, pauseChance: 0.26, pauseMin: 1.2, pauseMax: 2.6, burstChance: 0.04, burstMul: 1.15, wagMul: 0.45, ampMul: 0.68 },
+    fauna_manta:      { style: "slow_glide",    cruiseMin: 22, cruiseMax: 34, chase: 158, depthMin: 0.24, depthMax: 0.68, steerMul: 0.65, bobAmp: 5, pauseChance: 0.18, pauseMin: 1.0, pauseMax: 2.2, burstChance: 0.05, burstMul: 1.18, wagMul: 0.45, ampMul: 0.85 },
+    fauna_dumbo_octo: { style: "slow_glide",    cruiseMin: 18, cruiseMax: 28, chase: 132, depthMin: 0.30, depthMax: 0.74, steerMul: 0.72, bobAmp: 12, pauseChance: 0.35, pauseMin: 1.0, pauseMax: 2.4, burstChance: 0.05, burstMul: 1.16, wagMul: 0.55, ampMul: 0.72 },
+    fauna_sea_angel:  { style: "slow_glide",    cruiseMin: 16, cruiseMax: 26, chase: 124, depthMin: 0.22, depthMax: 0.66, steerMul: 0.70, bobAmp: 14, pauseChance: 0.30, pauseMin: 1.0, pauseMax: 2.2, burstChance: 0.04, burstMul: 1.15, wagMul: 0.52, ampMul: 0.76 },
+    fauna_dugong:     { style: "beluga_cruise", cruiseMin: 24, cruiseMax: 36, chase: 152, depthMin: 0.10, depthMax: 0.36, steerMul: 0.64, bobAmp: 6, pauseChance: 0.16, pauseMin: 0.9, pauseMax: 2.0, burstChance: 0.05, burstMul: 1.18, wagMul: 0.58, ampMul: 0.78 },
+    fauna_beluga:     { style: "beluga_cruise", cruiseMin: 28, cruiseMax: 42, chase: 166, depthMin: 0.08, depthMax: 0.34, steerMul: 0.70, bobAmp: 6, pauseChance: 0.14, pauseMin: 0.8, pauseMax: 1.8, burstChance: 0.08, burstMul: 1.24, wagMul: 0.62, ampMul: 0.84 },
+    fauna_dolphin:    { style: "beluga_cruise", cruiseMin: 36, cruiseMax: 52, chase: 188, depthMin: 0.08, depthMax: 0.32, steerMul: 0.82, bobAmp: 7, pauseChance: 0.10, pauseMin: 0.6, pauseMax: 1.4, burstChance: 0.14, burstMul: 1.32, wagMul: 0.72, ampMul: 0.88 },
+    fauna_orca:       { style: "beluga_cruise", cruiseMin: 34, cruiseMax: 48, chase: 180, depthMin: 0.08, depthMax: 0.34, steerMul: 0.76, bobAmp: 6, pauseChance: 0.10, pauseMin: 0.7, pauseMax: 1.5, burstChance: 0.12, burstMul: 1.28, wagMul: 0.66, ampMul: 0.86 },
+    fauna_narwhal:    { style: "beluga_cruise", cruiseMin: 26, cruiseMax: 40, chase: 162, depthMin: 0.08, depthMax: 0.35, steerMul: 0.66, bobAmp: 5, pauseChance: 0.16, pauseMin: 0.9, pauseMax: 1.8, burstChance: 0.08, burstMul: 1.22, wagMul: 0.56, ampMul: 0.80 },
+    fauna_whale:      { style: "deep_whale",    cruiseMin: 14, cruiseMax: 22, chase: 96,  depthMin: 0.16, depthMax: 0.52, steerMul: 0.42, bobAmp: 4, pauseChance: 0.0,  pauseMin: 0.5, pauseMax: 1.0, burstChance: 0.0,  burstMul: 1.0,  wagMul: 0.38, ampMul: 0.64 }
   };
 
   function resolveSwimProfile(spec) {
@@ -315,13 +330,20 @@
     const tpl = s.body_template || "guppy_fan";
     const base = Object.assign({}, SWIM_ARCHETYPES[tpl] || SWIM_ARCHETYPES.guppy_fan);
     const id = String(s.id || "").toLowerCase();
+    const mp = String(s.motion_profile || "");
 
-    if (id.includes("jelly") || id.includes("whale") || id.includes("moonray") || id.includes("ray") || id.includes("ghost")) {
+    if (mp === "slow_glide") {
+      base.wagMul = s.float_bob ? 0.52 : 0.45;
+      base.cruiseMin = Math.min(base.cruiseMin, 28);
+      base.cruiseMax = Math.min(base.cruiseMax, 38);
+    } else if (mp === "deep_whale") {
+      base.wagMul = 0.38;
+    } else if (!mp && (id.includes("jelly") || id.includes("whale") || id.includes("moonray") || id.includes("ray") || id.includes("ghost"))) {
       base.cruiseMin *= 0.78;
       base.cruiseMax *= 0.78;
       base.wagMul *= 0.80;
       base.pauseChance = Math.min(0.65, base.pauseChance + 0.12);
-    } else if (id.includes("koi") || id.includes("dragon")) {
+    } else if (!mp && (id.includes("koi") || id.includes("dragon"))) {
       base.cruiseMin *= 0.86;
       base.cruiseMax *= 0.86;
       base.steerMul *= 0.85;
@@ -393,6 +415,26 @@
       this.wanderTimer = 2 + Math.random() * 3;
       this.scaleMul = 1.0;
 
+      // v5.2 Marine Fauna ecology & motion state
+      this.ecologyLayer = String((spec && spec.ecology_layer) || "mid");
+      this.motionProfile = String((spec && spec.motion_profile) || "");
+      this.envTintHex = 0xffffff;
+      this.burrowX = null;
+      this.burrowSandY = null;
+      this.eelEmerge = 1.0;
+      this.eelHideTimer = 0.0;
+      this.eelShyCooldown = 0.0;
+      this.hopTimer = 3.0 + Math.random() * 3.0;
+      this.hopProgress = 0.0;
+      this.hopHeight = 0.0;
+      this.clawWaveTimer = 4.0 + Math.random() * 4.5;
+      this.clawWaveActive = 0.0;
+      this.bubbleRingTimer = 25.0 + Math.random() * 15.0;
+      this.planktonTimer = 0.45 + Math.random() * 0.65;
+      this.isGardenEel = this.motionProfile === "garden_eel";
+      this.eelMask = null;
+      this.eelMaskY = -1;
+
       this.container = new PIXI.Container();
 
       // Soft additive crown glow aura
@@ -440,11 +482,26 @@
       this.selectRing.visible = false;
       this.container.addChildAt(this.selectRing, 0);
 
+      // Vertical bottom-anchored sprite mode for garden eels (avoids horizontal SimpleRope stretch)
+      this.eelSprite = null;
+      if (this.isGardenEel) {
+        this.rope.visible = false;
+        this.eelSprite = new PIXI.Sprite(texture);
+        this.eelSprite.anchor.set(0.5, 1.0);
+        this.container.addChildAt(this.eelSprite, this.container.getChildIndex(this.rope) + 1);
+        this.eelMask = new PIXI.Graphics();
+        this.container.addChild(this.eelMask);
+        this.eelSprite.mask = this.eelMask;
+      }
+
       this.setTexture(texture);
     }
 
     setTexture(texture) {
       if (!isTextureAlive(texture)) return;
+      if (this.eelSprite) {
+        this.eelSprite.texture = texture;
+      }
       const shader = this.rope && this.rope.shader;
       const cur = shader && shader.uniforms ? shader.uniforms.uSampler : null;
       if (shader && shader.uniforms && (!cur || !cur.baseTexture || cur.baseTexture.destroyed)) {
@@ -528,9 +585,25 @@
       const qualityScale = QUALITY_SIZE_SCALE[qKeySize] || 1.0;
       const texW = Math.max(1, this.texW || 256);
       const texH = Math.max(1, this.texH || 192);
-      const targetLogicalH = 74 * stageScale * specScale * qualityScale;
+      const mp = this.motionProfile || "";
+      let targetLogicalH = 74 * stageScale * specScale * qualityScale;
+      if (mp === "shrimp_hop" || mp === "crab_walk") {
+        // Benthic shrimp & crabs locked to crisp 36px - 54px logical height at 1080p
+        targetLogicalH = Math.max(36, Math.min(54, 42 * (0.85 + 0.15 * stageScale) * (0.9 + 0.1 * qualityScale)));
+      } else if (mp === "garden_eel") {
+        // Garden eels locked to 48px - 64px logical height at 1080p
+        targetLogicalH = Math.max(48, Math.min(64, 54 * (0.86 + 0.14 * stageScale) * (0.9 + 0.1 * qualityScale)));
+      } else if (mp === "slow_glide") {
+        // Turtles, rays, dumbo octo, sea angels locked to 72px - 105px logical height at 1080p
+        targetLogicalH = Math.max(72, Math.min(105, 80 * (0.85 + 0.15 * stageScale) * (0.88 + 0.12 * qualityScale)));
+      } else if (mp === "beluga_cruise") {
+        targetLogicalH = Math.max(108, Math.min(142, 112 * (0.86 + 0.14 * stageScale) * (0.92 + 0.08 * qualityScale)));
+      } else if (mp === "deep_whale") {
+        // Distant misty silhouette whales in pelagicBgLayer
+        targetLogicalH = Math.max(155, Math.min(225, 168 * (0.86 + 0.14 * stageScale) * Math.min(1.18, specScale * 0.82)));
+      }
       const sBase = stageScale * specScale * qualityScale * viewportScale;
-      this.scaleMul = stageScale * specScale * qualityScale;
+      this.scaleMul = targetLogicalH / 74;
       const normScale = (targetLogicalH * viewportScale) / texH / Math.max(0.01, sBase);
       const renderedHalfH = targetLogicalH * viewportScale * 0.5;
 
@@ -548,14 +621,40 @@
       this.hoverScale += (targetHover - this.hoverScale) * Math.min(1, 10 * dt);
       const hoverLift = this.hoverScale;
       const breathe = 1 + Math.sin(time * 2.0 + this.phase) * 0.018;
+      const clawWiggle = this.clawWaveActive > 0 ? Math.sin(this.clawWaveActive * 24) * 0.16 : 0;
 
-      this.container.position.set(this.x, this.y);
-      this.rope.scale.set(
-        safeVisualFacing * flipX * eatPop * moteLift * hoverLift * sBase * normScale,
-        flipY * eatPop * moteLift * hoverLift * breathe * sBase * normScale
-      );
-      const spinWiggle = this.spinTimer > 0 ? Math.sin(this.spinTimer * 26) * 0.24 : 0;
-      this.rope.rotation = this.pitch * this.visualFacing * 0.68 + spinWiggle;
+      if (this.isGardenEel && this.eelSprite) {
+        const eelH = targetLogicalH * viewportScale;
+        const eelScale = eelH / Math.max(1, texH);
+        const burrowSandY = (this.burrowSandY != null) ? this.burrowSandY : this.y;
+        const emerge = Math.max(0.0, Math.min(1.0, this.eelEmerge));
+        const sway = Math.sin(time * 1.65 + this.phase) * 0.095 * emerge;
+        this.container.position.set(this.x, burrowSandY);
+        this.eelSprite.position.set(0, (1 - emerge) * eelH * 1.06 + 4 * viewportScale);
+        this.eelSprite.scale.set(
+          safeVisualFacing * eelScale * eatPop * hoverLift,
+          eelScale * eatPop * hoverLift * breathe
+        );
+        this.eelSprite.rotation = sway + clawWiggle;
+        this.eelSprite.alpha = isCrystal ? 0.82 : 1.0;
+        if (this.eelMask) {
+          const mw = Math.max(96, texW * eelScale * 1.8);
+          const mh = eelH * 1.8;
+          this.eelMask.clear();
+          this.eelMask.beginFill(0xffffff, 1.0);
+          this.eelMask.drawRect(-mw * 0.5, -mh, mw, mh + 6 * viewportScale);
+          this.eelMask.endFill();
+        }
+      } else {
+        this.container.position.set(this.x, this.y - (this.hopHeight || 0));
+        this.rope.scale.set(
+          safeVisualFacing * flipX * eatPop * moteLift * hoverLift * sBase * normScale,
+          flipY * eatPop * moteLift * hoverLift * breathe * sBase * normScale
+        );
+        const spinWiggle = this.spinTimer > 0 ? Math.sin(this.spinTimer * 26) * 0.24 : 0;
+        const hopTilt = this.hopProgress > 0 ? Math.sin(this.hopProgress * Math.PI) * -0.14 * this.visualFacing : 0;
+        this.rope.rotation = this.pitch * this.visualFacing * 0.68 + spinWiggle + clawWiggle + hopTilt;
+      }
 
       // S-wave spine deformation using incremental phase integration (prevents high-time jitter)
       const targetSpeed = Math.min(2.0, Math.max(0.55, Math.hypot(this.vx, this.vy) / 68));
@@ -567,16 +666,18 @@
       this.swimPhase = (this.swimPhase + dt * wagFreq) % (Math.PI * 2000);
       this.rope.autoUpdate = !skipSpineUpdate;
       if (!skipSpineUpdate) {
-        const speedAmpMul = 0.78 + 0.22 * Math.min(1.6, this.smoothSpeed);
-        const maxAmp = texH * (this.hungry ? 0.032 : 0.058) * speedAmpMul * ampMul;
-        const halfW = texW * 0.5;
-        const segs = this.points.length;
-        for (let i = 0; i < segs; i++) {
-          const u = i / (segs - 1); // 0 = tail, 1 = head
-          const flexibility = this.flexWeights[i];
-          const wave = Math.sin(this.swimPhase - (1 - u) * 2.8);
-          this.points[i].x = u * texW - halfW;
-          this.points[i].y = wave * maxAmp * flexibility;
+        if (!this.isGardenEel) {
+          const speedAmpMul = 0.78 + 0.22 * Math.min(1.6, this.smoothSpeed);
+          const maxAmp = texH * (this.hungry ? 0.032 : 0.058) * speedAmpMul * ampMul;
+          const halfW = texW * 0.5;
+          const segs = this.points.length;
+          for (let i = 0; i < segs; i++) {
+            const u = i / (segs - 1); // 0 = tail, 1 = head
+            const flexibility = this.flexWeights[i];
+            const wave = Math.sin(this.swimPhase - (1 - u) * 2.8);
+            this.points[i].x = u * texW - halfW;
+            this.points[i].y = wave * maxAmp * flexibility;
+          }
         }
       }
 
@@ -586,20 +687,26 @@
       const isShiny = this.variant === "shiny";
       const isCrystal = this.variant === "crystal";
       const moteGlow = this.keystrokeFlash > 0;
-      this.rope.alpha = isCrystal ? 0.82 : 1.0;
-      if (isAstral) {
-        this.rope.tint = Math.sin(time * 2.8 + this.phase) > 0 ? 0xfff6d2 : 0xf2e4ff;
-      } else if (isShiny && !isCrystal) {
-        const pulse = Math.sin(time * 3.8 + this.phase);
-        this.rope.tint = pulse > 0.35 ? 0xfff8dc : (moteGlow ? 0xfff4c8 : 0xffffff);
-      } else if (isCrystal) {
-        this.rope.tint = moteGlow ? 0xf2fcff : 0xdff8ff;
-      } else {
-        this.rope.tint = moteGlow ? 0xfff2c2 : 0xffffff;
+      const isDeepWhale = mp === "deep_whale";
+      const baseAlpha = isDeepWhale ? 0.78 : (isCrystal ? 0.82 : 1.0);
+      const targetTint = isDeepWhale
+        ? (this.envTintHex || 0xd4e8f8)
+        : isAstral
+          ? (Math.sin(time * 2.8 + this.phase) > 0 ? 0xfff6d2 : 0xf2e4ff)
+          : (isShiny && !isCrystal)
+            ? (Math.sin(time * 3.8 + this.phase) > 0.35 ? 0xfff8dc : (moteGlow ? 0xfff4c8 : 0xffffff))
+            : isCrystal
+              ? (moteGlow ? 0xf2fcff : 0xdff8ff)
+              : (moteGlow ? 0xfff2c2 : 0xffffff);
+      this.rope.alpha = baseAlpha;
+      this.rope.tint = targetTint;
+      if (this.eelSprite) {
+        this.eelSprite.tint = targetTint;
       }
 
-      const showAura = isCrown || isShiny || isCrystal || moteGlow;
-      this.crownSprite.visible = isCrown;
+      const eelHidden = this.isGardenEel && this.eelEmerge < 0.25;
+      const showAura = !eelHidden && (isCrown || isShiny || isCrystal || moteGlow);
+      this.crownSprite.visible = isCrown && !eelHidden;
       this.auraSprite.visible = showAura;
       if (showAura) {
         const desiredTex = isAstral
@@ -611,19 +718,32 @@
         const auraSize = this.baseWidth * sBase * ((isAstral ? 1.52 : (isCrown || isShiny || isCrystal ? 1.28 : 1.12)) + Math.sin(time * 2.8 + this.phase) * 0.09);
         this.auraSprite.width = auraSize;
         this.auraSprite.height = Math.max(auraSize * 0.85, renderedHalfH * (isAstral ? 2.8 : 2.4));
-        this.auraSprite.alpha = isAstral
+        if (this.isGardenEel) {
+          this.auraSprite.position.set(0, -renderedHalfH * 1.1 * this.eelEmerge);
+        } else {
+          this.auraSprite.position.set(0, 0);
+        }
+        this.auraSprite.alpha = (isAstral
           ? 0.96
-          : (isCrown ? 0.92 : (isShiny || isCrystal ? 0.65 : Math.min(0.68, (this.keystrokeFlash / 0.42) * 0.68)));
+          : (isCrown ? 0.92 : (isShiny || isCrystal ? 0.65 : Math.min(0.68, (this.keystrokeFlash / 0.42) * 0.68)))) * (isDeepWhale ? 0.72 : 1.0);
       }
-      if (isCrown) {
+      if (isCrown && !eelHidden) {
         const crownKey = (this.qualityRevealed && this.quality) ? this.quality : "normal";
         const desiredCrown = sharedOverlays.getCrownTexture(crownKey);
         if (this.crownSprite.texture !== desiredCrown) this.crownSprite.texture = desiredCrown;
-        this.crownSprite.position.set(
-          this.visualFacing * 10 * sBase,
-          -renderedHalfH * 0.92 + Math.sin(time * 3.1 + this.phase) * 2
-        );
-        const crownTargetH = (isAstral ? 28 : 24) * viewportScale * Math.min(1.32, 0.92 + qualityScale * 0.24);
+        if (this.isGardenEel) {
+          this.crownSprite.position.set(
+            Math.sin(time * 1.65 + this.phase) * 4 * viewportScale * this.eelEmerge,
+            -targetLogicalH * viewportScale * this.eelEmerge - 2 * viewportScale
+          );
+        } else {
+          const crownOffsetX = mp === "shrimp_hop" || mp === "crab_walk" ? 2 : 10;
+          this.crownSprite.position.set(
+            this.visualFacing * crownOffsetX * viewportScale,
+            -renderedHalfH * 0.92 + Math.sin(time * 3.1 + this.phase) * 2
+          );
+        }
+        const crownTargetH = (isAstral ? 28 : 24) * viewportScale * Math.min(1.32, 0.92 + qualityScale * 0.24) * (mp === "shrimp_hop" || mp === "crab_walk" ? 0.72 : 1.0);
         const cScale = crownTargetH / Math.max(16, desiredCrown.height || 36);
         this.crownSprite.scale.set(cScale);
       }

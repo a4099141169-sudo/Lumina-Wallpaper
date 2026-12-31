@@ -7,8 +7,29 @@ import random
 from typing import Any
 
 
+BENTHIC_EXPAND_COSTS: tuple[int, ...] = (15000, 45000, 120000)
+PELAGIC_SHOW_EXPAND_COST: dict[str, int] = {"shells": 500000, "star_pearls": 35}
+
+
 class EconomyManager:
     """Manages Shells, Star Pearls, Abyssal Essence, inventory, daily & weekly orders."""
+
+    @staticmethod
+    def get_benthic_slot_expand_cost(current_slots: int) -> dict[str, int] | None:
+        """Return Shell cost to expand benthic slots by +1 (3->4->5->6), or None if maxed."""
+        idx = int(current_slots) - 3
+        if idx < 0:
+            idx = 0
+        if idx >= len(BENTHIC_EXPAND_COSTS):
+            return None
+        return {"shells": BENTHIC_EXPAND_COSTS[idx], "star_pearls": 0}
+
+    @staticmethod
+    def get_pelagic_show_slot_expand_cost(current_slots: int) -> dict[str, int] | None:
+        """Return Shells + Star Pearls cost to expand pelagic show slots (1->2), or None if maxed."""
+        if int(current_slots) >= 2:
+            return None
+        return dict(PELAGIC_SHOW_EXPAND_COST)
 
     def __init__(self, fish_by_id: dict[str, dict[str, Any]]) -> None:
         self.fish_by_id = fish_by_id

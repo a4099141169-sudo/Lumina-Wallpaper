@@ -252,3 +252,107 @@ def test_build_release_excludes_sensitive_files_and_validates_sha256(tmp_path: P
         assert not any(".env" in n for n in names)
         assert not any("tests/" in n for n in names)
         assert not any("__pycache__" in n for n in names)
+
+
+def test_v511_silent_updater_temp_trampoline_and_guaranteed_exit(tmp_path: Path) -> None:
+    import inspect
+    from unittest.mock import patch
+    import core.updater as upd
+
+    src = inspect.getsource(upd.launch_updater_trampoline)
+    assert "CREATE_NO_WINDOW" in src
+    assert "DETACHED_PROCESS" not in src
+    assert "STARTF_USESHOWWINDOW" in src
+    assert "updater_trampoline_run.bat" in src
+
+    bat = (BASE_DIR / "tools" / "updater_trampoline.bat").read_text(encoding="utf-8")
+    assert 'findstr /C:",\\"%WAIT_PID%\\","' in bat
+    assert "taskkill /PID %WAIT_PID% /T /F" in bat
+    assert "taskkill /IM LuminaWallpaperTank.exe /T /F" in bat
+    assert 'if /I not "%RELAUNCH_MODE%"=="no_relaunch"' in bat
+    assert "/R:2 /W:1" in bat
+    assert 'start "" /D "%TARGET_DIR%"' in bat
+    for guarded in ("save.json", "config.json", "*.bak", "*.tmp", ".env"):
+        assert guarded in bat
+
+    bridge_src = (BASE_DIR / "core" / "bridge_api.py").read_text(encoding="utf-8")
+    assert "def _finish_and_exit()" in bridge_src
+    assert "os._exit(0)" in bridge_src
+
+    # Verify launch_updater_trampoline prefers staged payload bat and copies outside base_dir
+    base_dir = tmp_path / "app"
+    stage_root = tmp_path / "stage"
+    payload = stage_root / "payload"
+    (base_dir / "tools").mkdir(parents=True)
+    (payload / "tools").mkdir(parents=True)
+    (base_dir / "tools" / "updater_trampoline.bat").write_text("@echo old\n", encoding="utf-8")
+    (payload / "tools" / "updater_trampoline.bat").write_text("@echo new_staged\n", encoding="utf-8")
+
+    captured: dict = {}
+
+    def _fake_popen(args, **kwargs):
+        captured["args"] = args
+        captured["kwargs"] = kwargs
+        return object()
+
+    with patch.object(upd.subprocess, "Popen", side_effect=_fake_popen):
+        ok = upd.launch_updater_trampoline(base_dir, payload, pid=12345, no_relaunch=True)
+    assert ok is True
+    ran_bat = Path(captured["args"][2])
+    assert ran_bat == stage_root / "updater_trampoline_run.bat"
+    assert ran_bat.read_text(encoding="utf-8") == "@echo new_staged\n"
+    assert Path(captured["kwargs"]["cwd"]) == stage_root
+    if os.name == "nt":
+        flags = captured["kwargs"]["creationflags"]
+        assert flags & subprocess.CREATE_NO_WINDOW
+        assert not (flags & getattr(subprocess, "DETACHED_PROCESS", 0x00000008))
+
+
+def test_v511_trampoline_handles_real_live_pid_and_updates(tmp_path: Path) -> None:
+    if os.name != "nt":
+        return
+
+    import sys
+
+    target = tmp_path / "installed_app"
+    payload = tmp_path / "payload"
+    backup_dir = tmp_path / "backups"
+    log_file = tmp_path / "logs" / "updater.log"
+    target.mkdir()
+    payload.mkdir()
+
+    orig_save = '{"schema_version": 17, "shells": 12345}'
+    (target / "save.json").write_text(orig_save, encoding="utf-8")
+    (target / "version.txt").write_text("5.0.1\n", encoding="utf-8")
+    (payload / "version.txt").write_text("5.1.1\n", encoding="utf-8")
+
+    # Spawn a real live sleeping subprocess to simulate a hung old exe PID
+    dummy = subprocess.Popen(
+        [sys.executable, "-c", "import time; time.sleep(60)"],
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+    try:
+        env = dict(os.environ)
+        env["LUMINA_BACKUP_DIR"] = str(backup_dir)
+        env["LUMINA_UPDATE_LOG"] = str(log_file)
+        bat = BASE_DIR / "tools" / "updater_trampoline.bat"
+        proc = subprocess.run(
+            ["cmd.exe", "/c", str(bat), str(payload), str(target), str(dummy.pid), "no_relaunch"],
+            env=env,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert proc.returncode == 0, f"trampoline failed: {proc.stdout}\n{proc.stderr}"
+        assert dummy.poll() is not None, "Expected trampoline to terminate stuck PID"
+        assert (target / "version.txt").read_text(encoding="utf-8").strip() == "5.1.1"
+        assert (target / "save.json").read_text(encoding="utf-8") == orig_save
+        assert log_file.is_file()
+        log_text = log_file.read_text(encoding="utf-8", errors="ignore")
+        assert "forcing termination" in log_text
+        assert "Update complete - no_relaunch mode." in log_text
+    finally:
+        if dummy.poll() is None:
+            dummy.kill()
+            dummy.wait(timeout=5)

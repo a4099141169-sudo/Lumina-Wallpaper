@@ -401,24 +401,43 @@ def launch_updater_trampoline(
     pid: int | None = None,
     no_relaunch: bool = False,
 ) -> bool:
-    """Spawn tools/updater_trampoline.bat detached so it can safely replace app files."""
-    bat_path = Path(base_dir) / "tools" / "updater_trampoline.bat"
-    if not bat_path.is_file():
+    """Spawn updater trampoline silently (CREATE_NO_WINDOW) from outside base_dir."""
+    staged_bat = Path(payload_dir) / "tools" / "updater_trampoline.bat"
+    local_bat = Path(base_dir) / "tools" / "updater_trampoline.bat"
+    src_bat = staged_bat if staged_bat.is_file() else local_bat
+    if not src_bat.is_file():
         return False
+
+    run_dir = Path(payload_dir).resolve().parent
+    run_dir.mkdir(parents=True, exist_ok=True)
+    temp_bat = run_dir / "updater_trampoline_run.bat"
+    try:
+        shutil.copy2(src_bat, temp_bat)
+    except Exception:
+        temp_bat = src_bat
+
     wait_pid = str(int(pid if pid is not None else os.getpid()))
     relaunch_flag = "no_relaunch" if no_relaunch else "relaunch"
-    args = ["cmd.exe", "/c", str(bat_path), str(payload_dir), str(base_dir), wait_pid, relaunch_flag]
+    args = ["cmd.exe", "/c", str(temp_bat), str(payload_dir), str(base_dir), wait_pid, relaunch_flag]
     creationflags = 0
+    startupinfo = None
     if os.name == "nt":
-        creationflags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+        creationflags = (
+            getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        )
+        startupinfo = subprocess.STARTUPINFO()
+        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startupinfo.wShowWindow = 0  # SW_HIDE
     try:
         subprocess.Popen(
             args,
-            cwd=str(base_dir),
+            cwd=str(run_dir),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             creationflags=creationflags,
+            startupinfo=startupinfo,
             close_fds=True,
         )
         return True

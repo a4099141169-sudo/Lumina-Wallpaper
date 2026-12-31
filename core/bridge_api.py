@@ -1274,9 +1274,21 @@ class BridgeApi:
         )
         if not launched:
             return {"ok": False, "reason": "launch_failed", "message": "無法啟動更新腳本"}
-        timer = threading.Timer(0.6, self._c.shutdown)
-        timer.daemon = True
-        timer.start()
+
+        def _finish_and_exit() -> None:
+            time.sleep(0.5)
+            try:
+                self._c.shutdown()
+            except Exception:
+                pass
+            time.sleep(0.3)
+            os._exit(0)
+
+        threading.Thread(
+            target=_finish_and_exit,
+            name="LuminaUpdateExit",
+            daemon=True,
+        ).start()
         return {
             "ok": True,
             "remote_version": info.get("remote_version"),

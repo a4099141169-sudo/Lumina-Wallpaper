@@ -239,3 +239,10 @@
   - 新增 **Mstar 式拚升階工坊**（絕不碎魚、失敗累積祝福值滿 100% 必過）。
   - 新增 **備用水池（30 → 500 格）**，修復重複監聽導致的「找不到該條魚」問題，支援單條與批次移入、防連點鎖定、珍珠泡泡球拋物線飛入與水花過渡動畫。
   - 商店精簡僅保留 T1–T6 主線魚種，15 大主題分館轉入融合實驗室（支援按等級門檻與配方過濾）。
+
+## v5.1.1（自動更新靜默無黑窗、DLL 鎖檔與無限視窗徹底修復｜`schema_version = 17`）
+- **徹底消除黑窗與無限彈窗迴圈**：[updater.py](core/updater.py) 改以 `CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP` + `STARTF_USESHOWWINDOW(SW_HIDE)` 啟動更新跳板（取代會於 Windows 11 彈出終端機視窗的 `DETACHED_PROCESS`），並自動優先複製暫存 `payload/tools/updater_trampoline.bat` 至暫存目錄執行，完全不鎖定遊戲資料夾。
+- **解決 `_internal\libffi-8.dll` / `libssl-3.dll` 錯誤 32 鎖檔**：
+  - [bridge_api.py](core/bridge_api.py) `apply_update()` 在完成原子存檔與 `shutdown()` 後強制執行 `os._exit(0)`，保證舊 `.exe` 行程確實結束並釋放所有 DLL。
+  - [updater_trampoline.bat](tools/updater_trampoline.bat) 改採精確 CSV PID 檢查（`findstr /C:",\"%WAIT_PID%\","`），逾時自動 `taskkill /PID ... /T /F` 並清理殘留 `LuminaWallpaperTank.exe`，`robocopy` 重試降為 `/R:2 /W:1` 避免卡死數分鐘。
+- **更新日誌與正確工作目錄重啟**：全程寫入 `%APPDATA%\LuminaWallpaperTank\updater.log`，重啟改採 `start "" /D "%TARGET_DIR%"` 並於完成後清理暫存 payload。

@@ -1,7 +1,7 @@
 {
   "pack_id": "v02_coral_t2",
   "pack_name": "T2 珊瑚礁進階系（v0.2 新增 20 種）",
-  "schema_version": 2,
+  "schema_version": 17,
   "fish": [
     {
       "id": "t2_clownfish_apricot",
@@ -10,11 +10,27 @@
       "unlock_level": 11,
       "body_template": "clown_round",
       "scale": 1.08,
-      "palette": { "primary": "#FF9852", "secondary": "#FFF6EA", "fin": "#FFC284", "line": "#6C321E", "highlight": "#FFF8EE", "glow": "#FFD098" },
-      "cost": { "shells": 1800 },
+      "palette": {
+        "primary": "#FF9852",
+        "secondary": "#FFF6EA",
+        "fin": "#FFC284",
+        "line": "#6C321E",
+        "highlight": "#FFF8EE",
+        "glow": "#FFD098"
+      },
+      "cost": {
+        "shells": 12000
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
-      "drop": { "item_id": "pearl_amber_anemone", "item_name": "琥珀海葵珠", "base_cooldown_sec": 7200, "base_value_shells": 580, "exp_reward": 42, "crown_pearl_chance": 0.14 },
+      "drop": {
+        "item_id": "pearl_amber_anemone",
+        "item_name": "琥珀海葵珠",
+        "base_cooldown_sec": 7200,
+        "base_value_shells": 580,
+        "exp_reward": 42,
+        "crown_pearl_chance": 0.14
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_clownfish_apricot.png"
     },
@@ -25,11 +41,27 @@
       "unlock_level": 12,
       "body_template": "clown_round",
       "scale": 1.08,
-      "palette": { "primary": "#4A567C", "secondary": "#FFF3E6", "fin": "#8896BE", "line": "#28324E", "highlight": "#FFF8F0", "glow": "#9EB4EC" },
-      "cost": { "shells": 2100 },
+      "palette": {
+        "primary": "#4A567C",
+        "secondary": "#FFF3E6",
+        "fin": "#8896BE",
+        "line": "#28324E",
+        "highlight": "#FFF8F0",
+        "glow": "#9EB4EC"
+      },
+      "cost": {
+        "shells": 13000
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
-      "drop": { "item_id": "pearl_midnight", "item_name": "星夜海葵珠", "base_cooldown_sec": 7400, "base_value_shells": 640, "exp_reward": 45, "crown_pearl_chance": 0.14 },
+      "drop": {
+        "item_id": "pearl_midnight",
+        "item_name": "星夜海葵珠",
+        "base_cooldown_sec": 7400,
+        "base_value_shells": 640,
+        "exp_reward": 45,
+        "crown_pearl_chance": 0.14
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_clownfish_midnight.png"
     },
@@ -40,11 +72,27 @@
       "unlock_level": 13,
       "body_template": "clown_round",
       "scale": 1.1,
-      "palette": { "primary": "#F28496", "secondary": "#FFF4F2", "fin": "#FFC6D0", "line": "#6E2E3E", "highlight": "#FFF8F9", "glow": "#FFBCCE" },
-      "cost": { "shells": 2500 },
+      "palette": {
+        "primary": "#F28496",
+        "secondary": "#FFF4F2",
+        "fin": "#FFC6D0",
+        "line": "#6E2E3E",
+        "highlight": "#FFF8F9",
+        "glow": "#FFBCCE"
+      },
+      "cost": {
+        "shells": 14000
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
-      "drop": { "item_id": "coral_heart_mini", "item_name": "珊瑚心", "base_cooldown_sec": 7600, "base_value_shells": 710, "exp_reward": 48, "crown_pearl_chance": 0.15 },
+      "drop": {
+        "item_id": "coral_heart_mini",
+        "item_name": "珊瑚心",
+        "base_cooldown_sec": 7600,
+        "base_value_shells": 710,
+        "exp_reward": 48,
+        "crown_pearl_chance": 0.15
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_clownfish_rose.png"
     },
@@ -55,11 +103,27 @@
       "unlock_level": 14,
       "body_template": "clown_round",
       "scale": 1.1,
-      "palette": { "primary": "#F8F2EC", "secondary": "#F29D62", "fin": "#FFE8CC", "line": "#6C4228", "highlight": "#FFFFFF", "glow": "#FFECC4" },
-      "cost": { "shells": 2900 },
+      "palette": {
+        "primary": "#F8F2EC",
+        "secondary": "#F29D62",
+        "fin": "#FFE8CC",
+        "line": "#6C4228",
+        "highlight": "#FFFFFF",
+        "glow": "#FFECC4"
+      },
+      "cost": {
+        "shells": 16000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 14,
-      "drop": { "item_id": "pearl_platinum", "item_name": "白金柔珠", "base_cooldown_sec": 7800, "base_value_shells": 790, "exp_reward": 52, "crown_pearl_chance": 0.15 },
+      "drop": {
+        "item_id": "pearl_platinum",
+        "item_name": "白金柔珠",
+        "base_cooldown_sec": 7800,
+        "base_value_shells": 790,
+        "exp_reward": 52,
+        "crown_pearl_chance": 0.15
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_clownfish_snow.png"
     },
@@ -70,11 +134,27 @@
       "unlock_level": 15,
       "body_template": "clown_round",
       "scale": 1.1,
-      "palette": { "primary": "#56B6CC", "secondary": "#FFF4EA", "fin": "#9CE8F0", "line": "#224E5E", "highlight": "#F2FCFF", "glow": "#8CF2F5" },
-      "cost": { "shells": 3300 },
+      "palette": {
+        "primary": "#56B6CC",
+        "secondary": "#FFF4EA",
+        "fin": "#9CE8F0",
+        "line": "#224E5E",
+        "highlight": "#F2FCFF",
+        "glow": "#8CF2F5"
+      },
+      "cost": {
+        "shells": 17000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "pearl_lagoon_glow", "item_name": "潟湖微光珠", "base_cooldown_sec": 8000, "base_value_shells": 860, "exp_reward": 55, "crown_pearl_chance": 0.16 },
+      "drop": {
+        "item_id": "pearl_lagoon_glow",
+        "item_name": "潟湖微光珠",
+        "base_cooldown_sec": 8000,
+        "base_value_shells": 860,
+        "exp_reward": 55,
+        "crown_pearl_chance": 0.16
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_clownfish_lagoon.png"
     },
@@ -85,11 +165,27 @@
       "unlock_level": 13,
       "body_template": "butterfly_tall",
       "scale": 1.12,
-      "palette": { "primary": "#FAD85E", "secondary": "#FFF8E6", "fin": "#FFE892", "line": "#6A4E1E", "highlight": "#FFFFF2", "glow": "#FFEA9C" },
-      "cost": { "shells": 2600 },
+      "palette": {
+        "primary": "#FAD85E",
+        "secondary": "#FFF8E6",
+        "fin": "#FFE892",
+        "line": "#6A4E1E",
+        "highlight": "#FFFFF2",
+        "glow": "#FFEA9C"
+      },
+      "cost": {
+        "shells": 15000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 14,
-      "drop": { "item_id": "silk_moon_shell", "item_name": "絲綢月光貝", "base_cooldown_sec": 7800, "base_value_shells": 740, "exp_reward": 50, "crown_pearl_chance": 0.15 },
+      "drop": {
+        "item_id": "silk_moon_shell",
+        "item_name": "絲綢月光貝",
+        "base_cooldown_sec": 7800,
+        "base_value_shells": 740,
+        "exp_reward": 50,
+        "crown_pearl_chance": 0.15
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_butterfly_sunray.png"
     },
@@ -100,11 +196,27 @@
       "unlock_level": 15,
       "body_template": "butterfly_tall",
       "scale": 1.14,
-      "palette": { "primary": "#FFF4E4", "secondary": "#DC8646", "fin": "#F6C48E", "line": "#663A1E", "highlight": "#FFFDF8", "glow": "#F6C892" },
-      "cost": { "shells": 3400 },
+      "palette": {
+        "primary": "#FFF4E4",
+        "secondary": "#DC8646",
+        "fin": "#F6C48E",
+        "line": "#663A1E",
+        "highlight": "#FFFDF8",
+        "glow": "#F6C892"
+      },
+      "cost": {
+        "shells": 19000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "shell_copper_fan", "item_name": "銅紋扇貝", "base_cooldown_sec": 8200, "base_value_shells": 900, "exp_reward": 58, "crown_pearl_chance": 0.16 },
+      "drop": {
+        "item_id": "shell_copper_fan",
+        "item_name": "銅紋扇貝",
+        "base_cooldown_sec": 8200,
+        "base_value_shells": 900,
+        "exp_reward": 58,
+        "crown_pearl_chance": 0.16
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_butterfly_copper.png"
     },
@@ -115,11 +227,27 @@
       "unlock_level": 16,
       "body_template": "butterfly_tall",
       "scale": 1.14,
-      "palette": { "primary": "#DCECF8", "secondary": "#6AA4D8", "fin": "#F4F8FF", "line": "#2E4E6E", "highlight": "#FFFFFF", "glow": "#B8E4FF" },
-      "cost": { "shells": 3900 },
+      "palette": {
+        "primary": "#DCECF8",
+        "secondary": "#6AA4D8",
+        "fin": "#F4F8FF",
+        "line": "#2E4E6E",
+        "highlight": "#FFFFFF",
+        "glow": "#B8E4FF"
+      },
+      "cost": {
+        "shells": 20000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "silk_moon_dew", "item_name": "月紗珠", "base_cooldown_sec": 8400, "base_value_shells": 980, "exp_reward": 62, "crown_pearl_chance": 0.17 },
+      "drop": {
+        "item_id": "silk_moon_dew",
+        "item_name": "月紗珠",
+        "base_cooldown_sec": 8400,
+        "base_value_shells": 980,
+        "exp_reward": 62,
+        "crown_pearl_chance": 0.17
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_butterfly_moon.png"
     },
@@ -130,11 +258,27 @@
       "unlock_level": 17,
       "body_template": "butterfly_tall",
       "scale": 1.15,
-      "palette": { "primary": "#FFF6DC", "secondary": "#E8B656", "fin": "#FFE694", "line": "#5E4624", "highlight": "#FFFFFF", "glow": "#FFEAA2" },
-      "cost": { "shells": 4400 },
+      "palette": {
+        "primary": "#FFF6DC",
+        "secondary": "#E8B656",
+        "fin": "#FFE694",
+        "line": "#5E4624",
+        "highlight": "#FFFFFF",
+        "glow": "#FFEAA2"
+      },
+      "cost": {
+        "shells": 23000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "thread_gold_coral", "item_name": "金絲貝羽", "base_cooldown_sec": 8600, "base_value_shells": 1080, "exp_reward": 66, "crown_pearl_chance": 0.17 },
+      "drop": {
+        "item_id": "thread_gold_coral",
+        "item_name": "金絲貝羽",
+        "base_cooldown_sec": 8600,
+        "base_value_shells": 1080,
+        "exp_reward": 66,
+        "crown_pearl_chance": 0.17
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_butterfly_reef.png"
     },
@@ -145,11 +289,27 @@
       "unlock_level": 18,
       "body_template": "butterfly_tall",
       "scale": 1.16,
-      "palette": { "primary": "#5E8CE0", "secondary": "#B6DCFF", "fin": "#F2F6FF", "line": "#243A68", "highlight": "#ECF6FF", "glow": "#90D0FF" },
-      "cost": { "shells": 4900 },
+      "palette": {
+        "primary": "#5E8CE0",
+        "secondary": "#B6DCFF",
+        "fin": "#F2F6FF",
+        "line": "#243A68",
+        "highlight": "#ECF6FF",
+        "glow": "#90D0FF"
+      },
+      "cost": {
+        "shells": 25000
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "cobalt_shell", "item_name": "旗羽蝶貝", "base_cooldown_sec": 8800, "base_value_shells": 1160, "exp_reward": 70, "crown_pearl_chance": 0.18 },
+      "drop": {
+        "item_id": "cobalt_shell",
+        "item_name": "旗羽蝶貝",
+        "base_cooldown_sec": 8800,
+        "base_value_shells": 1160,
+        "exp_reward": 70,
+        "crown_pearl_chance": 0.18
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_butterfly_banner.png"
     },
@@ -160,11 +320,27 @@
       "unlock_level": 16,
       "body_template": "angel_ribbon",
       "scale": 1.18,
-      "palette": { "primary": "#3E6FB0", "secondary": "#F2C654", "fin": "#72A8E8", "line": "#1E3456", "highlight": "#E8F4FF", "glow": "#FFD878" },
-      "cost": { "shells": 4200 },
+      "palette": {
+        "primary": "#3E6FB0",
+        "secondary": "#F2C654",
+        "fin": "#72A8E8",
+        "line": "#1E3456",
+        "highlight": "#E8F4FF",
+        "glow": "#FFD878"
+      },
+      "cost": {
+        "shells": 22000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "crown_scale_blue", "item_name": "皇室藍鱗", "base_cooldown_sec": 8600, "base_value_shells": 1060, "exp_reward": 65, "crown_pearl_chance": 0.17 },
+      "drop": {
+        "item_id": "crown_scale_blue",
+        "item_name": "皇室藍鱗",
+        "base_cooldown_sec": 8600,
+        "base_value_shells": 1060,
+        "exp_reward": 65,
+        "crown_pearl_chance": 0.17
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_angelfish_royal.png"
     },
@@ -175,11 +351,27 @@
       "unlock_level": 18,
       "body_template": "angel_ribbon",
       "scale": 1.2,
-      "palette": { "primary": "#4EB2C8", "secondary": "#F6C84C", "fin": "#9CE8F0", "line": "#1E4C5C", "highlight": "#EBFBFF", "glow": "#8CF2F5" },
-      "cost": { "shells": 5100 },
+      "palette": {
+        "primary": "#4EB2C8",
+        "secondary": "#F6C84C",
+        "fin": "#9CE8F0",
+        "line": "#1E4C5C",
+        "highlight": "#EBFBFF",
+        "glow": "#8CF2F5"
+      },
+      "cost": {
+        "shells": 27000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "crown_pearl_aqua", "item_name": "碧璽王珠", "base_cooldown_sec": 9000, "base_value_shells": 1220, "exp_reward": 72, "crown_pearl_chance": 0.18 },
+      "drop": {
+        "item_id": "crown_pearl_aqua",
+        "item_name": "碧璽王珠",
+        "base_cooldown_sec": 9000,
+        "base_value_shells": 1220,
+        "exp_reward": 72,
+        "crown_pearl_chance": 0.18
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_angelfish_queen.png"
     },
@@ -190,11 +382,27 @@
       "unlock_level": 19,
       "body_template": "angel_ribbon",
       "scale": 1.18,
-      "palette": { "primary": "#F06E4C", "secondary": "#5C4878", "fin": "#FFB07A", "line": "#5E2622", "highlight": "#FFE8DC", "glow": "#FFA478" },
-      "cost": { "shells": 5600 },
+      "palette": {
+        "primary": "#F06E4C",
+        "secondary": "#5C4878",
+        "fin": "#FFB07A",
+        "line": "#5E2622",
+        "highlight": "#FFE8DC",
+        "glow": "#FFA478"
+      },
+      "cost": {
+        "shells": 29000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "feather_flame", "item_name": "焰光羽珠", "base_cooldown_sec": 9200, "base_value_shells": 1320, "exp_reward": 76, "crown_pearl_chance": 0.18 },
+      "drop": {
+        "item_id": "feather_flame",
+        "item_name": "焰光羽珠",
+        "base_cooldown_sec": 9200,
+        "base_value_shells": 1320,
+        "exp_reward": 76,
+        "crown_pearl_chance": 0.18
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_angelfish_flame.png"
     },
@@ -205,11 +413,27 @@
       "unlock_level": 21,
       "body_template": "angel_ribbon",
       "scale": 1.2,
-      "palette": { "primary": "#9C84CC", "secondary": "#E8D2F8", "fin": "#D4C2F8", "line": "#443266", "highlight": "#FFFFFF", "glow": "#E2D6FF" },
-      "cost": { "shells": 6400 },
+      "palette": {
+        "primary": "#9C84CC",
+        "secondary": "#E8D2F8",
+        "fin": "#D4C2F8",
+        "line": "#443266",
+        "highlight": "#FFFFFF",
+        "glow": "#E2D6FF"
+      },
+      "cost": {
+        "shells": 36000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 16,
-      "drop": { "item_id": "veil_pearl", "item_name": "薄紗銀珠", "base_cooldown_sec": 9400, "base_value_shells": 1460, "exp_reward": 82, "crown_pearl_chance": 0.19 },
+      "drop": {
+        "item_id": "veil_pearl",
+        "item_name": "薄紗銀珠",
+        "base_cooldown_sec": 9400,
+        "base_value_shells": 1460,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.19
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_angelfish_twilight.png"
     },
@@ -220,11 +444,27 @@
       "unlock_level": 22,
       "body_template": "angel_ribbon",
       "scale": 1.22,
-      "palette": { "primary": "#F69EC4", "secondary": "#6E8EC2", "fin": "#FFD4E8", "line": "#4E3258", "highlight": "#FFF8FA", "glow": "#FFC6E2" },
-      "cost": { "shells": 7200 },
+      "palette": {
+        "primary": "#F69EC4",
+        "secondary": "#6E8EC2",
+        "fin": "#FFD4E8",
+        "line": "#4E3258",
+        "highlight": "#FFF8FA",
+        "glow": "#FFC6E2"
+      },
+      "cost": {
+        "shells": 39000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 16,
-      "drop": { "item_id": "spiral_ribbon_bead", "item_name": "螺旋緞珠", "base_cooldown_sec": 9600, "base_value_shells": 1600, "exp_reward": 88, "crown_pearl_chance": 0.2 },
+      "drop": {
+        "item_id": "spiral_ribbon_bead",
+        "item_name": "螺旋緞珠",
+        "base_cooldown_sec": 9600,
+        "base_value_shells": 1600,
+        "exp_reward": 88,
+        "crown_pearl_chance": 0.2
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_angelfish_spiral.png"
     },
@@ -235,11 +475,27 @@
       "unlock_level": 19,
       "body_template": "puffer_chubby",
       "scale": 1.12,
-      "palette": { "primary": "#F6D458", "secondary": "#C48A3E", "fin": "#FFF0C8", "line": "#5A3C22", "highlight": "#FFF9EC", "glow": "#FFE6A8" },
-      "cost": { "shells": 5800 },
+      "palette": {
+        "primary": "#F6D458",
+        "secondary": "#C48A3E",
+        "fin": "#FFF0C8",
+        "line": "#5A3C22",
+        "highlight": "#FFF9EC",
+        "glow": "#FFE6A8"
+      },
+      "cost": {
+        "shells": 31000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "puff_bubble_orb", "item_name": "蜂蜜膨膨珠", "base_cooldown_sec": 9200, "base_value_shells": 1360, "exp_reward": 78, "crown_pearl_chance": 0.18 },
+      "drop": {
+        "item_id": "puff_bubble_orb",
+        "item_name": "蜂蜜膨膨珠",
+        "base_cooldown_sec": 9200,
+        "base_value_shells": 1360,
+        "exp_reward": 78,
+        "crown_pearl_chance": 0.18
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_puffer_honey.png"
     },
@@ -250,11 +506,27 @@
       "unlock_level": 20,
       "body_template": "puffer_chubby",
       "scale": 1.12,
-      "palette": { "primary": "#7CDCC8", "secondary": "#E8FFF6", "fin": "#A8F2E4", "line": "#245E58", "highlight": "#F4FFFC", "glow": "#9CF8EC" },
-      "cost": { "shells": 6300 },
+      "palette": {
+        "primary": "#7CDCC8",
+        "secondary": "#E8FFF6",
+        "fin": "#A8F2E4",
+        "line": "#245E58",
+        "highlight": "#F4FFFC",
+        "glow": "#9CF8EC"
+      },
+      "cost": {
+        "shells": 33000
+      },
       "growth_food_needed": 8,
       "crown_drops_needed": 15,
-      "drop": { "item_id": "mint_box_bead", "item_name": "薄荷圓珠", "base_cooldown_sec": 9400, "base_value_shells": 1440, "exp_reward": 82, "crown_pearl_chance": 0.19 },
+      "drop": {
+        "item_id": "mint_box_bead",
+        "item_name": "薄荷圓珠",
+        "base_cooldown_sec": 9400,
+        "base_value_shells": 1440,
+        "exp_reward": 82,
+        "crown_pearl_chance": 0.19
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_puffer_mint.png"
     },
@@ -265,11 +537,27 @@
       "unlock_level": 23,
       "body_template": "puffer_chubby",
       "scale": 1.14,
-      "palette": { "primary": "#F2D492", "secondary": "#8C6842", "fin": "#FFEAA2", "line": "#6C4C1E", "highlight": "#FFFFF0", "glow": "#FFEA88" },
-      "cost": { "shells": 7800 },
+      "palette": {
+        "primary": "#F2D492",
+        "secondary": "#8C6842",
+        "fin": "#FFEAA2",
+        "line": "#6C4C1E",
+        "highlight": "#FFFFF0",
+        "glow": "#FFEA88"
+      },
+      "cost": {
+        "shells": 41000
+      },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
-      "drop": { "item_id": "butter_gold_orb", "item_name": "奶金刺球", "base_cooldown_sec": 9800, "base_value_shells": 1720, "exp_reward": 92, "crown_pearl_chance": 0.2 },
+      "drop": {
+        "item_id": "butter_gold_orb",
+        "item_name": "奶金刺球",
+        "base_cooldown_sec": 9800,
+        "base_value_shells": 1720,
+        "exp_reward": 92,
+        "crown_pearl_chance": 0.2
+      },
       "synergy_tank": "tank01_reef",
       "asset_override": "assets/fish/t2_puffer_porcupine.png"
     },
@@ -280,11 +568,27 @@
       "unlock_level": 24,
       "body_template": "puffer_chubby",
       "scale": 1.16,
-      "palette": { "primary": "#4A7296", "secondary": "#F8D868", "fin": "#9EC6E4", "line": "#243C54", "highlight": "#FFF8E4", "glow": "#9CE0FF" },
-      "cost": { "shells": 8600 },
+      "palette": {
+        "primary": "#4A7296",
+        "secondary": "#F8D868",
+        "fin": "#9EC6E4",
+        "line": "#243C54",
+        "highlight": "#FFF8E4",
+        "glow": "#9CE0FF"
+      },
+      "cost": {
+        "shells": 45000
+      },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
-      "drop": { "item_id": "polka_amber_pearl", "item_name": "波點琥珀珠", "base_cooldown_sec": 10000, "base_value_shells": 1860, "exp_reward": 96, "crown_pearl_chance": 0.21 },
+      "drop": {
+        "item_id": "polka_amber_pearl",
+        "item_name": "波點琥珀珠",
+        "base_cooldown_sec": 10000,
+        "base_value_shells": 1860,
+        "exp_reward": 96,
+        "crown_pearl_chance": 0.21
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_triggerfish_lagoon.png"
     },
@@ -295,11 +599,27 @@
       "unlock_level": 25,
       "body_template": "puffer_chubby",
       "scale": 1.18,
-      "palette": { "primary": "#ECE6D8", "secondary": "#4E8EC4", "fin": "#F8C868", "line": "#36465C", "highlight": "#FFFFFF", "glow": "#9CE0F8" },
-      "cost": { "shells": 9800 },
+      "palette": {
+        "primary": "#ECE6D8",
+        "secondary": "#4E8EC4",
+        "fin": "#F8C868",
+        "line": "#36465C",
+        "highlight": "#FFFFFF",
+        "glow": "#9CE0F8"
+      },
+      "cost": {
+        "shells": 48000
+      },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
-      "drop": { "item_id": "picasso_prism_bead", "item_name": "彩繪棱珠", "base_cooldown_sec": 10200, "base_value_shells": 2100, "exp_reward": 104, "crown_pearl_chance": 0.22 },
+      "drop": {
+        "item_id": "picasso_prism_bead",
+        "item_name": "彩繪棱珠",
+        "base_cooldown_sec": 10200,
+        "base_value_shells": 2100,
+        "exp_reward": 104,
+        "crown_pearl_chance": 0.22
+      },
       "synergy_tank": "tank02_abyss",
       "asset_override": "assets/fish/t2_triggerfish_picasso.png"
     }

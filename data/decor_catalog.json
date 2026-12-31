@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 17,
   "decor": [
     {
       "id": "dec_sand_dune",
@@ -30,7 +30,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 1,
       "cost": {
-        "shells": 100
+        "shells": 1000
       },
       "beauty_score": 15,
       "default_owned": true,
@@ -51,7 +51,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 1,
       "cost": {
-        "shells": 90
+        "shells": 900
       },
       "beauty_score": 12,
       "default_owned": true,
@@ -72,7 +72,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 2,
       "cost": {
-        "shells": 140
+        "shells": 1400
       },
       "beauty_score": 14,
       "default_owned": false,
@@ -93,7 +93,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 3,
       "cost": {
-        "shells": 220
+        "shells": 2200
       },
       "beauty_score": 18,
       "default_owned": false,
@@ -114,7 +114,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 4,
       "cost": {
-        "shells": 280
+        "shells": 2800
       },
       "beauty_score": 20,
       "default_owned": false,
@@ -135,7 +135,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 5,
       "cost": {
-        "shells": 360
+        "shells": 3600
       },
       "beauty_score": 24,
       "default_owned": false,
@@ -156,7 +156,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 6,
       "cost": {
-        "shells": 480
+        "shells": 4800
       },
       "beauty_score": 28,
       "default_owned": false,
@@ -177,7 +177,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 8,
       "cost": {
-        "shells": 680
+        "shells": 6800
       },
       "beauty_score": 34,
       "default_owned": false,
@@ -198,7 +198,7 @@
       "set_id": "reef_harmony",
       "unlock_level": 9,
       "cost": {
-        "shells": 880
+        "shells": 8800
       },
       "beauty_score": 40,
       "default_owned": false,
@@ -219,7 +219,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 12,
       "cost": {
-        "shells": 1800
+        "shells": 18000
       },
       "beauty_score": 34,
       "default_owned": false,
@@ -240,7 +240,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 13,
       "cost": {
-        "shells": 2200
+        "shells": 22000
       },
       "beauty_score": 38,
       "default_owned": false,
@@ -261,7 +261,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 14,
       "cost": {
-        "shells": 2600
+        "shells": 26000
       },
       "beauty_score": 42,
       "default_owned": false,
@@ -282,7 +282,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 15,
       "cost": {
-        "shells": 3200
+        "shells": 32000
       },
       "beauty_score": 46,
       "default_owned": false,
@@ -303,7 +303,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 16,
       "cost": {
-        "shells": 3900
+        "shells": 39000
       },
       "beauty_score": 50,
       "default_owned": false,
@@ -324,7 +324,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 17,
       "cost": {
-        "shells": 4400
+        "shells": 44000
       },
       "beauty_score": 54,
       "default_owned": false,
@@ -345,7 +345,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 19,
       "cost": {
-        "shells": 5800
+        "shells": 58000
       },
       "beauty_score": 62,
       "default_owned": false,
@@ -366,7 +366,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 21,
       "cost": {
-        "shells": 6800
+        "shells": 68000
       },
       "beauty_score": 66,
       "default_owned": false,
@@ -387,7 +387,7 @@
       "set_id": "abyss_glow",
       "unlock_level": 23,
       "cost": {
-        "shells": 8200
+        "shells": 82000
       },
       "beauty_score": 74,
       "default_owned": false,
@@ -408,7 +408,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 27,
       "cost": {
-        "shells": 11800
+        "shells": 118000
       },
       "beauty_score": 74,
       "default_owned": false,
@@ -429,7 +429,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 28,
       "cost": {
-        "shells": 13600
+        "shells": 136000
       },
       "beauty_score": 80,
       "default_owned": false,
@@ -450,7 +450,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 29,
       "cost": {
-        "shells": 15400
+        "shells": 154000
       },
       "beauty_score": 86,
       "default_owned": false,
@@ -471,7 +471,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 30,
       "cost": {
-        "shells": 17200
+        "shells": 172000
       },
       "beauty_score": 92,
       "default_owned": false,
@@ -492,7 +492,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 31,
       "cost": {
-        "shells": 19000
+        "shells": 190000
       },
       "beauty_score": 98,
       "default_owned": false,
@@ -513,7 +513,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 32,
       "cost": {
-        "shells": 20800
+        "shells": 208000
       },
       "beauty_score": 104,
       "default_owned": false,
@@ -534,7 +534,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 33,
       "cost": {
-        "shells": 22600
+        "shells": 226000
       },
       "beauty_score": 110,
       "default_owned": false,
@@ -555,7 +555,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 34,
       "cost": {
-        "shells": 24400
+        "shells": 244000
       },
       "beauty_score": 116,
       "default_owned": false,
@@ -576,7 +576,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 35,
       "cost": {
-        "shells": 26200
+        "shells": 262000
       },
       "beauty_score": 122,
       "default_owned": false,
@@ -597,7 +597,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 36,
       "cost": {
-        "shells": 28000
+        "shells": 280000
       },
       "beauty_score": 128,
       "default_owned": false,
@@ -618,7 +618,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 37,
       "cost": {
-        "shells": 29800
+        "shells": 298000
       },
       "beauty_score": 134,
       "default_owned": false,
@@ -639,7 +639,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 38,
       "cost": {
-        "shells": 31600
+        "shells": 316000
       },
       "beauty_score": 140,
       "default_owned": false,
@@ -660,7 +660,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 39,
       "cost": {
-        "shells": 33400
+        "shells": 334000
       },
       "beauty_score": 146,
       "default_owned": false,
@@ -681,7 +681,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 40,
       "cost": {
-        "shells": 35200
+        "shells": 352000
       },
       "beauty_score": 152,
       "default_owned": false,
@@ -702,7 +702,7 @@
       "set_id": "atlantis_ruins",
       "unlock_level": 41,
       "cost": {
-        "shells": 37000
+        "shells": 370000
       },
       "beauty_score": 158,
       "default_owned": false,
@@ -723,7 +723,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 48,
       "cost": {
-        "shells": 31200
+        "shells": 312000
       },
       "beauty_score": 118,
       "default_owned": false,
@@ -744,7 +744,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 50,
       "cost": {
-        "shells": 34400
+        "shells": 344000
       },
       "beauty_score": 126,
       "default_owned": false,
@@ -765,7 +765,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 52,
       "cost": {
-        "shells": 37600
+        "shells": 376000
       },
       "beauty_score": 134,
       "default_owned": false,
@@ -786,7 +786,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 54,
       "cost": {
-        "shells": 40800
+        "shells": 408000
       },
       "beauty_score": 142,
       "default_owned": false,
@@ -807,7 +807,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 56,
       "cost": {
-        "shells": 44000
+        "shells": 440000
       },
       "beauty_score": 150,
       "default_owned": false,
@@ -828,7 +828,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 58,
       "cost": {
-        "shells": 47200
+        "shells": 472000
       },
       "beauty_score": 158,
       "default_owned": false,
@@ -849,7 +849,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 60,
       "cost": {
-        "shells": 50400
+        "shells": 504000
       },
       "beauty_score": 166,
       "default_owned": false,
@@ -870,7 +870,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 62,
       "cost": {
-        "shells": 53600
+        "shells": 536000
       },
       "beauty_score": 174,
       "default_owned": false,
@@ -891,7 +891,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 64,
       "cost": {
-        "shells": 56800
+        "shells": 568000
       },
       "beauty_score": 182,
       "default_owned": false,
@@ -912,7 +912,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 66,
       "cost": {
-        "shells": 60000
+        "shells": 600000
       },
       "beauty_score": 190,
       "default_owned": false,
@@ -933,7 +933,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 68,
       "cost": {
-        "shells": 63200
+        "shells": 632000
       },
       "beauty_score": 198,
       "default_owned": false,
@@ -954,7 +954,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 70,
       "cost": {
-        "shells": 66400
+        "shells": 664000
       },
       "beauty_score": 206,
       "default_owned": false,
@@ -975,7 +975,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 72,
       "cost": {
-        "shells": 69600
+        "shells": 696000
       },
       "beauty_score": 214,
       "default_owned": false,
@@ -996,7 +996,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 74,
       "cost": {
-        "shells": 72800
+        "shells": 728000
       },
       "beauty_score": 222,
       "default_owned": false,
@@ -1017,7 +1017,7 @@
       "set_id": "sakura_garden",
       "unlock_level": 75,
       "cost": {
-        "shells": 76000
+        "shells": 760000
       },
       "beauty_score": 230,
       "default_owned": false,
@@ -1038,7 +1038,7 @@
       "set_id": "nebula_void",
       "unlock_level": 81,
       "cost": {
-        "shells": 102000
+        "shells": 1020000
       },
       "beauty_score": 215,
       "default_owned": false,
@@ -1059,7 +1059,7 @@
       "set_id": "nebula_void",
       "unlock_level": 86,
       "cost": {
-        "shells": 114000
+        "shells": 1140000
       },
       "beauty_score": 230,
       "default_owned": false,
@@ -1080,7 +1080,7 @@
       "set_id": "nebula_void",
       "unlock_level": 91,
       "cost": {
-        "shells": 126000
+        "shells": 1260000
       },
       "beauty_score": 245,
       "default_owned": false,
@@ -1101,7 +1101,7 @@
       "set_id": "nebula_void",
       "unlock_level": 96,
       "cost": {
-        "shells": 138000
+        "shells": 1380000
       },
       "beauty_score": 260,
       "default_owned": false,
@@ -1122,7 +1122,7 @@
       "set_id": "nebula_void",
       "unlock_level": 101,
       "cost": {
-        "shells": 150000
+        "shells": 1500000
       },
       "beauty_score": 275,
       "default_owned": false,
@@ -1143,7 +1143,7 @@
       "set_id": "nebula_void",
       "unlock_level": 106,
       "cost": {
-        "shells": 162000
+        "shells": 1620000
       },
       "beauty_score": 290,
       "default_owned": false,
@@ -1164,7 +1164,7 @@
       "set_id": "nebula_void",
       "unlock_level": 111,
       "cost": {
-        "shells": 174000
+        "shells": 1740000
       },
       "beauty_score": 305,
       "default_owned": false,
@@ -1185,7 +1185,7 @@
       "set_id": "nebula_void",
       "unlock_level": 116,
       "cost": {
-        "shells": 186000
+        "shells": 1860000
       },
       "beauty_score": 320,
       "default_owned": false,
@@ -1206,7 +1206,7 @@
       "set_id": "nebula_void",
       "unlock_level": 121,
       "cost": {
-        "shells": 198000
+        "shells": 1980000
       },
       "beauty_score": 335,
       "default_owned": false,
@@ -1227,7 +1227,7 @@
       "set_id": "nebula_void",
       "unlock_level": 126,
       "cost": {
-        "shells": 210000
+        "shells": 2100000
       },
       "beauty_score": 350,
       "default_owned": false,
@@ -1248,7 +1248,7 @@
       "set_id": "nebula_void",
       "unlock_level": 131,
       "cost": {
-        "shells": 222000
+        "shells": 2220000
       },
       "beauty_score": 365,
       "default_owned": false,
@@ -1269,7 +1269,7 @@
       "set_id": "nebula_void",
       "unlock_level": 136,
       "cost": {
-        "shells": 234000
+        "shells": 2340000
       },
       "beauty_score": 380,
       "default_owned": false,
@@ -1290,7 +1290,7 @@
       "set_id": "nebula_void",
       "unlock_level": 141,
       "cost": {
-        "shells": 246000
+        "shells": 2460000
       },
       "beauty_score": 395,
       "default_owned": false,
@@ -1311,7 +1311,7 @@
       "set_id": "nebula_void",
       "unlock_level": 146,
       "cost": {
-        "shells": 258000
+        "shells": 2580000
       },
       "beauty_score": 410,
       "default_owned": false,
@@ -1332,7 +1332,7 @@
       "set_id": "nebula_void",
       "unlock_level": 150,
       "cost": {
-        "shells": 270000
+        "shells": 2700000
       },
       "beauty_score": 425,
       "default_owned": false,
@@ -1352,11 +1352,18 @@
       "slot_index": 0,
       "set_id": "reef_harmony",
       "unlock_level": 4,
-      "cost": { "shells": 420 },
+      "cost": {
+        "shells": 4200
+      },
       "beauty_score": 26,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#6EAAB8", "mid": "#3C6E86", "dark": "#1E425C", "line": "#18344A" },
+      "palette": {
+        "light": "#6EAAB8",
+        "mid": "#3C6E86",
+        "dark": "#1E425C",
+        "line": "#18344A"
+      },
       "asset_override": "assets/decor/dec_backdrop_wreck.png"
     },
     {
@@ -1366,11 +1373,18 @@
       "slot_index": 0,
       "set_id": "abyss_glow",
       "unlock_level": 16,
-      "cost": { "shells": 2200 },
+      "cost": {
+        "shells": 22000
+      },
       "beauty_score": 58,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#5C8EC4", "mid": "#2A4C7C", "dark": "#162A4C", "line": "#12223C" },
+      "palette": {
+        "light": "#5C8EC4",
+        "mid": "#2A4C7C",
+        "dark": "#162A4C",
+        "line": "#12223C"
+      },
       "asset_override": "assets/decor/dec_backdrop_canyon.png"
     },
     {
@@ -1380,11 +1394,18 @@
       "slot_index": 0,
       "set_id": "atlantis_ruins",
       "unlock_level": 30,
-      "cost": { "shells": 8800 },
+      "cost": {
+        "shells": 88000
+      },
       "beauty_score": 110,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#9EE8D8", "mid": "#4E8E88", "dark": "#224E54", "line": "#18383E" },
+      "palette": {
+        "light": "#9EE8D8",
+        "mid": "#4E8E88",
+        "dark": "#224E54",
+        "line": "#18383E"
+      },
       "asset_override": "assets/decor/dec_backdrop_temple.png"
     },
     {
@@ -1394,11 +1415,18 @@
       "slot_index": 0,
       "set_id": "nebula_void",
       "unlock_level": 82,
-      "cost": { "shells": 62000 },
+      "cost": {
+        "shells": 620000
+      },
       "beauty_score": 240,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#DEC8FF", "mid": "#7C64C8", "dark": "#2C245E", "line": "#1E1842" },
+      "palette": {
+        "light": "#DEC8FF",
+        "mid": "#7C64C8",
+        "dark": "#2C245E",
+        "line": "#1E1842"
+      },
       "asset_override": "assets/decor/dec_backdrop_rings.png"
     },
     {
@@ -1408,11 +1436,18 @@
       "slot_index": 0,
       "set_id": "abyss_glow",
       "unlock_level": 14,
-      "cost": { "shells": 1800 },
+      "cost": {
+        "shells": 18000
+      },
       "beauty_score": 48,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#9EF8EC", "mid": "#68C4E8", "dark": "#4E78C8", "line": "#2E548C" },
+      "palette": {
+        "light": "#9EF8EC",
+        "mid": "#68C4E8",
+        "dark": "#4E78C8",
+        "line": "#2E548C"
+      },
       "asset_override": "assets/decor/dec_filter_aurora.png"
     },
     {
@@ -1422,11 +1457,18 @@
       "slot_index": 0,
       "set_id": "reef_harmony",
       "unlock_level": 6,
-      "cost": { "shells": 560 },
+      "cost": {
+        "shells": 5600
+      },
       "beauty_score": 32,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#FFE4B0", "mid": "#F4B076", "dark": "#C87852", "line": "#8A4A30" },
+      "palette": {
+        "light": "#FFE4B0",
+        "mid": "#F4B076",
+        "dark": "#C87852",
+        "line": "#8A4A30"
+      },
       "asset_override": "assets/decor/dec_filter_amber.png"
     },
     {
@@ -1436,11 +1478,18 @@
       "slot_index": 0,
       "set_id": "nebula_void",
       "unlock_level": 78,
-      "cost": { "shells": 54000 },
+      "cost": {
+        "shells": 540000
+      },
       "beauty_score": 220,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#FFF0C8", "mid": "#C4A8F8", "dark": "#6E58B8", "line": "#42347A" },
+      "palette": {
+        "light": "#FFF0C8",
+        "mid": "#C4A8F8",
+        "dark": "#6E58B8",
+        "line": "#42347A"
+      },
       "asset_override": "assets/decor/dec_filter_stardust.png"
     },
     {
@@ -1450,11 +1499,18 @@
       "slot_index": 0,
       "set_id": "sakura_garden",
       "unlock_level": 48,
-      "cost": { "shells": 22000 },
+      "cost": {
+        "shells": 220000
+      },
       "beauty_score": 150,
       "default_owned": false,
       "default_equipped": false,
-      "palette": { "light": "#FFE4F0", "mid": "#F4B2CC", "dark": "#C8789C", "line": "#864668" },
+      "palette": {
+        "light": "#FFE4F0",
+        "mid": "#F4B2CC",
+        "dark": "#C8789C",
+        "line": "#864668"
+      },
       "asset_override": "assets/decor/dec_filter_sakura_mist.png"
     }
   ]

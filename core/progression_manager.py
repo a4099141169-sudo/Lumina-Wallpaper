@@ -72,6 +72,9 @@ class ProgressionManager:
             reward_pearls = int(info.get("reward_pearls", 0))
             state["shells"] = int(state.get("shells", 0)) + reward_shells
             state["star_pearls"] = int(state.get("star_pearls", 0)) + reward_pearls
+            pts_gain = 1 + (2 if new_lv % 10 == 0 else 0)
+            if "talent_points" in state:
+                state["talent_points"] = int(state.get("talent_points", 0) or 0) + pts_gain
             events.append(
                 {
                     "type": "level_up",
@@ -79,6 +82,7 @@ class ProgressionManager:
                     "title": info.get("title", ""),
                     "reward_shells": reward_shells,
                     "reward_pearls": reward_pearls,
+                    "talent_points_gained": pts_gain,
                     "fish_cap": int(info.get("fish_cap", 8)),
                     "pet_cap": int(info.get("pet_cap", 2)),
                 }

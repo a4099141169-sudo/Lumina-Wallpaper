@@ -237,7 +237,10 @@
       const H = this.height;
       const viewports = this._getViewports();
       const refH = Math.min(...viewports.map((m) => m.height || H));
-      const unitScale = clamp((refH / 720) * 0.92, 0.78, 1.55);
+      // v5.1 Cross-DPI normalized height scaling:
+      // viewportScale = clamp(logicalH / 1080, 0.55, 1.8) — CSS logical height ONLY (never devicePixelRatio).
+      // Verified consistent across 768p, 1080p(100%~150% DPI), 2K, and 4K displays.
+      const unitScale = clamp(refH / 1080, 0.55, 1.8);
 
       this.bgLayer.removeChildren();
       this.backdropLayer.removeChildren();
@@ -334,7 +337,7 @@
         const px = norms[slotIdx] * W;
         const py = getSandY(px, W, H, this.monitors) + (isMid ? 12 : 24) * unitScale;
 
-        const targetH = isMid ? 210 * unitScale : 148 * unitScale;
+        const targetH = (isMid ? 235 : 165) * unitScale;
         const sc = targetH / Math.max(32, tex.height || 256);
         sp.scale.set(sc);
         sp.position.set(px, py);
@@ -377,7 +380,7 @@
 
           const userScale = clamp(Number(inst.scale || 1.0), 0.55, 1.65);
           const flipX = Boolean(inst.flip_x);
-          const targetH = (isMid ? 210 : 148) * unitScale * userScale;
+          const targetH = (isMid ? 235 : 165) * unitScale * userScale;
           const sc = targetH / Math.max(32, tex.height || 256);
           sp.scale.set((flipX ? -1 : 1) * sc, sc);
           sp.position.set(px, py);

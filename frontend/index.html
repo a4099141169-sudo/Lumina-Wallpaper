@@ -24,15 +24,15 @@
       </div>
     </div>
     <div class="hud-divider"></div>
-    <div class="hud-stat" title="海貝">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+    <div class="hud-stat" title="海貝" data-ui-asset="currency_shell">
+      <svg class="hud-ic-svg" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 4.5c4.5 0 8 3 8 7.5 0 3.2-2.2 6-5.2 7L12 20l-2.8-1C6.2 18 4 15.2 4 12c0-4.5 3.5-7.5 8-7.5z" fill="#F8D298" stroke="#8C5B32" stroke-width="1.5" />
         <path d="M12 6.5v11.5M8.5 8.5l2.5 9.5M15.5 8.5L13 18" stroke="#A67446" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
       </svg>
       <span id="hud-shells">150</span>
     </div>
-    <div class="hud-stat" title="珍珠">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+    <div class="hud-stat" title="星輝珍珠" data-ui-asset="currency_pearl">
+      <svg class="hud-ic-svg" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="7.5" fill="#FFF3CA" stroke="#A87A32" stroke-width="1.5" />
         <ellipse cx="9.6" cy="9.4" rx="2.4" ry="1.4" transform="rotate(-28 9.6 9.4)" fill="#FFFFFF" />
       </svg>
@@ -44,8 +44,8 @@
       </svg>
       <span id="hud-quality">100%</span>
     </div>
-    <div class="hud-stat" title="深淵精華">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+    <div class="hud-stat" title="深海晶粹" data-ui-asset="currency_crystal">
+      <svg class="hud-ic-svg" viewBox="0 0 24 24" aria-hidden="true">
         <polygon points="12,3.5 18.5,11.5 12,20.5 5.5,11.5" fill="#B6E6FF" stroke="#4868A8" stroke-width="1.5" stroke-linejoin="round" />
         <polygon points="12,6.2 15.6,11.5 12,17.2 8.4,11.5" fill="#E8F8FF" opacity="0.72" />
       </svg>
@@ -54,10 +54,10 @@
     <div id="hud-combo" class="hud-combo hidden" title="當前連擊 / 狀態">x1.0</div>
   </div>
 
-  <!-- Interactive Mode: Bright Carnival Bubble-Cartoon Toolbar -->
+  <!-- Interactive Mode: Coral Island Storybook Cozy Toolbar (17 Buttons) -->
   <div id="top-bar-wrap" aria-label="頂部工具列">
     <nav id="top-nav">
-      <button class="nav-btn nav-shop" type="button" data-tab="shop">
+      <button class="nav-btn nav-shop" type="button" data-tab="shop" data-ui-asset="nav_shop">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-fish-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE082"/><stop offset="45%" stop-color="#FF7F52"/><stop offset="100%" stop-color="#F2445C"/></linearGradient>
@@ -75,7 +75,7 @@
         </svg>
         <span>商店</span>
       </button>
-      <button class="nav-btn nav-pets" type="button" data-tab="pets">
+      <button class="nav-btn nav-pets" type="button" data-tab="pets" data-ui-asset="nav_pets">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <radialGradient id="nic-snail-s" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFE88A"/><stop offset="55%" stop-color="#FF9636"/><stop offset="100%" stop-color="#DE501E"/></radialGradient>
@@ -95,7 +95,7 @@
         </svg>
         <span>寵物</span>
       </button>
-      <button class="nav-btn nav-orders" type="button" data-tab="orders">
+      <button class="nav-btn nav-orders" type="button" data-tab="orders" data-ui-asset="nav_orders">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-ord-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF5A8"/><stop offset="100%" stop-color="#FFC438"/></linearGradient>
@@ -111,7 +111,7 @@
         </svg>
         <span>訂單</span>
       </button>
-      <button class="nav-btn nav-decor" type="button" data-tab="decor">
+      <button class="nav-btn nav-decor" type="button" data-tab="decor" data-ui-asset="nav_decor">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-leaf-1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#1E9E46"/><stop offset="100%" stop-color="#A8F552"/></linearGradient>
@@ -125,7 +125,7 @@
         </svg>
         <span>裝飾</span>
       </button>
-      <button class="nav-btn nav-tanks" type="button" data-tab="tanks">
+      <button class="nav-btn nav-tanks" type="button" data-tab="tanks" data-ui-asset="nav_tanks">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-tank-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#88FAFF"/><stop offset="100%" stop-color="#149CE8"/></linearGradient>
@@ -141,7 +141,20 @@
         </svg>
         <span>水箱</span>
       </button>
-      <button class="nav-btn nav-fusion" type="button" data-tab="fusion">
+      <button class="nav-btn nav-reserve" type="button" data-tab="reserve" data-ui-asset="nav_reserve" title="備用水池收藏">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="ic-pool">
+            <ellipse cx="12" cy="14.2" rx="8.4" ry="5.2" fill="#BAE6FD" stroke="#6E5238" stroke-width="1.5"/>
+            <ellipse cx="12" cy="13.6" rx="6.4" ry="3.4" fill="#7DD3FC" opacity="0.88"/>
+            <circle cx="9.2" cy="13" r="1.6" fill="#FDF7EC" stroke="#8C6239" stroke-width="0.9"/>
+            <path d="M12.4 10.6c1.5-1.2 3.2-.6 3.6.8-.9.8-2.4.9-3.6-.8z" fill="#FCA5A5" stroke="#8C4239" stroke-width="0.9"/>
+            <circle cx="6.2" cy="11.2" r="1.8" fill="#E5DEC9" stroke="#8C6239" stroke-width="1"/>
+            <circle cx="17.8" cy="11.2" r="1.6" fill="#FDE68A" stroke="#8C6239" stroke-width="1"/>
+          </g>
+        </svg>
+        <span>水池</span>
+      </button>
+      <button class="nav-btn nav-fusion" type="button" data-tab="fusion" data-ui-asset="nav_fusion">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-pot-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF86E8"/><stop offset="50%" stop-color="#A855FF"/><stop offset="100%" stop-color="#5E64FF"/></linearGradient>
@@ -157,7 +170,17 @@
         </svg>
         <span>融合</span>
       </button>
-      <button class="nav-btn nav-codex" type="button" data-tab="codex">
+      <button class="nav-btn nav-upgrade" type="button" data-tab="upgrade" data-ui-asset="nav_upgrade" title="Mstar 式拚升階工坊">
+        <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="ic-anvil">
+            <path d="M5 17.5h14l-1.5 2.6h-11z" fill="#B48358" stroke="#6E4624" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M6.8 11.8h10.4v5.7H6.8z" fill="#E8C9A2" stroke="#6E4624" stroke-width="1.4"/>
+            <path d="M12 4.6l1.3 2.8 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#F6C46D" stroke="#8C5A18" stroke-width="1.1" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <span>升階</span>
+      </button>
+      <button class="nav-btn nav-codex" type="button" data-tab="codex" data-ui-asset="nav_codex">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-book-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#80CEFF"/><stop offset="100%" stop-color="#2276F0"/></linearGradient>
@@ -172,7 +195,7 @@
         </svg>
         <span>圖鑑</span>
       </button>
-      <button class="nav-btn nav-talents" type="button" data-tab="talents">
+      <button class="nav-btn nav-talents" type="button" data-tab="talents" data-ui-asset="nav_talents">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <radialGradient id="nic-star-g" cx="40%" cy="32%" r="72%"><stop offset="0%" stop-color="#FFFBE0"/><stop offset="45%" stop-color="#FFD82E"/><stop offset="100%" stop-color="#F59018"/></radialGradient>
@@ -186,7 +209,7 @@
         </svg>
         <span>天賦</span>
       </button>
-      <button class="nav-btn nav-stats" type="button" data-tab="stats">
+      <button class="nav-btn nav-stats" type="button" data-tab="stats" data-ui-asset="nav_stats">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <rect class="ic-bar ic-bar-1" x="3.8" y="11" width="4.4" height="9.2" rx="2.2" fill="#FF6698" stroke="#8F1650" stroke-width="1.4"/>
           <rect class="ic-bar ic-bar-2" x="9.8" y="4.2" width="4.4" height="16" rx="2.2" fill="#FFD633" stroke="#9A6100" stroke-width="1.4"/>
@@ -195,7 +218,7 @@
         </svg>
         <span>統計</span>
       </button>
-      <button class="nav-btn nav-settings" type="button" data-tab="settings">
+      <button class="nav-btn nav-settings" type="button" data-tab="settings" data-ui-asset="nav_settings">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-gear-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A89EFF"/><stop offset="100%" stop-color="#5E56F2"/></linearGradient>
@@ -209,7 +232,7 @@
         <span>設定</span>
       </button>
       <div class="nav-sep"></div>
-      <button id="btn-decor-mode" class="nav-btn nav-decor-mode" type="button" title="進入自由造景模式（拖曳／翻轉／縮放裝飾）">
+      <button id="btn-decor-mode" class="nav-btn nav-decor-mode" type="button" data-ui-asset="nav_aquascape" title="進入自由造景模式（拖曳／翻轉／縮放裝飾）">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-pal-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE0EC"/><stop offset="100%" stop-color="#FFA0C6"/></linearGradient>
@@ -226,7 +249,7 @@
         </svg>
         <span>造景</span>
       </button>
-      <button id="btn-collect-all" class="nav-btn nav-collect" type="button" title="一鍵收成全缸寶物">
+      <button id="btn-collect-all" class="nav-btn nav-collect" type="button" data-ui-asset="nav_harvest" title="一鍵收成全缸寶物">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <radialGradient id="nic-prl-g" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#FFF0AE"/><stop offset="100%" stop-color="#FFBB52"/></radialGradient>
@@ -242,7 +265,7 @@
         <span>收成</span>
         <span id="collect-all-badge" class="nav-count-badge hidden">0</span>
       </button>
-      <button id="btn-snapshot" class="nav-btn nav-snapshot" type="button" title="拍攝純淨桌布截圖">
+      <button id="btn-snapshot" class="nav-btn nav-snapshot" type="button" data-ui-asset="nav_photo" title="拍攝純淨桌布截圖">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <g class="ic-cam">
             <path d="M3.2 9.4a2.8 2.8 0 0 1 2.8-2.8h1.8l1.2-2.2a1.4 1.4 0 0 1 1.2-.8h3.6a1.4 1.4 0 0 1 1.2.8l1.2 2.2H18a2.8 2.8 0 0 1 2.8 2.8v7.8a2.8 2.8 0 0 1-2.8 2.8H6a2.8 2.8 0 0 1-2.8-2.8z" fill="#4AE8B6" stroke="#08694B" stroke-width="1.6" stroke-linejoin="round"/>
@@ -255,7 +278,7 @@
         </svg>
         <span>拍照</span>
       </button>
-      <button id="btn-clean-algae" class="nav-btn nav-clean" type="button" title="清潔缸壁青苔">
+      <button id="btn-clean-algae" class="nav-btn nav-clean" type="button" data-ui-asset="nav_clean" title="清潔缸壁青苔">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <g class="ic-b1">
             <circle cx="9.2" cy="13.6" r="5" fill="#7BF5FF" stroke="#0C6578" stroke-width="1.5"/>
@@ -272,7 +295,7 @@
         </svg>
         <span>淨化</span>
       </button>
-      <button id="btn-lock-mode" class="nav-btn nav-lock" type="button" title="鎖定回穿透模式 (Alt+H)">
+      <button id="btn-lock-mode" class="nav-btn nav-lock" type="button" data-ui-asset="nav_passthrough" title="鎖定回穿透模式 (Alt+H)">
         <svg class="nav-ic" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
             <linearGradient id="nic-lck-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE87C"/><stop offset="100%" stop-color="#FFA62E"/></linearGradient>
@@ -334,7 +357,7 @@
           <span id="inspector-species" class="insp-tag muted">-</span>
           <span id="inspector-tier" class="insp-tag tier">T1</span>
           <span id="inspector-stage" class="insp-tag stage">幼魚</span>
-          <span id="inspector-variant" class="insp-tag variant hidden">流光</span>
+          <span id="inspector-variant" class="insp-tag variant hidden">未鑑定 ?</span>
           <span id="inspector-stars" class="insp-tag stars hidden"></span>
         </div>
       </div>
@@ -381,6 +404,7 @@
     </div>
     <div class="inspector-actions">
       <button id="inspector-feed-btn" type="button" class="card-btn">手動投餵</button>
+      <button id="inspector-reserve-btn" type="button" class="card-btn secondary">移入水池</button>
       <button id="inspector-spring-btn" type="button" class="card-btn secondary hidden">發條加速</button>
       <button id="inspector-ascend-btn" type="button" class="card-btn secondary hidden">星輝昇華</button>
       <button id="inspector-evolve-btn" type="button" class="card-btn secondary hidden">分支進化</button>
@@ -400,6 +424,17 @@
       <div class="offline-title">歡迎回到微光深海</div>
       <div id="offline-body" class="offline-body"></div>
       <button id="offline-dismiss" type="button" class="card-btn">收下並關閉</button>
+    </div>
+  </div>
+
+  <!-- Interactive Mode: v5.1 Migration Welcome Gift Box -->
+  <div id="v51-welcome-modal" class="hidden" role="dialog" aria-label="v5.1 改版遷移歡迎禮盒">
+    <div class="offline-card v51-welcome-card">
+      <div class="offline-title">歡迎來到微光深海 v5.1 珊瑚島星盤</div>
+      <div id="v51-welcome-body" class="offline-body"></div>
+      <div class="v51-welcome-actions">
+        <button id="v51-welcome-claim" type="button" class="card-btn">領取 5,000 海貝 + 5 星輝珍珠</button>
+      </div>
     </div>
   </div>
 

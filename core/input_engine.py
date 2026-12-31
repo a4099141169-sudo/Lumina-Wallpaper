@@ -82,8 +82,9 @@ class InputProcessor:
         if self.deep_current_remaining > 0.0:
             self.deep_current_remaining = max(0.0, self.deep_current_remaining - step)
 
-    def _check_combo_timeout(self, now: float) -> None:
-        if self.combo > 0 and (now - self.last_key_time) > COMBO_TIMEOUT_SEC:
+    def _check_combo_timeout(self, now: float, combo_timeout_bonus: float = 0.0) -> None:
+        timeout = COMBO_TIMEOUT_SEC + max(0.0, float(combo_timeout_bonus or 0.0))
+        if self.combo > 0 and (now - self.last_key_time) > timeout:
             self.combo = 0
             self._volt_combo_fired = False
 
@@ -94,9 +95,12 @@ class InputProcessor:
         value: float = 1.0,
         shortcut_id: str = "",
         volt_bonus_sec: float = 0.0,
+        combo_timeout_bonus: float = 0.0,
+        key_cdr_mult: float = 1.0,
+        deep_current_mult: float = 1.0,
     ) -> dict[str, Any]:
         """Process one anonymous input event and return simulation deltas."""
-        self._check_combo_timeout(now)
+        self._check_combo_timeout(now, combo_timeout_bonus=combo_timeout_bonus)
         out: dict[str, Any] = {
             "accepted": False,
             "ie": 0.0,
@@ -127,7 +131,7 @@ class InputProcessor:
             fever_mult = 3.0 if self.fever_remaining > 0.0 else 1.0
             current_mult = 1.2 if self.deep_current_remaining > 0.0 else 1.0
             out["ie"] = 1.0 * mult * current_mult
-            out["cdr_sec"] = 1.5 * mult * fever_mult * current_mult
+            out["cdr_sec"] = 1.5 * mult * fever_mult * current_mult * max(1.0, float(key_cdr_mult or 1.0))
             self.feed_bar += 1.0
 
             if self.combo == 30:
@@ -187,7 +191,7 @@ class InputProcessor:
             self.scroll_accum += max(1, int(abs(value)))
             if self.scroll_accum >= 5:
                 self.scroll_accum %= 5
-                self.deep_current_remaining = DEEP_CURRENT_SEC
+                self.deep_current_remaining = DEEP_CURRENT_SEC * max(1.0, float(deep_current_mult or 1.0))
                 out["trigger_deep_current"] = True
 
         elif event_type == "mouse_move":

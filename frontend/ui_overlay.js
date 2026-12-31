@@ -298,6 +298,7 @@
     const inspAscendBtn = document.getElementById("inspector-ascend-btn");
     const inspEvolveBtn = document.getElementById("inspector-evolve-btn");
     const inspSellBtn = document.getElementById("inspector-sell-btn");
+    const inspReserveBtn = document.getElementById("inspector-reserve-btn");
     const inspReleaseBtn = document.getElementById("inspector-release-btn");
     const inspTransferRow = document.getElementById("inspector-transfer-row");
     const inspTransferSelect = document.getElementById("inspector-transfer-select");
@@ -308,6 +309,104 @@
     const offlineModal = document.getElementById("offline-modal");
     const offlineBody = document.getElementById("offline-body");
     const offlineDismiss = document.getElementById("offline-dismiss");
+
+    // Top bar container (also used for temporary Star Chart fullscreen mode)
+    let starChartFullscreen = false;
+
+    function setStarChartFullscreen(on) {
+      starChartFullscreen = Boolean(on);
+      if (topBarWrap) {
+        topBarWrap.classList.toggle("starchart-fullscreen", starChartFullscreen);
+      }
+    }
+
+    // v5.1 Migration Welcome Gift Modal
+    const v51WelcomeModal = document.getElementById("v51-welcome-modal");
+    const v51WelcomeBody = document.getElementById("v51-welcome-body");
+    const v51WelcomeClaim = document.getElementById("v51-welcome-claim");
+
+    // v5.1 UI Hot-Load Cache & Interactive View State
+    let uiAssetsMap = {};
+    let fusionPavilionFilter = "zodiac";
+    let fusionPavilionCache = {};
+    let workshopSelectedUid = null;
+    let workshopMode = "star";
+    let workshopLastFx = null;
+    let starChartZoom = 1.0;
+    let starChartPanX = 0;
+    let starChartPanY = 0;
+    let starChartSelectedId = "core_lumina";
+    let starChartDragging = false;
+    let starChartDragStartX = 0;
+    let starChartDragStartY = 0;
+    let starChartPanOriginX = 0;
+    let starChartPanOriginY = 0;
+
+    const QUALITY_META = {
+      normal: { label: "常鱗", color: "#F8FAFC", stroke: "#94A3B8" },
+      jade:   { label: "碧輝", color: "#34D399", stroke: "#059669" },
+      azure:  { label: "琉璃", color: "#38BDF8", stroke: "#0284C7" },
+      astral: { label: "星輝", color: "#A78BFA", stroke: "#6D28D9" },
+      prism:  { label: "虹霓", color: "#FB923C", stroke: "#EA580C" }
+    };
+    const QUALITY_ORDER = ["normal", "jade", "azure", "astral", "prism"];
+    const FUSION_PAVILION_LIST = [
+      ["zodiac", "星座"], ["shengxiao", "生肖"], ["solar_terms", "節氣"],
+      ["tarot", "塔羅"], ["crystal_matrix", "水晶"], ["botanical", "花語"],
+      ["steampunk", "蒸汽"], ["patisserie", "甜點"], ["art_gallery", "名畫"],
+      ["mythology", "神話"], ["biolum", "極光"], ["seasonal", "季節"],
+      ["evolution_branch", "進化"], ["ocean_kingdom", "海國"], ["celestial", "星界"]
+    ];
+
+    function miniCrownSvg(colorHex) {
+      return `<svg class="q-crown-dot" viewBox="0 0 16 12" aria-hidden="true"><path d="M2 10L1.5 3.5l3.5 3L8 1.5l3 5 3.5-3L14 10z" fill="${colorHex || "#F6C46D"}" stroke="#8C5A18" stroke-width="1" stroke-linejoin="round"/></svg>`;
+    }
+
+    function renderQualityBadgeHtml(quality, revealed, opts) {
+      const o = opts || {};
+      if (!revealed || !quality || !QUALITY_META[quality]) {
+        return `<span class="q-bubble unrevealed">未鑑定 ?</span>`;
+      }
+      const meta = QUALITY_META[quality];
+      const cls = o.crowned ? `crowned q-${quality}` : (o.lit ? `lit q-${quality}` : (o.seen ? `seen` : ``));
+      const crownUrl = uiAssetsMap[`crown_${quality}`];
+      const crownHtml = o.crowned
+        ? (crownUrl ? `<img class="q-crown-dot" src="${crownUrl}" alt="" />` : miniCrownSvg(meta.color))
+        : "";
+      return `<span class="q-bubble ${cls}">${crownHtml}${escapeHtml(meta.label)}</span>`;
+    }
+
+    function applyUiAssetOverrides(assetsMap) {
+      if (!assetsMap || typeof assetsMap !== "object") return;
+      uiAssetsMap = Object.assign({}, assetsMap);
+      document.querySelectorAll("[data-ui-asset]").forEach((el) => {
+        const key = el.getAttribute("data-ui-asset");
+        const url = key ? assetsMap[key] : "";
+        const existingImg = el.querySelector(".ui-hot-img");
+        const fallbackSvg = el.querySelector("svg");
+        if (!url) {
+          if (existingImg) existingImg.remove();
+          if (fallbackSvg) fallbackSvg.style.display = "";
+          return;
+        }
+        const isHud = key.startsWith("currency_");
+        if (existingImg && existingImg.getAttribute("src") === url) return;
+        const img = existingImg || document.createElement("img");
+        img.className = isHud ? "hud-ic-img ui-hot-img" : "nav-ic-img ui-hot-img";
+        img.alt = "";
+        img.onload = () => {
+          if (fallbackSvg) fallbackSvg.style.display = "none";
+        };
+        img.onerror = () => {
+          img.remove();
+          if (fallbackSvg) fallbackSvg.style.display = "";
+        };
+        img.src = url;
+        if (!existingImg) {
+          el.insertBefore(img, el.firstChild);
+        }
+      });
+    }
 
     // Startup Auto-Update Prompt Modal (Update / Skip)
     const updateModal = document.getElementById("update-modal");
@@ -372,6 +471,8 @@
     let batchSellConfirm = false;
     let batchSellConfirmTimer = null;
     let lastRosterTankId = null;
+    let reserveTransferBusy = false;
+    const recentReserveUids = new Map();
     let updateStatusText = "";
 
     let snapshotClientTs = Date.now() / 1000;
@@ -401,9 +502,13 @@
           if (res.result.cdr_label) {
             pixiApp.spawnFeedAccelPopup(fishUid, res.result.cdr_label, Boolean(golden));
           }
-          if (res.result.evolved) {
+          if (res.result.quality_revealed && !res.result.quality_revealed.already) {
+            const qr = res.result.quality_revealed;
+            if (pixiApp.triggerQualityRevealFx) pixiApp.triggerQualityRevealFx(fishUid, qr.quality);
+            showToast(`品質揭曉！恭喜長大鑑定出【${qr.quality_name || qr.quality}】！`);
+          } else if (res.result.evolved) {
             if (root.LuminaAudio) root.LuminaAudio.playLevelUp();
-            showToast(res.result.stage >= 2 ? "恭喜進階皇冠魚，金光護體！" : "幼魚長大了，開始產出專屬寶物！");
+            showToast(res.result.stage >= 2 ? "恭喜進階皇冠魚，五色皇冠護體！" : "幼魚長大了，開始產出專屬寶物！");
           }
           if (res.result.spawned_drops && res.result.spawned_drops.length > 0) {
             pixiApp.handleEngineEvents({
@@ -662,6 +767,77 @@
       if (!info) return "販售魚隻";
       const extra = info.star_pearls > 0 ? `+${info.star_pearls}珍珠` : "";
       return `販售 (${info.shells}海貝${extra})`;
+    }
+
+    function triggerNavPoolPulse(targetSelector, deltaText) {
+      const targetEl = document.querySelector(targetSelector);
+      if (!targetEl) return;
+      targetEl.classList.remove("nav-pool-pulse");
+      void targetEl.offsetWidth;
+      targetEl.classList.add("nav-pool-pulse");
+      setTimeout(() => targetEl.classList.remove("nav-pool-pulse"), 600);
+      if (deltaText) {
+        const rect = targetEl.getBoundingClientRect();
+        const badge = document.createElement("span");
+        badge.className = "nav-pool-delta";
+        badge.textContent = String(deltaText);
+        badge.style.left = `${rect.left + rect.width * 0.5}px`;
+        badge.style.top = `${Math.max(12, rect.top)}px`;
+        document.body.appendChild(badge);
+        setTimeout(() => badge.remove(), 800);
+      }
+    }
+
+    function playFishArcToNav(previewUrl, startX, startY, targetSelector, deltaText, delayMs = 0) {
+      const targetEl = document.querySelector(targetSelector);
+      if (!targetEl) return;
+      const run = () => {
+        const rect = targetEl.getBoundingClientRect();
+        const endX = rect.left + rect.width * 0.5;
+        const endY = rect.top + rect.height * 0.5;
+        const sx = typeof startX === "number" ? startX : window.innerWidth * 0.5;
+        const sy = typeof startY === "number" ? startY : window.innerHeight * 0.5;
+        const ctrlX = (sx + endX) * 0.5 + (sx < endX ? -40 : 40);
+        const ctrlY = Math.min(sy, endY) - 90;
+        const orb = document.createElement("div");
+        orb.className = "fish-transfer-orb";
+        if (previewUrl) {
+          const im = document.createElement("img");
+          im.src = previewUrl;
+          im.alt = "";
+          orb.appendChild(im);
+        }
+        orb.style.left = `${sx}px`;
+        orb.style.top = `${sy}px`;
+        document.body.appendChild(orb);
+
+        const dur = 500;
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, Math.max(0, (now - t0) / dur));
+          const ease = 1 - Math.pow(1 - t, 3);
+          const inv = 1 - ease;
+          const x = inv * inv * sx + 2 * inv * ease * ctrlX + ease * ease * endX;
+          const y = inv * inv * sy + 2 * inv * ease * ctrlY + ease * ease * endY;
+          const sc = 1.0 - ease * 0.42;
+          orb.style.left = `${x}px`;
+          orb.style.top = `${y}px`;
+          orb.style.transform = `scale(${sc.toFixed(3)})`;
+          orb.style.opacity = t > 0.8 ? String(Math.max(0, (1 - t) / 0.2)) : "1";
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            orb.remove();
+            if (deltaText) triggerNavPoolPulse(targetSelector, deltaText);
+          }
+        };
+        requestAnimationFrame(step);
+      };
+      if (delayMs > 0) {
+        setTimeout(run, delayMs);
+      } else {
+        run();
+      }
     }
 
     function resetSellConfirm() {
@@ -1039,6 +1215,10 @@
         if (!updateInProgress) closeUpdateModal(true);
         return;
       }
+      if (v51WelcomeModal && !v51WelcomeModal.classList.contains("hidden")) {
+        v51WelcomeModal.classList.add("hidden");
+        return;
+      }
       if (offlineModal && !offlineModal.classList.contains("hidden")) {
         offlineModal.classList.add("hidden");
         if (hasPyWebView()) {
@@ -1048,9 +1228,15 @@
         }
         return;
       }
+      if (starChartFullscreen) {
+        setStarChartFullscreen(false);
+        renderTalents();
+        return;
+      }
       if (selectedFishUid || (inspector && !inspector.classList.contains("hidden"))) {
         closeInspector();
       } else if (activeTab) {
+        setStarChartFullscreen(false);
         hidePetUpgradeTooltip(); hideItemSourceTooltip();
         activeTab = null;
         stopFusionTicker();
@@ -1162,32 +1348,32 @@
       inspStage.textContent = stage >= 3 ? "星輝昇華魚" : (stage >= 2 ? "皇冠魚" : (stage === 1 ? "成魚" : "幼魚"));
       inspStage.className = stage >= 3 ? "insp-tag stage astral" : "insp-tag stage";
 
-      const variant = fish.variant || "normal";
-      if (variant === "shiny") {
-        inspVariant.textContent = "流光異色";
-        inspVariant.className = "insp-tag variant";
-      } else if (variant === "crystal") {
-        inspVariant.textContent = "水晶透明種";
-        inspVariant.className = "insp-tag variant crystal";
-      } else {
-        inspVariant.className = "insp-tag variant hidden";
-      }
+      const qRevealed = Boolean(fish.quality_revealed);
+      const qKey = qRevealed && QUALITY_META[fish.quality] ? fish.quality : null;
+      const qMeta = qKey ? QUALITY_META[qKey] : null;
+      inspVariant.innerHTML = renderQualityBadgeHtml(qKey, qRevealed, { lit: Boolean(qKey), crowned: stage >= 2 && Boolean(qKey) });
+      inspVariant.className = "insp-tag variant-bubble-wrap";
 
       const st = (snapshot && snapshot.state) || {};
+      const fishStars = Math.max(0, Math.min(5, Number(fish.star_level || 0)));
       const stars = Number((st.species_stars && st.species_stars[spec.id]) || 0);
-      if (stars > 0) {
-        inspStars.textContent = `星等 ×${stars} (+${stars * 5}%)`;
+      if (fishStars > 0 || stars > 0) {
+        inspStars.textContent = `${fishStars > 0 ? `強化 ${fishStars}★` : ""}${fishStars > 0 && stars > 0 ? " · " : ""}${stars > 0 ? `圖鑑星 ×${stars}` : ""}`;
         inspStars.classList.remove("hidden");
       } else {
         inspStars.classList.add("hidden");
       }
 
       const dropSpec = spec.drop || {};
-      const stageMult = stage >= 3 ? 3.5 : (stage >= 2 ? 2.5 : 1.0);
-      const varMult = variant === "crystal" ? 2.0 : (variant === "shiny" ? 1.5 : 1.0);
+      const qMultMap = { normal: 1.0, jade: 1.25, azure: 1.6, astral: 2.2, prism: 3.2 };
+      const qCrownMap = { normal: 2.0, jade: 2.5, azure: 3.2, astral: 4.0, prism: 5.0 };
+      const stageQMult = qKey
+        ? (stage >= 3 ? qCrownMap[qKey] * 1.4 : (stage >= 2 ? qCrownMap[qKey] : qMultMap[qKey]))
+        : (stage >= 3 ? 3.5 : (stage >= 2 ? 2.5 : 1.0));
       const valMult = Number(st.value_mult || 1.0);
-      const estVal = Math.round(Number(dropSpec.base_value_shells || 0) * stageMult * varMult * valMult * (1 + stars * 0.05));
-      inspDropInfo.textContent = `產出：${dropSpec.item_name || "珍珠"}｜預估價值 ${estVal} 海貝`;
+      const estVal = Math.round(Number(dropSpec.base_value_shells || 0) * stageQMult * (1 + fishStars * 0.12) * valMult * (1 + stars * 0.05));
+      const qLabel = qMeta ? qMeta.label : "未鑑定 ?";
+      inspDropInfo.textContent = `品質：${qLabel}｜產出：${dropSpec.item_name || "珍珠"}｜預估價值 ${estVal} 海貝`;
 
       inspAdopted.textContent = formatAdoptedDate(fish.adopted_at);
 
@@ -1286,7 +1472,9 @@
         drawerPanel.classList.add("hidden");
         navBtns.forEach((b) => b.classList.remove("active"));
         setRevealed(false);
+        setStarChartFullscreen(false);
         toastMsg.classList.remove("show");
+        if (v51WelcomeModal) v51WelcomeModal.classList.add("hidden");
         closeInspector();
       } else {
         setRevealed(true);
@@ -1386,6 +1574,18 @@
           `預估總價值：約 ${os.estimated_shells || 0} 海貝幣`;
         offlineModal.classList.remove("hidden");
       }
+      if (v51WelcomeModal && interactive && st.v51_migration_notice_seen === false && !st.v51_welcome_gift_claimed) {
+        const ms = st.v51_migration_summary || {};
+        if (v51WelcomeBody) {
+          v51WelcomeBody.innerHTML =
+            `舊存檔已無損升級至 <strong>v5.1 珊瑚島海潮星盤（schema v17）</strong>！<br>` +
+            `• 已為您永久備份升級前完整快照至 AppData/backups<br>` +
+            `• 退還舊天賦深海晶粹：<strong>${Number(ms.refunded_essence || 0).toLocaleString()}</strong><br>` +
+            `• 發放新版星盤點數：<strong>${Number(ms.granted_talent_points || st.talent_points || 0)}</strong> 點（微光海心免費解鎖）<br>` +
+            `• 升級既有魚隻：<strong>${Number(ms.migrated_fish_count || 0)}</strong> 條 / 圖鑑對齊：<strong>${Number(ms.migrated_codex_count || 0)}</strong> 種`;
+        }
+        v51WelcomeModal.classList.remove("hidden");
+      }
 
       if (activeTab && !drawerPanel.classList.contains("hidden") && activeTab !== "settings") {
         renderDrawer();
@@ -1453,22 +1653,7 @@
         { value: "T4", label: "T4" },
         { value: "T5", label: "T5" },
         { value: "T6", label: "T6" },
-        { value: "zodiac", label: "星座" },
-        { value: "shengxiao", label: "生肖" },
-        { value: "solar_terms", label: "節氣" },
-        { value: "tarot", label: "塔羅" },
-        { value: "tropical_ext", label: "熱帶" },
-        { value: "crystal_matrix", label: "水晶" },
-        { value: "botanical", label: "花語" },
-        { value: "steampunk", label: "蒸汽" },
-        { value: "patisserie", label: "甜點" },
-        { value: "art_gallery", label: "名畫" },
-        { value: "mythology", label: "神話" },
-        { value: "biolum", label: "極光" },
-        { value: "seasonal", label: "季節" },
-        { value: "evolution_branch", label: "進化" },
-        { value: "ocean_kingdom", label: "海國" },
-        { value: "celestial", label: "星界" }
+        { value: "tropical_ext", label: "熱帶" }
       ];
       setToolbarContent(
         filterPills,
@@ -1539,56 +1724,18 @@
       }
       drawerCustom.appendChild(strip);
 
-      // Auto-Sell Variant Filter Bar (for rapid shiny/crystal rolling)
-      const autoSellNormal = Boolean(st.settings && st.settings.auto_sell_normal_on_buy);
-      const autoSellShiny = Boolean(st.settings && st.settings.auto_sell_shiny_on_buy);
-      let modeHint = "目前：保留全部購買魚隻";
-      if (autoSellNormal && autoSellShiny) {
-        modeHint = "目前：純洗水晶（原色與異色皆自動出售）";
-      } else if (autoSellNormal) {
-        modeHint = "目前：僅留異色／水晶";
-      } else if (autoSellShiny) {
-        modeHint = "目前：自動售異色";
-      }
-      const crystalLvNote = autoSellShiny && Number(st.level || 1) < 45
-        ? `<span class="autosell-hint-warn">一般魚 Lv.45 開放水晶</span>`
-        : "";
-      const autoBar = document.createElement("div");
-      autoBar.className = "preset-strip shop-autosell-bar";
-      autoBar.innerHTML =
-        `<div class="autosell-meta">` +
-          `<strong>洗色自動出售</strong>` +
-          `<span class="autosell-hint">${escapeHtml(modeHint)}</span>` +
-          crystalLvNote +
-        `</div>` +
-        `<div class="autosell-controls">` +
-          `<button id="btn-autosell-normal" type="button" class="autosell-toggle${autoSellNormal ? " on" : ""}" aria-pressed="${autoSellNormal ? "true" : "false"}">` +
-            `<span class="autosell-dot" aria-hidden="true"></span>` +
-            `<span>原色自動出售：${autoSellNormal ? "開" : "關"}</span>` +
-          `</button>` +
-          `<button id="btn-autosell-shiny" type="button" class="autosell-toggle shiny${autoSellShiny ? " on" : ""}" aria-pressed="${autoSellShiny ? "true" : "false"}">` +
-            `<span class="autosell-dot" aria-hidden="true"></span>` +
-            `<span>異色自動出售：${autoSellShiny ? "開" : "關"}</span>` +
-          `</button>` +
-        `</div>`;
-
-      const bindAutoToggle = (selector, key, nextVal, label) => {
-        const btn = autoBar.querySelector(selector);
-        if (!btn) return;
-        btn.addEventListener("click", async (ev) => {
-          ev.stopPropagation();
-          if (!hasPyWebView()) return;
-          if (root.LuminaAudio) root.LuminaAudio.playClick();
-          const patch = {};
-          patch[key] = nextVal;
-          const res = await root.pywebview.api.update_settings(patch);
-          showToast(`${label}：${nextVal ? "已開啟" : "已關閉"}`);
-          if (res && res.snapshot) applySnapshot(res.snapshot);
-        });
-      };
-      bindAutoToggle("#btn-autosell-normal", "auto_sell_normal_on_buy", !autoSellNormal, "原色自動出售");
-      bindAutoToggle("#btn-autosell-shiny", "auto_sell_shiny_on_buy", !autoSellShiny, "異色自動出售");
-      drawerCustom.appendChild(autoBar);
+      // v5.1 Blind-Raise Quality Probability Strip (replaces removed auto-sell toggles)
+      const qProbs = st.quality_probs || { normal: 0.55, jade: 0.26, azure: 0.12, astral: 0.055, prism: 0.015 };
+      const probStrip = document.createElement("div");
+      probStrip.className = "shop-prob-strip";
+      const probBadges = QUALITY_ORDER.map((q) => {
+        const pct = ((Number(qProbs[q] || 0)) * 100).toFixed(1);
+        return `${renderQualityBadgeHtml(q, true, { lit: true })}<span>${pct}%</span>`;
+      }).join("");
+      probStrip.innerHTML =
+        `<strong>盲養幼魚鑑定機率</strong>${probBadges}` +
+        `<span class="shop-fusion-hint">15 大主題分館魚種已移至「融合實驗室」合成</span>`;
+      drawerCustom.appendChild(probStrip);
 
       if (drawerPanel && prevScrollTop > 0) {
         drawerPanel.scrollTop = prevScrollTop;
@@ -1598,7 +1745,9 @@
     function renderShopCards(allFish, st, discount) {
       drawerGrid.innerHTML = "";
       const kw = shopSearch.toLowerCase();
+      const fusionOnlySet = new Set(st.fusion_only_pavilions || FUSION_PAVILION_LIST.map((x) => x[0]));
       const filtered = allFish.filter((f) => {
+        if (fusionOnlySet.has(f.pavilion || "")) return false;
         if (shopUnlockedOnly && st.level < (f.unlock_level || 1)) return false;
         if (shopFilter.startsWith("T")) {
           const wantTier = Number(shopFilter.slice(1));
@@ -2163,6 +2312,7 @@
         `<div class="roster-batch-btns">` +
           `<button type="button" class="card-btn secondary" id="btn-roster-select-all" ${fishList.length <= 1 ? "disabled" : ""}>全選(留1隻)</button>` +
           `<button type="button" class="card-btn secondary" id="btn-roster-clear" ${selectedRosterUids.size === 0 ? "disabled" : ""}>取消選取</button>` +
+          `<button type="button" class="card-btn secondary" id="btn-roster-batch-reserve" ${selectedRosterUids.size === 0 ? "disabled" : ""}>移入水池 (${selectedRosterUids.size})</button>` +
           `<button type="button" class="card-btn danger" id="btn-roster-batch-sell" ${selectedRosterUids.size === 0 ? "disabled" : ""}>${escapeHtml(batchBtnTxt)}</button>` +
         `</div>`;
       const rerenderTanksKeepScroll = () => {
@@ -2187,6 +2337,56 @@
         resetBatchSellConfirm();
         rerenderTanksKeepScroll();
       });
+      const batchReserveBtn = batchBar.querySelector("#btn-roster-batch-reserve");
+      if (batchReserveBtn) {
+        batchReserveBtn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          if (reserveTransferBusy || selectedRosterUids.size === 0 || !hasPyWebView()) return;
+          const uids = Array.from(selectedRosterUids);
+          const fishMap = new Map(fishList.map((ff) => [ff.uid, ff]));
+          const sampleVisuals = uids.slice(0, 4).map((uid) => {
+            const ff = fishMap.get(uid);
+            const sp = ff ? fishById[ff.species_id] : null;
+            const pos = pixiApp.getFishScreenPos ? pixiApp.getFishScreenPos(uid) : null;
+            return {
+              uid,
+              url: sp ? pixiApp.getPreviewUrl(sp.id, "fish", sp, (ff && ff.variant) || "normal") : "",
+              x: pos ? pos.x : window.innerWidth * 0.5,
+              y: pos ? pos.y : window.innerHeight * 0.45
+            };
+          });
+          reserveTransferBusy = true;
+          batchReserveBtn.disabled = true;
+          try {
+            const res = await root.pywebview.api.store_fish_batch_in_reserve(uids);
+            showToast((res && res.msg) || "");
+            if (res && res.ok) {
+              const movedUids = Array.isArray(res.moved_uids) && res.moved_uids.length > 0 ? res.moved_uids : uids;
+              const nowMs = Date.now();
+              for (const mUid of movedUids) recentReserveUids.set(mUid, nowMs + 8000);
+              selectedRosterUids.clear();
+              resetBatchSellConfirm();
+              if (selectedFishUid && movedUids.includes(selectedFishUid)) closeInspector();
+              if (root.LuminaAudio) root.LuminaAudio.playPearlCollect(false);
+              sampleVisuals.forEach((sv, idx) => {
+                if (pixiApp.playReserveStoreFx) pixiApp.playReserveStoreFx(sv.uid, sv.x, sv.y);
+                playFishArcToNav(
+                  sv.url,
+                  sv.x,
+                  sv.y,
+                  '[data-tab="reserve"]',
+                  idx === 0 ? `+${movedUids.length}` : "",
+                  idx * 75
+                );
+              });
+            }
+            if (res && res.snapshot) applySnapshot(res.snapshot);
+          } finally {
+            reserveTransferBusy = false;
+            batchReserveBtn.disabled = selectedRosterUids.size === 0;
+          }
+        });
+      }
       batchBar.querySelector("#btn-roster-batch-sell").addEventListener("click", async (ev) => {
         ev.stopPropagation();
         if (selectedRosterUids.size === 0 || !hasPyWebView()) return;
@@ -2237,11 +2437,13 @@
         const stageTxt = stageLabels[stageIdx] || "幼魚";
         const tierNum = Math.max(1, Math.min(6, Number(String(sp.tier || 1).replace(/[^\d]/g, "")) || 1));
         const variant = f.variant || "normal";
-        const varHtml = variant === "shiny"
-          ? '<span class="roster-variant-tag shiny">異色</span>'
-          : variant === "crystal"
-            ? '<span class="roster-variant-tag">水晶</span>'
-            : "";
+        const qRevealed = Boolean(f.quality_revealed);
+        const varHtml = renderQualityBadgeHtml(f.quality, qRevealed, {
+          lit: qRevealed,
+          crowned: stageIdx >= 2 && qRevealed
+        });
+        const starLv = Math.max(0, Math.min(5, Number(f.star_level || 0)));
+        const starHtml = starLv > 0 ? `<span class="card-badge">${starLv}★</span>` : "";
         const previewUrl = pixiApp.getPreviewUrl(sp.id || f.species_id, "fish", sp, variant);
         const cdSec = Math.max(0, Number(f.cooldown_remain || 0));
         const cdTxt = stageIdx === 0
@@ -2259,7 +2461,7 @@
         card.innerHTML =
           `<span class="roster-select-check">${isSelected ? "已選" : "選取"}</span>` +
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(label)}" /></div>` +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(label)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${varHtml}<span class="card-badge">${escapeHtml(stageTxt)}</span></span></div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(label)}</span><span style="display:inline-flex;align-items:center;gap:4px;">${varHtml}${starHtml}<span class="card-badge">${escapeHtml(stageTxt)}</span></span></div>` +
           `<div class="card-spec-grid">` +
             `<div class="card-spec-cell"><span>產出倒數</span><strong>${escapeHtml(cdTxt)}</strong></div>` +
             `<div class="card-spec-cell"><span>放生價值</span><strong>${escapeHtml(sellTxt)}</strong></div>` +
@@ -2457,13 +2659,323 @@
         recGrid.appendChild(card);
       }
       drawerCustom.appendChild(recGrid);
+
+      // 4) v5.1 15 Theme Pavilions moved into Fusion Lab (lazy per-pavilion recipe loading)
+      const pavTitle = document.createElement("div");
+      pavTitle.className = "section-title-row";
+      pavTitle.style.marginTop = "12px";
+      pavTitle.innerHTML = `<span>15 大主題分館合成配方</span><span>依等級門檻解鎖</span>`;
+      drawerCustom.appendChild(pavTitle);
+
+      const pavBar = document.createElement("div");
+      pavBar.className = "pavilion-bar";
+      for (const [pk, plabel] of FUSION_PAVILION_LIST) {
+        const pb = document.createElement("button");
+        pb.type = "button";
+        pb.className = `pavilion-pill${fusionPavilionFilter === pk ? " active" : ""}`;
+        pb.textContent = plabel;
+        pb.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          fusionPavilionFilter = pk;
+          if (!fusionPavilionCache[pk] && hasPyWebView() && root.pywebview.api.get_pavilion_fusion_recipes) {
+            const res = await root.pywebview.api.get_pavilion_fusion_recipes(pk, "");
+            if (res && Array.isArray(res.recipes)) fusionPavilionCache[pk] = res.recipes;
+          }
+          renderFusion();
+        });
+        pavBar.appendChild(pb);
+      }
+      drawerCustom.appendChild(pavBar);
+
+      const pavGrid = document.createElement("div");
+      pavGrid.className = "custom-grid";
+      const pavRecs = fusionPavilionCache[fusionPavilionFilter];
+      if (!pavRecs && hasPyWebView() && root.pywebview.api.get_pavilion_fusion_recipes) {
+        pavGrid.innerHTML = `<div style="font-size:12px;color:#7A5A3A;padding:8px;">載入分館合成配方中...</div>`;
+        root.pywebview.api.get_pavilion_fusion_recipes(fusionPavilionFilter, "").then((res) => {
+          fusionPavilionCache[fusionPavilionFilter] = (res && Array.isArray(res.recipes)) ? res.recipes : [];
+          if (activeTab === "fusion") renderFusion();
+        }).catch(() => {});
+      } else if (Array.isArray(pavRecs)) {
+        for (const r of pavRecs.slice(0, 24)) {
+          const locked = Number(st.level || 1) < Number(r.unlock_level || 20);
+          const needMap = {};
+          for (const iid of r.ingredients || []) needMap[iid] = (needMap[iid] || 0) + 1;
+          const hasItems = Object.keys(needMap).every((k) => Number(inv[k] || 0) >= needMap[k]);
+          const canAfford = Number(st.shells || 0) >= Number(r.cost_shells || 0) && Number(st.star_pearls || 0) >= Number(r.cost_pearls || 0);
+          const canCraft = !locked && pods.length < 3 && hasItems && canAfford;
+          const ingHtml = Object.keys(needMap).map((k) => {
+            const have = Number(inv[k] || 0);
+            const need = needMap[k];
+            const ok = have >= need;
+            return `<span class="ing-pill${ok ? " ok" : " missing"}" data-item-id="${escapeHtml(k)}" data-have="${have}" data-need="${need}" data-missing="${ok ? "0" : "1"}"><img class="ing-pill-img" loading="lazy" src="${getItemPreviewUrl(k)}" alt="" /><span class="ing-pill-name">${escapeHtml(getItemLabel(k))}</span><span class="ing-pill-count">${have}/${need}</span></span>`;
+          }).join("");
+          const card = document.createElement("div");
+          card.className = `card${locked ? " locked" : ""}`;
+          const fSpec = findFishSpec(r.result_species_id);
+          const previewUrl = fSpec ? pixiApp.getPreviewUrl(fSpec.id, "fish", fSpec) : "";
+          card.innerHTML =
+            (previewUrl ? `<div class="card-preview-box"><img class="card-preview" loading="lazy" src="${previewUrl}" alt="${escapeHtml(r.result_name)}" /></div>` : "") +
+            `<div class="card-title-row"><span class="card-title">${escapeHtml(r.result_name)}</span><span class="card-badge">T${r.tier || 3}</span></div>` +
+            `<div class="ing-list">${ingHtml}</div>` +
+            `<div class="card-sub">${Number(r.cost_shells || 0).toLocaleString()} 海貝${r.cost_pearls ? ` + ${r.cost_pearls} 珍珠` : ""}</div>` +
+            `<button class="card-btn" type="button" ${canCraft ? "" : "disabled"}>${locked ? `${LOCK_SVG}Lv.${r.unlock_level} 解鎖合成公式` : pods.length >= 3 ? "槽位已滿" : canCraft ? "開始分館融合" : "素材或貨幣不足"}</button>`;
+          card.querySelectorAll(".ing-pill[data-item-id]").forEach((pill) => {
+            pill.addEventListener("pointerenter", () => showItemSourceTooltip(pill.getAttribute("data-item-id"), pill, pill.getAttribute("data-have"), pill.getAttribute("data-need")));
+            pill.addEventListener("pointerleave", () => hideItemSourceTooltip());
+          });
+          if (canCraft) {
+            card.querySelector(".card-btn").addEventListener("click", async () => {
+              if (!hasPyWebView()) return;
+              const res = await root.pywebview.api.start_pavilion_fusion(r.result_species_id);
+              showToast((res && res.msg) || "");
+              if (res && res.snapshot) applySnapshot(res.snapshot);
+            });
+          }
+          pavGrid.appendChild(card);
+        }
+      }
+      drawerCustom.appendChild(pavGrid);
       startFusionTicker();
+    }
+
+    function renderReserve() {
+      const st = snapshot.state;
+      const pool = Array.isArray(st.reserve_pool) ? st.reserve_pool : [];
+      const cap = Math.max(30, Number(st.reserve_pool_cap || 30));
+      const nxt = st.reserve_pool_next_expand;
+      drawerTitle.textContent = "深海備用水池（無損休眠收藏）";
+      drawerMeta.textContent = `已收藏 ${pool.length} / ${cap} 格`;
+      drawerCustom.innerHTML = "";
+      drawerGrid.innerHTML = "";
+      drawerGrid.classList.remove("hidden");
+
+      const bar = document.createElement("div");
+      bar.className = "reserve-header-bar";
+      bar.innerHTML =
+        `<span>備用水池容量：<strong>${pool.length} / ${cap}</strong>（保留完整領養日期、暱稱、星級與產出履歷）</span>` +
+        (nxt
+          ? `<button id="btn-expand-reserve" type="button" class="card-btn" style="min-height:26px;padding:3px 12px;margin-top:0;">擴充至 ${nxt.target_cap} 格（${Number(nxt.cost_shells || 0).toLocaleString()} 海貝）</button>`
+          : `<span class="card-badge">已達最大 500 格</span>`);
+      const expBtn = bar.querySelector("#btn-expand-reserve");
+      if (expBtn) {
+        expBtn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          if (!hasPyWebView()) return;
+          const res = await root.pywebview.api.expand_reserve_pool();
+          showToast((res && res.msg) || "");
+          if (res && res.snapshot) applySnapshot(res.snapshot);
+        });
+      }
+      drawerCustom.appendChild(bar);
+
+      if (pool.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "card";
+        empty.style.gridColumn = "1 / -1";
+        empty.style.textAlign = "center";
+        empty.innerHTML = `<div class="card-sub">目前備用水池空空如也。點擊水箱內的魚隻開啟個人檔案卡，即可按「移入水池」安全收藏！</div>`;
+        drawerGrid.appendChild(empty);
+        return;
+      }
+
+      const nowMs = Date.now();
+      for (const [k, exp] of Array.from(recentReserveUids.entries())) {
+        if (exp <= nowMs) recentReserveUids.delete(k);
+      }
+
+      for (const f of pool) {
+        const spec = findFishSpec(f.species_id);
+        if (!spec) continue;
+        const name = (f.nickname && f.nickname.trim()) ? f.nickname.trim() : spec.name;
+        const previewUrl = pixiApp.getPreviewUrl(spec.id, "fish", spec, f.variant || "normal");
+        const qBadge = renderQualityBadgeHtml(f.quality, Boolean(f.quality_revealed), { lit: Boolean(f.quality_revealed), crowned: Number(f.stage || 0) >= 2 });
+        const starLv = Math.max(0, Math.min(5, Number(f.star_level || 0)));
+        const days = Math.max(1, Math.floor((Date.now() / 1000 - Number(f.adopted_at || Date.now() / 1000)) / 86400) + 1);
+        const isFresh = recentReserveUids.has(f.uid);
+        const card = document.createElement("div");
+        card.className = `card${isFresh ? " reserve-card-new" : ""}`;
+        card.innerHTML =
+          `<div class="card-preview-box"><img class="card-preview" loading="lazy" src="${previewUrl}" alt="${escapeHtml(name)}" /></div>` +
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(name)}</span>${starLv > 0 ? `<span class="card-badge">${starLv}★</span>` : ""}</div>` +
+          `<div class="q-badge-row">${qBadge}</div>` +
+          `<div class="card-sub">已陪伴 ${days} 天 · 累計 ${Number(f.total_value_shells || 0).toLocaleString()} 海貝 / ${Number(f.total_value_pearls || 0)} 珍珠</div>` +
+          `<button class="card-btn" type="button">放回目前水箱</button>`;
+        const retBtn = card.querySelector(".card-btn");
+        retBtn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          if (reserveTransferBusy || !hasPyWebView()) return;
+          const imgEl = card.querySelector(".card-preview");
+          const rect = (imgEl || card).getBoundingClientRect();
+          const startX = rect.left + rect.width * 0.5;
+          const startY = rect.top + rect.height * 0.5;
+          reserveTransferBusy = true;
+          retBtn.disabled = true;
+          try {
+            const res = await root.pywebview.api.retrieve_fish_from_reserve(f.uid, st.active_tank);
+            showToast((res && res.msg) || "");
+            if (res && res.ok) {
+              recentReserveUids.delete(f.uid);
+              card.classList.add("reserve-card-leaving");
+              if (root.LuminaAudio) root.LuminaAudio.playPearlCollect(false);
+              playFishArcToNav(previewUrl, startX, startY, '[data-tab="tanks"]', "+1");
+              await new Promise((resolve) => setTimeout(resolve, 200));
+              if (res.snapshot) applySnapshot(res.snapshot);
+              if (pixiApp.playReserveRetrieveFx) pixiApp.playReserveRetrieveFx(f.uid);
+            } else if (res && res.snapshot) {
+              applySnapshot(res.snapshot);
+            }
+          } finally {
+            reserveTransferBusy = false;
+            if (retBtn.isConnected) retBtn.disabled = false;
+          }
+        });
+        drawerGrid.appendChild(card);
+      }
+    }
+
+    function renderUpgradeWorkshop() {
+      const st = snapshot.state;
+      const fishes = Array.isArray(st.fish) ? st.fish : [];
+      const upMap = st.fish_upgrade_map || {};
+      drawerTitle.textContent = "Mstar 式拚升階工坊（絕不碎魚・祝福保底）";
+      drawerMeta.textContent = `海貝 ${Number(st.shells || 0).toLocaleString()} · 珍珠 ${Number(st.star_pearls || 0)}`;
+      drawerCustom.innerHTML = "";
+
+      if (fishes.length === 0) {
+        drawerCustom.innerHTML = `<div class="card"><div class="card-sub">目前水箱沒有可強化的魚隻。</div></div>`;
+        return;
+      }
+      if (!workshopSelectedUid || !fishes.some((f) => f.uid === workshopSelectedUid)) {
+        workshopSelectedUid = fishes[0].uid;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "workshop-wrap";
+
+      const list = document.createElement("div");
+      list.className = "workshop-list";
+      for (const f of fishes) {
+        const spec = findFishSpec(f.species_id);
+        if (!spec) continue;
+        const name = (f.nickname && f.nickname.trim()) ? f.nickname.trim() : spec.name;
+        const row = document.createElement("div");
+        row.className = `workshop-fish-item${f.uid === workshopSelectedUid ? " active" : ""}`;
+        const url = pixiApp.getPreviewUrl(spec.id, "fish", spec, f.variant || "normal");
+        const qBadge = renderQualityBadgeHtml(f.quality, Boolean(f.quality_revealed), { lit: Boolean(f.quality_revealed) });
+        row.innerHTML =
+          `<img src="${url}" alt="" />` +
+          `<div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</div><div style="display:flex;gap:4px;align-items:center;margin-top:2px;">${qBadge}<span style="font-size:11px;font-weight:700;">${Number(f.star_level || 0)}★</span></div></div>`;
+        row.addEventListener("click", () => {
+          workshopSelectedUid = f.uid;
+          workshopLastFx = null;
+          renderUpgradeWorkshop();
+        });
+        list.appendChild(row);
+      }
+
+      const selFish = fishes.find((f) => f.uid === workshopSelectedUid) || fishes[0];
+      const selSpec = findFishSpec(selFish.species_id) || {};
+      const selName = (selFish.nickname && selFish.nickname.trim()) ? selFish.nickname.trim() : (selSpec.name || selFish.species_id);
+      const info = upMap[selFish.uid] || { star_level: 0, upgrade_pity: 0, star: {}, quality_upgrade: {} };
+      const branch = workshopMode === "quality" ? (info.quality_upgrade || {}) : (info.star || {});
+      const pity = Math.max(0, Math.min(100, Number(info.upgrade_pity || 0)));
+
+      const stage = document.createElement("div");
+      stage.className = "workshop-stage";
+      const imgUrl = selSpec.id ? pixiApp.getPreviewUrl(selSpec.id, "fish", selSpec, selFish.variant || "normal") : "";
+      const modeBar =
+        `<div style="display:flex;gap:8px;justify-content:center;">` +
+          `<button id="ws-mode-star" type="button" class="filter-pill${workshopMode === "star" ? " active" : ""}">星級強化 (${info.star_level || 0}★→5★)</button>` +
+          `<button id="ws-mode-qual" type="button" class="filter-pill${workshopMode === "quality" ? " active" : ""}">品質突破 (常鱗→虹霓)</button>` +
+        `</div>`;
+
+      let detailHtml = "";
+      if (branch.can_upgrade) {
+        const haveIt = Number(branch.have_item_qty || 0);
+        const needIt = Number(branch.cost_item_qty || 1);
+        const okIt = haveIt >= needIt;
+        detailHtml =
+          `<div style="text-align:center;font-size:13px;font-weight:800;">成功率：<span style="color:#B86E10;font-size:16px;">${branch.rate_pct || 0}%</span>${pity >= 100 ? "（祝福滿額・本次必過！）" : ""}</div>` +
+          `<div class="ing-list" style="justify-content:center;">` +
+            `<span class="ing-pill ${Number(st.shells || 0) >= Number(branch.cost_shells || 0) ? "ok" : "missing"}">${Number(branch.cost_shells || 0).toLocaleString()} 海貝</span>` +
+            `<span class="ing-pill ${Number(st.star_pearls || 0) >= Number(branch.cost_pearls || 0) ? "ok" : "missing"}">${Number(branch.cost_pearls || 0)} 星輝珍珠</span>` +
+            `<span class="ing-pill ${okIt ? "ok" : "missing"}" data-item-id="${escapeHtml(branch.cost_item_id || "")}" data-have="${haveIt}" data-need="${needIt}" data-missing="${okIt ? "0" : "1"}"><img class="ing-pill-img" src="${getItemPreviewUrl(branch.cost_item_id || "")}" alt="" /><span class="ing-pill-name">${escapeHtml(branch.cost_item_name || "素材")}</span><span class="ing-pill-count">${haveIt}/${needIt}</span></span>` +
+          `</div>` +
+          `<button id="ws-do-upgrade" type="button" class="card-btn" style="align-self:center;min-width:190px;">立即凝萃升階</button>`;
+      } else {
+        detailHtml = `<div class="card-sub" style="text-align:center;">${escapeHtml(branch.reason || "已達最高階級！")}</div>`;
+      }
+
+      const fxBanner = workshopLastFx
+        ? `<div class="workshop-fx-banner ${workshopLastFx.success ? "ok" : "fail"}">${escapeHtml(workshopLastFx.msg)}</div>`
+        : "";
+
+      stage.innerHTML =
+        modeBar +
+        `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;">` +
+          `<img src="${imgUrl}" alt="" style="width:96px;height:72px;object-fit:contain;" />` +
+          `<div style="font-size:16px;font-weight:900;">${escapeHtml(selName)} · ${Number(info.star_level || 0)}★</div>` +
+          `<div class="q-badge-row">${renderQualityBadgeHtml(info.quality, Boolean(info.quality_revealed), { lit: Boolean(info.quality_revealed) })}</div>` +
+        `</div>` +
+        `<div style="font-size:12px;font-weight:800;display:flex;justify-content:space-between;"><span>祝福值保底（絕不碎魚）</span><span>${pity}% / 100%</span></div>` +
+        `<div class="workshop-pity-track"><div class="workshop-pity-fill" style="width:${pity}%;"></div></div>` +
+        fxBanner +
+        detailHtml;
+
+      if (workshopLastFx && workshopLastFx.triggerAnim) {
+        const sparkColor = workshopLastFx.success ? "#F6C46D" : "#7DD3FC";
+        const cnt = workshopLastFx.success ? 18 : 10;
+        for (let i = 0; i < cnt; i++) {
+          const sp = document.createElement("span");
+          sp.className = "workshop-spark";
+          const ang = (Math.PI * 2 * i) / cnt;
+          const dist = 48 + Math.random() * 68;
+          sp.style.background = sparkColor;
+          sp.style.setProperty("--dx", `${Math.round(Math.cos(ang) * dist)}px`);
+          sp.style.setProperty("--dy", `${Math.round(Math.sin(ang) * dist)}px`);
+          stage.appendChild(sp);
+        }
+        workshopLastFx.triggerAnim = false;
+      }
+
+      stage.querySelector("#ws-mode-star").addEventListener("click", () => {
+        workshopMode = "star";
+        renderUpgradeWorkshop();
+      });
+      stage.querySelector("#ws-mode-qual").addEventListener("click", () => {
+        workshopMode = "quality";
+        renderUpgradeWorkshop();
+      });
+      stage.querySelectorAll(".ing-pill[data-item-id]").forEach((pill) => {
+        const iid = pill.getAttribute("data-item-id");
+        if (!iid) return;
+        pill.addEventListener("pointerenter", () => showItemSourceTooltip(iid, pill, pill.getAttribute("data-have"), pill.getAttribute("data-need")));
+        pill.addEventListener("pointerleave", () => hideItemSourceTooltip());
+      });
+      const doBtn = stage.querySelector("#ws-do-upgrade");
+      if (doBtn) {
+        doBtn.addEventListener("click", async () => {
+          if (!hasPyWebView()) return;
+          const res = await root.pywebview.api.upgrade_fish_workshop(selFish.uid, workshopMode);
+          showToast((res && res.msg) || "");
+          if (res && res.detail) {
+            workshopLastFx = { success: Boolean(res.detail.success), msg: res.msg || "", triggerAnim: true };
+            if (root.LuminaAudio && res.detail.success) root.LuminaAudio.playLevelUp();
+          }
+          if (res && res.snapshot) applySnapshot(res.snapshot);
+        });
+      }
+
+      wrap.appendChild(list);
+      wrap.appendChild(stage);
+      drawerCustom.appendChild(wrap);
     }
 
     function renderCodex() {
       const st = snapshot.state;
       const allFish = cachedCatalogs.fish || [];
-      const codex = st.codex || {};
+      const codex = st.codex_v2 || {};
       const starsMap = st.species_stars || {};
       const pills = Object.keys(PAVILION_LABELS).map((k) => ({
         value: k,
@@ -2497,24 +3009,22 @@
       renderCodexCards(allFish, codex, starsMap);
     }
 
-    function renderCodexCards(allFish, codex, starsMap) {
+    function renderCodexCards(allFish, codexV2, starsMap) {
       let totalGot = 0;
-      let totalShiny = 0;
-      let totalCrystal = 0;
-      let totalCrown = 0;
-      let totalAstral = 0;
+      let totalAllCrown = 0;
+      let totalCrownBadges = 0;
       for (const f of allFish) {
-        const rec = codex[f.id];
+        const rec = codexV2[f.id];
         if (!rec) continue;
-        if (rec.normal) totalGot++;
-        if (rec.shiny) totalShiny++;
-        if (rec.crystal) totalCrystal++;
-        if (rec.crown) totalCrown++;
-        if (rec.astral) totalAstral++;
+        const seen = Array.isArray(rec.seen_qualities) ? rec.seen_qualities : [];
+        const crowned = Array.isArray(rec.crowned_qualities) ? rec.crowned_qualities : [];
+        if (seen.length > 0 || crowned.length > 0) totalGot++;
+        totalCrownBadges += crowned.length;
+        if (crowned.length >= 5) totalAllCrown++;
       }
 
-      drawerTitle.textContent = "深海魚類全圖鑑";
-      drawerMeta.textContent = `收錄 ${totalGot}/${allFish.length} · 異色 ${totalShiny} · 水晶 ${totalCrystal} · 皇冠 ${totalCrown} · 星輝 ${totalAstral}`;
+      drawerTitle.textContent = "深海魚類全圖鑑（養至皇冠點亮五階徽章）";
+      drawerMeta.textContent = `發現 ${totalGot}/${allFish.length} · 皇冠徽章 ${totalCrownBadges} · 全冠制霸 ${totalAllCrown}`;
 
       const msList = (snapshot && snapshot.state && snapshot.state.codex_milestones) || [];
       const nextMs = msList.find((m) => m.ready) || msList.find((m) => !m.claimed);
@@ -2549,8 +3059,9 @@
 
       const kw = codexSearch.toLowerCase();
       const filtered = allFish.filter((f) => {
-        const rec = codex[f.id];
-        if (codexOwnedOnly && !(rec && rec.normal)) return false;
+        const rec = codexV2[f.id] || {};
+        const discovered = (rec.seen_qualities && rec.seen_qualities.length > 0) || (rec.crowned_qualities && rec.crowned_qualities.length > 0);
+        if (codexOwnedOnly && !discovered) return false;
         if (codexFilter !== "all" && (f.pavilion || "base") !== codexFilter) return false;
         if (kw && !String(f.name || "").toLowerCase().includes(kw)) return false;
         return true;
@@ -2558,22 +3069,26 @@
       const visible = filtered.slice(0, codexVisibleCount);
       drawerGrid.innerHTML = "";
       for (const f of visible) {
-        const rec = codex[f.id] || {};
-        const discovered = Boolean(rec.normal);
+        const rec = codexV2[f.id] || {};
+        const seenSet = new Set(rec.seen_qualities || []);
+        const crownSet = new Set(rec.crowned_qualities || []);
+        const discovered = seenSet.size > 0 || crownSet.size > 0;
         const stars = Number(starsMap[f.id] || 0);
+        const pityPct = (Number(rec.pity_prism_bonus || 0) * 100).toFixed(1);
         const previewUrl = pixiApp.getPreviewUrl(f.id, "fish", f);
+        const badgesHtml = QUALITY_ORDER.map((q) =>
+          renderQualityBadgeHtml(q, true, {
+            crowned: crownSet.has(q),
+            seen: !crownSet.has(q) && seenSet.has(q)
+          })
+        ).join("");
         const card = document.createElement("div");
         card.className = `card${discovered ? "" : " locked"}`;
         card.innerHTML =
           `<div class="card-preview-box"><img class="card-preview" loading="lazy" decoding="async" src="${previewUrl}" alt="${escapeHtml(f.name)}" /></div>` +
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(discovered ? f.name : "未發現魚種")}</span>${stars > 0 ? `<span class="card-badge">★×${stars}</span>` : ""}</div>` +
-          `<div class="codex-chips">` +
-            `<span class="codex-chip${rec.normal ? " got" : ""}">原</span>` +
-            `<span class="codex-chip${rec.shiny ? " got shiny" : ""}">異</span>` +
-            `<span class="codex-chip${rec.crystal ? " got crystal" : ""}">晶</span>` +
-            `<span class="codex-chip${rec.crown ? " got" : ""}">冠</span>` +
-            `<span class="codex-chip${rec.astral ? " got shiny" : ""}">星</span>` +
-          `</div>`;
+          `<div class="card-title-row"><span class="card-title">${escapeHtml(discovered ? f.name : "未發現魚種")}</span>${stars > 0 ? `<span class="card-badge">圖鑑星 ×${stars}</span>` : ""}</div>` +
+          `<div class="q-badge-row">${badgesHtml}</div>` +
+          (crownSet.size >= 5 ? `<div class="q-all-crown-tag">全冠制霸</div>` : (Number(pityPct) > 0 ? `<div class="card-sub">虹霓保底 +${pityPct}%</div>` : ""));
         drawerGrid.appendChild(card);
       }
 
@@ -2587,7 +3102,7 @@
         moreBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
           codexVisibleCount += 48;
-          renderCodexCards(allFish, codex, starsMap);
+          renderCodexCards(allFish, codexV2, starsMap);
         });
         drawerGrid.appendChild(moreBtn);
       }
@@ -2596,47 +3111,309 @@
     function renderTalents() {
       const st = snapshot.state;
       const talents = cachedCatalogs.talents || [];
+      const branches = cachedCatalogs.talent_branches || {};
+      const byId = {};
+      for (const t of talents) byId[t.id] = t;
       const curRanks = st.talents || {};
-      const essence = Number(st.abyssal_essence || 0);
-      drawerTitle.textContent = "深海全域天賦樹（跨水箱永久生效）";
-      drawerMeta.textContent = `深淵精華：${essence} · 超越階級：+${st.transcendence_level || 0}`;
+      const pts = Number(st.talent_points || 0);
+      const respecCost = Number(st.talent_respec_cost || 0);
+      drawerTitle.textContent = "珊瑚島海潮星盤（28 節點原創療癒天賦樹）";
+      drawerMeta.textContent = `可用星辰點數：${pts} · 拖曳平移／滾輪縮放`;
       drawerCustom.innerHTML = "";
 
-      const banner = document.createElement("div");
-      banner.className = "synergy-banner";
-      banner.textContent = "皇冠魚「放歸大海」與「每週史詩委託」皆可獲得深淵精華；升級天賦立即套用至所有水箱。";
-      drawerCustom.appendChild(banner);
+      const getRank = (tid) => tid === "core_lumina" ? Math.max(1, Number(curRanks[tid] || 1)) : Math.max(0, Number(curRanks[tid] || 0));
+      const prereqMet = (t) => {
+        const reqs = Array.isArray(t.requires) ? t.requires : [];
+        if (reqs.length === 0) return true;
+        return t.requires_any ? reqs.some((r) => getRank(r) >= 1) : reqs.every((r) => getRank(r) >= 1);
+      };
 
-      const grid = document.createElement("div");
-      grid.className = "custom-grid";
+      if (!byId[starChartSelectedId] && talents.length > 0) {
+        starChartSelectedId = "core_lumina";
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "starchart-wrap";
+
+      const vp = document.createElement("div");
+      vp.className = "starchart-viewport";
+
+      if (uiAssetsMap.talent_chart_bg) {
+        const bgImg = document.createElement("img");
+        bgImg.className = "starchart-bg-img";
+        bgImg.src = uiAssetsMap.talent_chart_bg;
+        bgImg.alt = "";
+        vp.appendChild(bgImg);
+      }
+
+      const ctrls = document.createElement("div");
+      ctrls.className = "starchart-controls";
+      ctrls.innerHTML =
+        `<button id="sc-fullscreen-btn" type="button" class="starchart-ctrl-btn${starChartFullscreen ? " active" : ""}">${starChartFullscreen ? "縮小 (Esc)" : "全螢幕"}</button>` +
+        `<button id="sc-zoom-in" type="button" class="starchart-ctrl-btn">+</button>` +
+        `<button id="sc-zoom-out" type="button" class="starchart-ctrl-btn">-</button>` +
+        `<button id="sc-reset-view" type="button" class="starchart-ctrl-btn">重置視角</button>`;
+      vp.appendChild(ctrls);
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "starchart-svg");
+      svg.setAttribute("viewBox", "0 0 1000 780");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+
+      const defs = document.createElementNS(svgNS, "defs");
+      svg.appendChild(defs);
+
+      const gRoot = document.createElementNS(svgNS, "g");
+      const updateTransform = () => {
+        gRoot.setAttribute("transform", `translate(${500 + starChartPanX}, ${380 + starChartPanY}) scale(${starChartZoom}) translate(-500, -380)`);
+      };
+      updateTransform();
+
+      // Concentric pale-gold parchment compass rings (fallback backdrop)
+      for (const r of [110, 210, 315]) {
+        const c = document.createElementNS(svgNS, "circle");
+        c.setAttribute("cx", "500");
+        c.setAttribute("cy", "380");
+        c.setAttribute("r", String(r));
+        c.setAttribute("fill", "none");
+        c.setAttribute("stroke", "rgba(246, 196, 109, 0.20)");
+        c.setAttribute("stroke-width", "1.5");
+        c.setAttribute("stroke-dasharray", r === 210 ? "6 6" : "none");
+        gRoot.appendChild(c);
+      }
+
+      const dirLabels = [
+        [500, 32, "北・星鍵洋流線", "#7DD3FC"],
+        [905, 336, "東・豐饒潮汐線", "#FCD34D"],
+        [500, 762, "南・琉璃星蘊線", "#C4B5FD"],
+        [95, 336, "西・百寵共生線", "#6EE7B7"]
+      ];
+      for (const [lx, ly, txt, col] of dirLabels) {
+        const tl = document.createElementNS(svgNS, "text");
+        tl.setAttribute("x", String(lx));
+        tl.setAttribute("y", String(ly));
+        tl.setAttribute("text-anchor", "middle");
+        tl.setAttribute("fill", col);
+        tl.setAttribute("font-size", "16");
+        tl.setAttribute("font-weight", "800");
+        tl.textContent = txt;
+        gRoot.appendChild(tl);
+      }
+
+      // Constellation connecting lines
       for (const t of talents) {
-        const rank = Number(curRanks[t.id] || 0);
-        const maxRank = Number(t.max_rank || 5);
-        const cost = Number(t.base_cost || 10) + rank * Number(t.cost_step || 10);
-        const isMax = rank >= maxRank;
-        const canUp = !isMax && essence >= cost;
-        let dots = "";
-        for (let i = 0; i < maxRank; i++) {
-          dots += `<span class="rank-dot${i < rank ? " on" : ""}"></span>`;
+        const reqs = Array.isArray(t.requires) ? t.requires : [];
+        for (const reqId of reqs) {
+          const p = byId[reqId];
+          if (!p) continue;
+          const activeLine = getRank(reqId) >= 1 && getRank(t.id) >= 1;
+          const readyLine = getRank(reqId) >= 1 && getRank(t.id) === 0;
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", String(p.x));
+          line.setAttribute("y1", String(p.y));
+          line.setAttribute("x2", String(t.x));
+          line.setAttribute("y2", String(t.y));
+          line.setAttribute("stroke", activeLine ? "#F6C46D" : (readyLine ? "rgba(246, 196, 109, 0.56)" : "rgba(120, 152, 204, 0.34)"));
+          line.setAttribute("stroke-width", activeLine ? "3.8" : "2.2");
+          line.setAttribute("stroke-linecap", "round");
+          gRoot.appendChild(line);
         }
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML =
-          `<div class="card-title-row"><span class="card-title">${escapeHtml(t.name)}</span><span class="card-badge">${rank}/${maxRank}</span></div>` +
-          `<div class="rank-dots">${dots}</div>` +
-          `<div class="card-sub">${escapeHtml(t.desc)}<br>目前加成：+${Math.round(rank * Number(t.per_rank || 0) * 100)}%</div>` +
-          `<button class="card-btn" type="button" ${canUp ? "" : "disabled"}>${isMax ? "已滿級" : `升級（${cost} 晶粹）`}</button>`;
-        if (canUp) {
-          card.querySelector(".card-btn").addEventListener("click", async () => {
+      }
+
+      // 28 interactive nodes
+      for (const t of talents) {
+        const rank = getRank(t.id);
+        const maxRank = Number(t.max_rank || 1);
+        const isCore = t.id === "core_lumina";
+        const isKey = Boolean(t.is_keystone);
+        const met = prereqMet(t);
+        const isUnlocked = rank >= 1;
+        const isUnlockable = !isUnlocked && met && pts > 0;
+        const isSelected = t.id === starChartSelectedId;
+        const bMeta = branches[t.branch] || { color: "#F6C46D" };
+        const radius = isCore ? 32 : (isKey ? 30 : 21);
+
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", `starchart-node ${isUnlocked ? "state-unlocked" : (isUnlockable ? "state-unlockable" : "state-locked")}`);
+        g.setAttribute("data-talent-id", t.id);
+
+        if (isSelected) {
+          const selRing = document.createElementNS(svgNS, "circle");
+          selRing.setAttribute("cx", String(t.x));
+          selRing.setAttribute("cy", String(t.y));
+          selRing.setAttribute("r", String(radius + 8));
+          selRing.setAttribute("fill", "none");
+          selRing.setAttribute("stroke", "#FFF4C2");
+          selRing.setAttribute("stroke-width", "2.6");
+          selRing.setAttribute("stroke-dasharray", "5 4");
+          g.appendChild(selRing);
+        }
+
+        const ring = document.createElementNS(svgNS, "circle");
+        ring.setAttribute("class", "sc-node-ring");
+        ring.setAttribute("cx", String(t.x));
+        ring.setAttribute("cy", String(t.y));
+        ring.setAttribute("r", String(radius));
+        ring.setAttribute("fill", isUnlocked ? "#FDF7EC" : (met ? "#EFE7D8" : "#243B55"));
+        ring.setAttribute("stroke", isUnlocked ? "#F6C46D" : (isUnlockable ? "#FFE49A" : (met ? bMeta.color : "#4A6184")));
+        ring.setAttribute("stroke-width", isCore || isKey ? "3.8" : "2.6");
+        g.appendChild(ring);
+
+        const iconKey = t.icon || `talent_${t.id}`;
+        if (uiAssetsMap[iconKey]) {
+          const clipId = `sc-clip-${t.id}`;
+          const cp = document.createElementNS(svgNS, "clipPath");
+          cp.setAttribute("id", clipId);
+          const cc = document.createElementNS(svgNS, "circle");
+          cc.setAttribute("cx", String(t.x));
+          cc.setAttribute("cy", String(t.y));
+          cc.setAttribute("r", String(radius - 3));
+          cp.appendChild(cc);
+          defs.appendChild(cp);
+
+          const im = document.createElementNS(svgNS, "image");
+          im.setAttribute("href", uiAssetsMap[iconKey]);
+          im.setAttribute("x", String(t.x - radius + 3));
+          im.setAttribute("y", String(t.y - radius + 3));
+          im.setAttribute("width", String((radius - 3) * 2));
+          im.setAttribute("height", String((radius - 3) * 2));
+          im.setAttribute("preserveAspectRatio", "xMidYMid slice");
+          im.setAttribute("clip-path", `url(#${clipId})`);
+          g.appendChild(im);
+        } else {
+          // Clean minimal branch glyph fallback (zero plain dots)
+          const glyphColor = isUnlocked ? bMeta.color : (isUnlockable ? "#FDE68A" : "#8AA6CE");
+          const glyph = document.createElementNS(svgNS, "path");
+          if (t.branch === "north") {
+            glyph.setAttribute("d", `M${t.x - 8} ${t.y + 3} Q${t.x - 2} ${t.y - 7} ${t.x + 2} ${t.y} T${t.x + 8} ${t.y - 4}`);
+          } else if (t.branch === "east") {
+            glyph.setAttribute("d", `M${t.x} ${t.y - 8} L${t.x + 7} ${t.y} L${t.x} ${t.y + 8} L${t.x - 7} ${t.y} Z`);
+          } else if (t.branch === "south") {
+            glyph.setAttribute("d", `M${t.x} ${t.y - 8} L${t.x + 2.5} ${t.y - 2.5} L${t.x + 8} ${t.y} L${t.x + 2.5} ${t.y + 2.5} L${t.x} ${t.y + 8} L${t.x - 2.5} ${t.y + 2.5} L${t.x - 8} ${t.y} L${t.x - 2.5} ${t.y - 2.5} Z`);
+          } else {
+            glyph.setAttribute("d", `M${t.x - 7} ${t.y + 2} C${t.x - 7} ${t.y - 7} ${t.x + 7} ${t.y - 7} ${t.x + 7} ${t.y + 2} Q${t.x} ${t.y + 8} ${t.x - 7} ${t.y + 2} Z`);
+          }
+          glyph.setAttribute("fill", t.branch === "north" ? "none" : glyphColor);
+          glyph.setAttribute("stroke", glyphColor);
+          glyph.setAttribute("stroke-width", t.branch === "north" ? "2.6" : "1.2");
+          glyph.setAttribute("stroke-linecap", "round");
+          glyph.setAttribute("stroke-linejoin", "round");
+          g.appendChild(glyph);
+        }
+
+        const nameTxt = document.createElementNS(svgNS, "text");
+        nameTxt.setAttribute("x", String(t.x));
+        nameTxt.setAttribute("y", String(t.y + radius + 15));
+        nameTxt.setAttribute("text-anchor", "middle");
+        nameTxt.setAttribute("fill", isUnlocked ? "#FFF6D6" : "#CBD5E1");
+        nameTxt.setAttribute("font-size", isKey || isCore ? "13" : "11");
+        nameTxt.setAttribute("font-weight", isKey || isCore ? "800" : "700");
+        nameTxt.textContent = `${t.name} ${rank}/${maxRank}`;
+        g.appendChild(nameTxt);
+
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          starChartSelectedId = t.id;
+          renderTalents();
+        });
+        gRoot.appendChild(g);
+      }
+
+      svg.appendChild(gRoot);
+      vp.appendChild(svg);
+
+      // Pan & zoom controls (native DOM + wheel)
+      vp.addEventListener("pointerdown", (ev) => {
+        if (ev.target.closest(".starchart-node") || ev.target.closest(".starchart-ctrl-btn")) return;
+        starChartDragging = true;
+        starChartDragStartX = ev.clientX;
+        starChartDragStartY = ev.clientY;
+        starChartPanOriginX = starChartPanX;
+        starChartPanOriginY = starChartPanY;
+      });
+      vp.addEventListener("pointermove", (ev) => {
+        if (!starChartDragging) return;
+        starChartPanX = Math.max(-360, Math.min(360, starChartPanOriginX + (ev.clientX - starChartDragStartX)));
+        starChartPanY = Math.max(-280, Math.min(280, starChartPanOriginY + (ev.clientY - starChartDragStartY)));
+        updateTransform();
+      });
+      const stopScDrag = () => { starChartDragging = false; };
+      vp.addEventListener("pointerup", stopScDrag);
+      vp.addEventListener("pointerleave", stopScDrag);
+      vp.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        const delta = ev.deltaY < 0 ? 0.14 : -0.14;
+        starChartZoom = Math.max(0.6, Math.min(1.8, Number((starChartZoom + delta).toFixed(2))));
+        updateTransform();
+      }, { passive: false });
+
+      ctrls.querySelector("#sc-fullscreen-btn").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        setStarChartFullscreen(!starChartFullscreen);
+        renderTalents();
+      });
+      ctrls.querySelector("#sc-zoom-in").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        starChartZoom = Math.min(1.8, Number((starChartZoom + 0.18).toFixed(2)));
+        updateTransform();
+      });
+      ctrls.querySelector("#sc-zoom-out").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        starChartZoom = Math.max(0.6, Number((starChartZoom - 0.18).toFixed(2)));
+        updateTransform();
+      });
+      ctrls.querySelector("#sc-reset-view").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        starChartZoom = 1.0;
+        starChartPanX = 0;
+        starChartPanY = 0;
+        updateTransform();
+      });
+
+      // Right detail sidebar
+      const sel = byId[starChartSelectedId] || talents[0];
+      const side = document.createElement("div");
+      side.className = "starchart-side";
+      if (sel) {
+        const sRank = getRank(sel.id);
+        const sMax = Number(sel.max_rank || 1);
+        const sMet = prereqMet(sel);
+        const sCan = !sel.free_core && sRank < sMax && sMet && pts >= 1;
+        const bName = (branches[sel.branch] && branches[sel.branch].name) || sel.branch;
+        side.innerHTML =
+          `<div class="starchart-points-box"><span>剩餘星辰點數</span><span class="starchart-pts-val">${pts}</span></div>` +
+          `<div class="starchart-node-branch">${escapeHtml(bName)}${sel.is_keystone ? " · 大天賦" : ""}</div>` +
+          `<div class="starchart-node-title">${escapeHtml(sel.name)}</div>` +
+          `<div style="font-size:12px;font-weight:800;color:#8C6239;">目前階級：Lv.${sRank} / ${sMax}</div>` +
+          `<div class="starchart-node-desc">${escapeHtml(sel.desc)}</div>` +
+          `<button id="sc-upgrade-btn" type="button" class="card-btn" ${sCan ? "" : "disabled"}>${sel.free_core ? "初始免費啟動" : (sRank >= sMax ? "已達最高階" : (!sMet ? "需先點亮前置節點" : (pts < 1 ? "星辰點數不足" : "點亮節點 (-1 星辰點)")))}</button>` +
+          `<div style="flex:1;"></div>` +
+          `<button id="sc-respec-btn" type="button" class="card-btn secondary" ${respecCost > 0 ? "" : "disabled"}>${respecCost > 0 ? `星辰重置洗點（${respecCost.toLocaleString()} 海貝）` : "尚未投入星辰點數"}</button>`;
+        const upBtn = side.querySelector("#sc-upgrade-btn");
+        if (upBtn && sCan) {
+          upBtn.addEventListener("click", async () => {
             if (!hasPyWebView()) return;
-            const res = await root.pywebview.api.upgrade_talent(t.id);
-            showToast(res.msg || "");
-            if (res.snapshot) applySnapshot(res.snapshot);
+            const res = await root.pywebview.api.upgrade_talent(sel.id);
+            showToast((res && res.msg) || "");
+            if (res && res.ok && root.LuminaAudio) root.LuminaAudio.playLevelUp();
+            if (res && res.snapshot) applySnapshot(res.snapshot);
           });
         }
-        grid.appendChild(card);
+        const rsBtn = side.querySelector("#sc-respec-btn");
+        if (rsBtn && respecCost > 0) {
+          rsBtn.addEventListener("click", async () => {
+            if (!hasPyWebView()) return;
+            const res = await root.pywebview.api.respec_talents();
+            showToast((res && res.msg) || "");
+            if (res && res.snapshot) applySnapshot(res.snapshot);
+          });
+        }
       }
-      drawerCustom.appendChild(grid);
+
+      wrap.appendChild(vp);
+      wrap.appendChild(side);
+      drawerCustom.appendChild(wrap);
     }
 
     function renderStats() {
@@ -3094,6 +3871,9 @@
     function renderDrawer() {
       if (!snapshot || !activeTab) return;
       stopFusionTicker();
+      if (activeTab !== "talents" && starChartFullscreen) {
+        setStarChartFullscreen(false);
+      }
       if (activeTab !== "pets") hidePetUpgradeTooltip();
       if (activeTab !== "fusion" && activeTab !== "orders") hideItemSourceTooltip();
       drawerToolbar.classList.add("hidden");
@@ -3116,6 +3896,16 @@
       if (activeTab === "fusion") {
         drawerCustom.classList.remove("hidden");
         renderFusion();
+        return;
+      }
+      if (activeTab === "reserve") {
+        drawerCustom.classList.remove("hidden");
+        renderReserve();
+        return;
+      }
+      if (activeTab === "upgrade") {
+        drawerCustom.classList.remove("hidden");
+        renderUpgradeWorkshop();
         return;
       }
       if (activeTab === "talents") {
@@ -3305,6 +4095,13 @@
         showToast((res && res.msg) || "");
         if (res && res.ok) {
           pixiApp.spawnTimeSpringBurst(selectedFishUid);
+          if (Array.isArray(res.events)) {
+            for (const evItem of res.events) {
+              if (evItem && evItem.type === "quality_revealed" && pixiApp.triggerQualityRevealFx) {
+                pixiApp.triggerQualityRevealFx(evItem.fish_uid || selectedFishUid, evItem.quality);
+              }
+            }
+          }
           if (root.LuminaAudio) root.LuminaAudio.playPearlCollect(true);
         }
         if (res && res.snapshot) applySnapshot(res.snapshot);
@@ -3434,6 +4231,51 @@
           const res = await root.pywebview.api.remove_decor(uid);
           showToast((res && res.msg) || "");
           if (res && res.snapshot) applySnapshot(res.snapshot);
+        });
+      }
+
+      if (inspReserveBtn) {
+        inspReserveBtn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          if (reserveTransferBusy || !selectedFishUid || !hasPyWebView()) return;
+          const uid = selectedFishUid;
+          const fish = findFishRecord(uid);
+          const spec = fish ? findFishSpec(fish.species_id) : null;
+          const previewUrl = spec ? pixiApp.getPreviewUrl(spec.id, "fish", spec, (fish && fish.variant) || "normal") : (inspImg ? inspImg.src : "");
+          const fishPos = pixiApp.getFishScreenPos ? pixiApp.getFishScreenPos(uid) : null;
+          const inspRect = inspector ? inspector.getBoundingClientRect() : null;
+          const startX = fishPos ? fishPos.x : (inspRect ? inspRect.left + inspRect.width * 0.5 : window.innerWidth * 0.5);
+          const startY = fishPos ? fishPos.y : (inspRect ? inspRect.top + inspRect.height * 0.45 : window.innerHeight * 0.45);
+          reserveTransferBusy = true;
+          inspReserveBtn.disabled = true;
+          try {
+            const res = await root.pywebview.api.store_fish_in_reserve(uid);
+            showToast((res && res.msg) || "");
+            if (res && res.ok) {
+              closeInspector();
+              recentReserveUids.set(uid, Date.now() + 8000);
+              if (pixiApp.playReserveStoreFx) pixiApp.playReserveStoreFx(uid, startX, startY);
+              playFishArcToNav(previewUrl, startX, startY, '[data-tab="reserve"]', "+1");
+              if (root.LuminaAudio) root.LuminaAudio.playPearlCollect(false);
+            }
+            if (res && res.snapshot) applySnapshot(res.snapshot);
+          } finally {
+            reserveTransferBusy = false;
+            inspReserveBtn.disabled = false;
+          }
+        });
+      }
+
+      if (v51WelcomeClaim && v51WelcomeModal) {
+        v51WelcomeClaim.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          v51WelcomeModal.classList.add("hidden");
+          if (hasPyWebView() && root.pywebview.api.claim_v51_welcome_gift) {
+            const res = await root.pywebview.api.claim_v51_welcome_gift();
+            showToast((res && res.msg) || "");
+            if (res && res.ok && root.LuminaAudio) root.LuminaAudio.playLevelUp();
+            if (res && res.snapshot) applySnapshot(res.snapshot);
+          }
         });
       }
 
@@ -3656,7 +4498,13 @@
         for (const evId of ["mischievous_octopus", "pirate_crab", "drifting_chest", "lucky_merchant_bottle"]) {
           prioritySet.add(evId);
         }
-        if (boot.assets) await pixiApp.reloadAssets(boot.assets, Array.from(prioritySet));
+        for (const crownId of ["crown_normal", "crown_jade", "crown_azure", "crown_astral", "crown_prism"]) {
+          prioritySet.add(crownId);
+        }
+        if (boot.assets) {
+          applyUiAssetOverrides(boot.assets);
+          await pixiApp.reloadAssets(boot.assets, Array.from(prioritySet));
+        }
         if (pixiApp.markBootstrapped) pixiApp.markBootstrapped();
         if (boot.snapshot) applySnapshot(boot.snapshot);
         if (pixiApp.renderNow) pixiApp.renderNow();
@@ -3721,6 +4569,11 @@
           if (kind === "wheel") {
             if (nowMs - lastNativeDomWheelTs < 120) return;
             let node = document.elementFromPoint(cx, cy);
+            if (node && node.closest && node.closest(".starchart-viewport")) {
+              const scvp = node.closest(".starchart-viewport");
+              scvp.dispatchEvent(new WheelEvent("wheel", { deltaY: -Number(wheelDelta || 0) * 100, bubbles: true, cancelable: true }));
+              return;
+            }
             while (node && node !== document.body && node !== document.documentElement) {
               const cs = window.getComputedStyle(node);
               if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && node.scrollHeight > node.clientHeight + 4) {
@@ -3791,7 +4644,7 @@
               return;
             }
 
-            const clickable = el.closest("button, a, label, [data-tab], [data-roster-uid], [data-preset], [data-val], [data-evo-id], #offline-modal");
+            const clickable = el.closest("button, a, label, [data-tab], [data-roster-uid], [data-preset], [data-val], [data-evo-id], [data-talent-id], #offline-modal");
             if (clickable && !clickable.disabled) {
               if (clickable === offlineModal) {
                 offlineModal.classList.add("hidden");
@@ -3800,6 +4653,11 @@
                     if (res && res.snapshot) applySnapshot(res.snapshot);
                   }).catch(() => {});
                 }
+                return;
+              }
+              if (clickable.hasAttribute && clickable.hasAttribute("data-talent-id")) {
+                starChartSelectedId = clickable.getAttribute("data-talent-id");
+                renderTalents();
                 return;
               }
               clickable.click();
@@ -3830,7 +4688,8 @@
           showToast(msg);
         },
         reloadAssets(manifest) {
-          pixiApp.reloadAssets(manifest);
+          applyUiAssetOverrides(manifest);
+          pixiApp.reloadAssets(manifest, ["crown_normal", "crown_jade", "crown_azure", "crown_astral", "crown_prism"]);
           showToast("已重新掃描 assets 素材！");
         },
         syncFullState(snap) {

@@ -39,6 +39,7 @@ EXCLUDED_DIRS = frozenset({
     "_internal",
     "tests",
     "art_backup",
+    "ui_blueprints",
     "node_modules",
     ".venv",
     "venv",

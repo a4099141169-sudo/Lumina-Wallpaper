@@ -1,4 +1,4 @@
-"""Tests for v5.0 carnival bubble-cartoon top toolbar & hover-only animated icons."""
+"""Tests for v5.1 Coral Island Storybook 17-button top toolbar & hover-only animated icons."""
 
 from __future__ import annotations
 
@@ -18,7 +18,9 @@ NAV_THEME_CLASSES = (
     "nav-orders",
     "nav-decor",
     "nav-tanks",
+    "nav-reserve",
     "nav-fusion",
+    "nav-upgrade",
     "nav-codex",
     "nav-talents",
     "nav-stats",
@@ -37,17 +39,21 @@ def test_carnival_toolbar_has_15_full_color_bubble_icons_and_palettes() -> None:
 
     nav_block = html[html.index('id="top-nav"') : html.index("</nav>")]
     icons = re.findall(r'<svg class="nav-ic"[^>]*>(.*?)</svg>', nav_block, re.DOTALL)
-    assert len(icons) == 15, f"Expected 15 full-color .nav-ic SVGs, found {len(icons)}"
+    assert len(icons) == 17, f"Expected 17 .nav-ic SVGs, found {len(icons)}"
     assert "currentColor" not in nav_block, "Monochrome currentColor icon should be replaced"
 
-    # Distinct theme classes in both HTML and CSS
+    # Distinct theme classes & assets/ui hot-load tags in both HTML and CSS
     for cls in NAV_THEME_CLASSES:
         assert cls in nav_block, f"Missing {cls} in index.html"
         assert f".{cls}" in css, f"Missing .{cls} palette rule in style.css"
 
+    # Coral Island storybook palette (#FDF7EC + #8C6239)
+    assert "#fdf7ec" in css.lower()
+    assert "#8c6239" in css.lower()
+
     # Every icon SVG should be uniquely crafted (no copy-paste duplicates)
     normalized = {re.sub(r"\s+", " ", ic).strip() for ic in icons}
-    assert len(normalized) == 15, "Each nav icon SVG must be individually designed"
+    assert len(normalized) == 17, "Each nav icon SVG must be individually designed"
 
     # Ensure no pure black or shadowBlur in toolbar assets
     assert "#000000" not in html.lower()

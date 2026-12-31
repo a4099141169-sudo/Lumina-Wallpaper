@@ -25,7 +25,14 @@ from core.event_engine import EventEngine
 from core.fusion_engine import FusionEngine
 from core.input_engine import InputProcessor
 from core.progression_manager import ProgressionManager
-from core.save_manager import SCHEMA_VERSION, _ensure_fish_profile, normalize_target_fps
+from core.save_manager import (
+    DEPRECATED_SETTING_KEYS,
+    QUALITY_TIERS,
+    SCHEMA_VERSION,
+    _ensure_fish_profile,
+    calc_talent_points_for_level,
+    normalize_target_fps,
+)
 from core.talent_manager import TalentManager
 from core.updater import read_local_version
 
@@ -37,6 +44,61 @@ PET_MAX_LEVEL = 20
 FOOD_MAX_LEVEL = 10
 TANK_MAX_FISH_BONUS = 5
 TANK_MAX_PET_BONUS = 2
+
+QUALITY_NAMES: dict[str, str] = {
+    "normal": "常鱗",
+    "jade": "碧輝",
+    "azure": "琉璃",
+    "astral": "星輝",
+    "prism": "虹霓",
+}
+QUALITY_BASE_WEIGHTS: dict[str, float] = {
+    "normal": 55.0,
+    "jade": 26.0,
+    "azure": 12.0,
+    "astral": 5.5,
+    "prism": 1.5,
+}
+QUALITY_VALUE_MULT: dict[str, float] = {
+    "normal": 1.0,
+    "jade": 1.25,
+    "azure": 1.60,
+    "astral": 2.20,
+    "prism": 3.20,
+}
+QUALITY_CROWN_MULT: dict[str, float] = {
+    "normal": 2.0,
+    "jade": 2.5,
+    "azure": 3.2,
+    "astral": 4.0,
+    "prism": 5.0,
+}
+FUSION_ONLY_PAVILIONS = frozenset({
+    "zodiac",
+    "shengxiao",
+    "solar_terms",
+    "tarot",
+    "crystal_matrix",
+    "botanical",
+    "steampunk",
+    "patisserie",
+    "art_gallery",
+    "mythology",
+    "biolum",
+    "seasonal",
+    "evolution_branch",
+    "ocean_kingdom",
+    "celestial",
+})
+UPGRADE_STAR_RATES: tuple[float, ...] = (0.80, 0.60, 0.40, 0.25, 0.25)
+UPGRADE_QUALITY_RATES: tuple[float, ...] = (0.80, 0.60, 0.40, 0.25)
+RESERVE_POOL_TIERS: tuple[tuple[int, int], ...] = (
+    (30, 0),
+    (50, 15000),
+    (100, 60000),
+    (200, 250000),
+    (500, 1200000),
+)
 _FIXED_RULE_PETS = frozenset({
     "pet_otter_trader",
     "pet_octo_post",
@@ -146,6 +208,15 @@ class SimulationEngine:
                     except ValueError:
                         pass
         self.next_drop_id = max_drop_num + 1
+        self._drop_items_by_tier: dict[int, list[str]] = {}
+        for _f in self.fish_list:
+            _d = _f.get("drop") or {}
+            _iid = str(_d.get("item_id") or "")
+            if _iid and _f.get("pavilion") not in FUSION_ONLY_PAVILIONS:
+                _t = max(1, min(6, int(_f.get("tier", 1) or 1)))
+                bucket_ids = self._drop_items_by_tier.setdefault(_t, [])
+                if _iid not in bucket_ids:
+                    bucket_ids.append(_iid)
         self._sync_active_mirrors()
         self._ensure_daily_rollover()
         self.economy.ensure_daily_orders(self.state, extra_slots=self._daily_order_extra_slots())
@@ -221,11 +292,19 @@ class SimulationEngine:
             "daily_milestones": {"date": "", "combo30": False, "fever": False, "pomodoro": False},
             "fusion_pods": [],
             "codex": {},
+            "codex_v2": {},
+            "_legacy_codex_v16": {},
             "codex_milestones_claimed": [],
             "achievements_claimed": [],
             "pet_skill_state": {"lobster_tide_date": "", "sneezy_last_ts": 0.0},
             "species_stars": {},
-            "talents": {},
+            "talents": {"core_lumina": 1},
+            "talent_points": calc_talent_points_for_level(1),
+            "reserve_pool": [],
+            "reserve_pool_cap": 30,
+            "v51_migration_notice_seen": True,
+            "v51_welcome_gift_claimed": True,
+            "v51_migration_summary": {},
             "transcendence_level": 0,
             "stats": {
                 "total_keys": 0,
@@ -275,13 +354,18 @@ class SimulationEngine:
             "tank_expansions", "active_tank", "unlocked_tanks", "next_fish_uid", "next_decor_uid", "inventory",
             "owned_pets", "pet_levels", "owned_decor", "decor_inventory", "decor_presets", "daily_orders",
             "weekly_orders", "daily_milestones", "fusion_pods",
-            "codex", "codex_milestones_claimed", "achievements_claimed", "pet_skill_state", "species_stars", "talents",
+            "codex", "codex_v2", "_legacy_codex_v16", "codex_milestones_claimed", "achievements_claimed",
+            "pet_skill_state", "species_stars", "talents", "_legacy_talents_v16", "talent_points",
+            "reserve_pool", "reserve_pool_cap",
+            "v51_migration_notice_seen", "v51_welcome_gift_claimed", "v51_migration_summary",
             "transcendence_level", "stats", "settings",
         ):
             if key in saved:
                 st[key] = saved[key]
 
         raw_settings = dict(st.get("settings") or {})
+        for dep_key in DEPRECATED_SETTING_KEYS:
+            raw_settings.pop(dep_key, None)
         raw_settings["display_fish_limit"] = max(15, min(150, int(raw_settings.get("display_fish_limit", 30))))
         raw_settings.setdefault("auto_rotate_min", 0)
         raw_settings.setdefault("daylight_mode", "auto")
@@ -418,6 +502,20 @@ class SimulationEngine:
                     next_uid += 1
         st["next_decor_uid"] = next_uid
         st["tanks"] = tanks_out
+        st["codex_v2"] = dict(st.get("codex_v2") or {})
+        st["reserve_pool"] = [
+            _ensure_fish_profile(f, now_ts)
+            for f in (st.get("reserve_pool") or [])
+            if isinstance(f, dict) and f.get("species_id") in self.fish_by_id
+        ]
+        st["reserve_pool_cap"] = max(30, int(st.get("reserve_pool_cap", 30) or 30))
+        st["talents"] = dict(st.get("talents") or {})
+        self.talents.ensure_core_unlocked(st)
+        if "talent_points" not in saved or saved.get("talent_points") is None:
+            spent = self.talents.get_spent_points(st)
+            st["talent_points"] = max(0, calc_talent_points_for_level(int(st["level"])) - spent)
+        else:
+            st["talent_points"] = max(0, int(st.get("talent_points", 0) or 0))
         return st
 
     def _active_bucket(self) -> dict[str, Any]:
@@ -747,11 +845,18 @@ class SimulationEngine:
                 else 0.10
             )
         beauty = self.get_beauty_score(tid)
-        beauty_bonus = 0.15 if beauty >= 120 else (0.08 if beauty >= 60 else 0.0)
+        beauty_base = 0.15 if beauty >= 120 else (0.08 if beauty >= 60 else 0.0)
+        beauty_bonus = beauty_base * (1.0 + self.talents.get_bonus(self.state, "w3_decor_aura"))
         tspec = self.tanks_by_id.get(tid, {})
         tank_bonus = float(tspec.get("value_bonus", 0.0))
         sets_bonus = len(self.get_active_sets(tid)) * 0.12
-        talent_bonus = self.talents.get_bonus(self.state, "tal_pearl_yield")
+        # v5.1 Star Chart value bonuses
+        shell_tide_bonus = self.talents.get_bonus(self.state, "e1_shell_tide")
+        crown_count = sum(1 for f in b.get("fish", []) if int(f.get("stage", 0) or 0) >= 2)
+        crown_glory_bonus = min(0.30, crown_count * self.talents.get_bonus(self.state, "e6_crown_glory"))
+        reserve_crowns = sum(1 for f in (self.state.get("reserve_pool") or []) if int(f.get("stage", 0) or 0) >= 2)
+        reserve_harmony_bonus = min(0.20, (reserve_crowns // 10) * self.talents.get_bonus(self.state, "w5_reserve_harmony"))
+        talent_bonus = shell_tide_bonus + crown_glory_bonus + reserve_harmony_bonus
         trans_bonus = int(self.state.get("transcendence_level", 0) or 0) * 0.01
 
         pet_bonus = 0.0
@@ -801,6 +906,507 @@ class SimulationEngine:
     def upgrade_talent(self, talent_id: str) -> tuple[bool, str]:
         return self.talents.upgrade(self.state, talent_id)
 
+    def respec_talents(self) -> tuple[bool, str]:
+        return self.talents.respec(self.state, self.economy)
+
+    def is_shop_fish(self, spec: dict[str, Any] | None) -> bool:
+        if not spec:
+            return False
+        return str(spec.get("pavilion") or "") not in FUSION_ONLY_PAVILIONS
+
+    def get_quality_probabilities(
+        self,
+        species_id: str | None = None,
+        tank_id: str | None = None,
+    ) -> dict[str, float]:
+        """Compute current 5-tier blind-raise quality probabilities (normalized to sum 1.0)."""
+        tid = tank_id or self.state["active_tank"]
+        food_lv = self.get_food_level()
+        food_t = max(0.0, min(1.0, (food_lv - 1) / float(max(1, FOOD_MAX_LEVEL - 1))))
+
+        # Base weights: normal 55 / jade 26 / azure 12 / astral 5.5 / prism 1.5
+        w_normal = QUALITY_BASE_WEIGHTS["normal"] * (1.0 - 0.35 * food_t)
+        w_jade = QUALITY_BASE_WEIGHTS["jade"] * (1.0 + 0.15 * food_t)
+        w_azure = QUALITY_BASE_WEIGHTS["azure"] * (1.0 + 0.55 * food_t)
+        w_astral = QUALITY_BASE_WEIGHTS["astral"] * (1.0 + 0.85 * food_t)
+        w_prism = QUALITY_BASE_WEIGHTS["prism"] * (1.0 + 1.40 * food_t)
+
+        # Star Chart South branch buffs
+        prism_sense = self.talents.get_bonus(self.state, "s1_prism_sense")
+        star_bless = self.talents.get_bonus(self.state, "s2_star_blessing")
+        w_jade *= (1.0 + prism_sense)
+        w_azure *= (1.0 + prism_sense)
+        w_astral *= (1.0 + star_bless)
+        w_prism *= (1.0 + star_bless)
+
+        # Tank & pet gentle luck bonuses
+        if tid == "tank04_sakura":
+            w_azure *= 1.15
+            w_astral *= 1.15
+            w_prism *= 1.25
+        if self.has_equipped_pet("pet_crane_shrine", tid):
+            mult = 1.15 + 0.05 * self.get_pet_power_mult("pet_crane_shrine")
+            w_astral *= mult
+            w_prism *= mult
+        if self.has_equipped_pet("pet_phoenix_fish", tid):
+            w_astral *= 1.35
+            w_prism *= 1.50
+        if self.has_pet_anywhere("pet_wyrm_aurora"):
+            w_prism *= 1.20
+
+        weights = {
+            "normal": max(1.0, w_normal),
+            "jade": max(0.5, w_jade),
+            "azure": max(0.5, w_azure),
+            "astral": max(0.2, w_astral),
+            "prism": max(0.1, w_prism),
+        }
+        total = sum(weights.values())
+        probs = {q: weights[q] / total for q in QUALITY_TIERS}
+
+        # Soft species pity adds directly to prism probability, trimmed from normal
+        if species_id:
+            rec_v2 = (self.state.get("codex_v2") or {}).get(species_id)
+            if isinstance(rec_v2, dict):
+                pity = max(0.0, float(rec_v2.get("pity_prism_bonus", 0.0) or 0.0))
+                if pity > 0.0:
+                    add_p = min(pity, max(0.0, probs["normal"] - 0.05))
+                    probs["prism"] += add_p
+                    probs["normal"] -= add_p
+        return probs
+
+    def _quality_to_legacy_variant(self, quality: str | None) -> str:
+        if quality in ("astral", "prism"):
+            return "crystal"
+        if quality in ("jade", "azure"):
+            return "shiny"
+        return "normal"
+
+    def _record_codex_v2(
+        self,
+        species_id: str,
+        quality: str | None,
+        crowned: bool = False,
+        update_pity: bool = False,
+    ) -> None:
+        codex_v2 = self.state.setdefault("codex_v2", {})
+        rec = codex_v2.setdefault(
+            species_id,
+            {"seen_qualities": [], "crowned_qualities": [], "pity_prism_bonus": 0.0},
+        )
+        seen = list(rec.get("seen_qualities") or [])
+        cr = list(rec.get("crowned_qualities") or [])
+        if quality in QUALITY_TIERS:
+            if quality not in seen:
+                seen.append(quality)
+            if crowned and quality not in cr:
+                cr.append(quality)
+        rec["seen_qualities"] = [q for q in QUALITY_TIERS if q in seen]
+        rec["crowned_qualities"] = [q for q in QUALITY_TIERS if q in cr]
+        if update_pity and quality in QUALITY_TIERS:
+            if quality == "prism":
+                rec["pity_prism_bonus"] = 0.0
+            else:
+                step = self.talents.get_bonus(self.state, "s3_pity_warmth") or 0.003
+                rec["pity_prism_bonus"] = round(min(0.50, float(rec.get("pity_prism_bonus", 0.0) or 0.0) + step), 4)
+
+    def _reveal_fish_quality(self, fish: dict[str, Any], tank_id: str) -> dict[str, Any]:
+        """Unveil a baby fish's blind-raise quality upon growing into an adult."""
+        if fish.get("quality_revealed") and fish.get("quality") in QUALITY_TIERS:
+            return {"quality": fish["quality"], "quality_name": QUALITY_NAMES[fish["quality"]], "already": True}
+        sid = str(fish["species_id"])
+        hidden = fish.get("hidden_quality")
+        is_fused = bool(fish.get("from_fusion"))
+        if hidden in QUALITY_TIERS:
+            chosen = str(hidden)
+        else:
+            probs = self.get_quality_probabilities(species_id=sid, tank_id=tank_id)
+            if is_fused and self.talents.is_keystone_active(self.state, "s7_keystone_creator"):
+                # Guaranteed >= jade for fused fish
+                rem = max(1e-6, 1.0 - probs["normal"])
+                probs = {
+                    "normal": 0.0,
+                    "jade": probs["jade"] / rem,
+                    "azure": probs["azure"] / rem,
+                    "astral": probs["astral"] / rem,
+                    "prism": probs["prism"] / rem,
+                }
+            r = self.rng.random()
+            acc = 0.0
+            chosen = "normal"
+            for q in QUALITY_TIERS:
+                acc += probs[q]
+                if r <= acc:
+                    chosen = q
+                    break
+        fish["quality"] = chosen
+        fish["quality_revealed"] = True
+        fish["hidden_quality"] = None
+        fish["variant"] = self._quality_to_legacy_variant(chosen)
+        self._record_codex_v2(sid, chosen, crowned=False, update_pity=(hidden not in QUALITY_TIERS))
+        self._record_codex(sid, variant=fish["variant"], stage=int(fish.get("stage", 1) or 1))
+        return {
+            "fish_uid": fish.get("uid"),
+            "species_id": sid,
+            "quality": chosen,
+            "quality_name": QUALITY_NAMES[chosen],
+            "already": False,
+        }
+
+    def get_fish_upgrade_info(self, fish_uid: str) -> dict[str, Any] | None:
+        fish = next((f for f in self._active_bucket()["fish"] if f.get("uid") == fish_uid), None)
+        if not fish:
+            return None
+        spec = self.fish_by_id.get(fish["species_id"], {})
+        drop_spec = spec.get("drop") or {}
+        drop_item_id = str(drop_spec.get("item_id") or "")
+        drop_item_name = str(drop_spec.get("item_name") or "掉落素材")
+        star_lv = max(0, min(5, int(fish.get("star_level", 0) or 0)))
+        quality = fish.get("quality") if fish.get("quality_revealed") else None
+        q_idx = QUALITY_TIERS.index(quality) if quality in QUALITY_TIERS else -1
+        pity = max(0, min(100, int(fish.get("upgrade_pity", 0) or 0)))
+        grace = self.talents.get_bonus(self.state, "s5_upgrade_grace")
+        pity_mult = 1.0 + self.talents.get_bonus(self.state, "s6_pity_surge")
+        base_shells = max(1200, int(((spec.get("cost") or {}).get("shells", 1000)) or 1000))
+
+        star_info: dict[str, Any]
+        if star_lv >= 5:
+            star_info = {"can_upgrade": False, "maxed": True}
+        else:
+            rate = 1.0 if pity >= 100 else min(1.0, UPGRADE_STAR_RATES[star_lv] + grace)
+            shells_cost = int(round(base_shells * (0.45 * (1.8 ** star_lv))))
+            pearls_cost = 1 + star_lv
+            item_qty = 1 + star_lv
+            star_info = {
+                "can_upgrade": True,
+                "maxed": False,
+                "target_star": star_lv + 1,
+                "rate_pct": int(round(rate * 100)),
+                "cost_shells": shells_cost,
+                "cost_pearls": pearls_cost,
+                "cost_item_id": drop_item_id,
+                "cost_item_name": drop_item_name,
+                "cost_item_qty": item_qty,
+                "have_item_qty": int((self.state.get("inventory") or {}).get(drop_item_id, 0)),
+                "pity_on_fail": int(round(20 * pity_mult)),
+            }
+
+        qual_info: dict[str, Any]
+        if not fish.get("quality_revealed") or q_idx < 0:
+            qual_info = {"can_upgrade": False, "maxed": False, "reason": "請先將幼魚養至成魚完成鑑定"}
+        elif q_idx >= len(QUALITY_TIERS) - 1:
+            qual_info = {"can_upgrade": False, "maxed": True}
+        else:
+            target_q = QUALITY_TIERS[q_idx + 1]
+            rate = 1.0 if pity >= 100 else min(1.0, UPGRADE_QUALITY_RATES[q_idx] + grace)
+            shells_cost = int(round(base_shells * (0.85 * (2.1 ** q_idx))))
+            pearls_cost = 2 + q_idx * 2
+            item_qty = 2 + q_idx
+            qual_info = {
+                "can_upgrade": True,
+                "maxed": False,
+                "current_quality": quality,
+                "current_quality_name": QUALITY_NAMES[quality],
+                "target_quality": target_q,
+                "target_quality_name": QUALITY_NAMES[target_q],
+                "rate_pct": int(round(rate * 100)),
+                "cost_shells": shells_cost,
+                "cost_pearls": pearls_cost,
+                "cost_item_id": drop_item_id,
+                "cost_item_name": drop_item_name,
+                "cost_item_qty": item_qty,
+                "have_item_qty": int((self.state.get("inventory") or {}).get(drop_item_id, 0)),
+                "pity_on_fail": int(round(20 * pity_mult)),
+            }
+
+        return {
+            "fish_uid": fish_uid,
+            "star_level": star_lv,
+            "upgrade_pity": pity,
+            "quality": quality,
+            "quality_revealed": bool(fish.get("quality_revealed")),
+            "star": star_info,
+            "quality_upgrade": qual_info,
+        }
+
+    def upgrade_fish_workshop(self, fish_uid: str, mode: str = "star") -> tuple[bool, str, dict[str, Any]]:
+        """Mstar-style non-destructive upgrade workshop (never breaks fish, pity 100% guarantee)."""
+        fish = next((f for f in self._active_bucket()["fish"] if f.get("uid") == fish_uid), None)
+        if not fish:
+            return False, "找不到該條魚", {"success": False}
+        info = self.get_fish_upgrade_info(fish_uid)
+        if info is None:
+            return False, "找不到該條魚", {"success": False}
+
+        spec = self.fish_by_id.get(fish["species_id"], {})
+        name = (fish.get("nickname") or "").strip() or spec.get("name", fish["species_id"])
+        branch = info["quality_upgrade"] if mode == "quality" else info["star"]
+        if not branch.get("can_upgrade"):
+            return False, branch.get("reason") or "已達最高階級", {"success": False}
+
+        cost = {"shells": branch["cost_shells"], "star_pearls": branch["cost_pearls"]}
+        if not self.economy.can_afford(self.state, cost):
+            return False, f"貨幣不足（需要 {cost['shells']:,} 海貝 + {cost['star_pearls']} 珍珠）", {"success": False}
+        item_id = branch["cost_item_id"]
+        item_qty = int(branch["cost_item_qty"])
+        inv = self.state.setdefault("inventory", {})
+        if item_id and int(inv.get(item_id, 0)) < item_qty:
+            return False, f"{branch['cost_item_name']} 不足 ({int(inv.get(item_id, 0))}/{item_qty})", {"success": False}
+
+        self.economy.spend(self.state, cost)
+        if item_id:
+            inv[item_id] = int(inv.get(item_id, 0)) - item_qty
+            if inv[item_id] <= 0:
+                inv.pop(item_id, None)
+
+        pity = int(fish.get("upgrade_pity", 0) or 0)
+        rate = float(branch["rate_pct"]) / 100.0
+        guaranteed = pity >= 100
+        success = guaranteed or (self.rng.random() < rate)
+
+        if not success:
+            gain = int(branch["pity_on_fail"])
+            fish["upgrade_pity"] = min(100, pity + gain)
+            self._sync_active_mirrors()
+            return (
+                True,
+                f"{name} 凝萃差一點點！魚兒平安無恙，祝福值 +{gain}%（目前 {fish['upgrade_pity']}%）",
+                {"success": False, "mode": mode, "pity_gain": gain, "upgrade_pity": fish["upgrade_pity"]},
+            )
+
+        fish["upgrade_pity"] = 0
+        if mode == "quality":
+            target_q = str(branch["target_quality"])
+            fish["quality"] = target_q
+            fish["quality_revealed"] = True
+            fish["variant"] = self._quality_to_legacy_variant(target_q)
+            self._record_codex_v2(fish["species_id"], target_q, crowned=(int(fish.get("stage", 0)) >= 2))
+            self._record_codex(fish["species_id"], variant=fish["variant"], stage=int(fish.get("stage", 0)))
+            self._sync_active_mirrors()
+            return (
+                True,
+                f"突破成功！{name} 蛻變為【{QUALITY_NAMES[target_q]}】！",
+                {"success": True, "mode": "quality", "quality": target_q, "quality_name": QUALITY_NAMES[target_q], "upgrade_pity": 0},
+            )
+
+        jump = 2 if (
+            self.talents.is_keystone_active(self.state, "s7_keystone_creator")
+            and int(fish.get("star_level", 0) or 0) < 4
+            and self.rng.random() < 0.20
+        ) else 1
+        new_star = min(5, int(fish.get("star_level", 0) or 0) + jump)
+        fish["star_level"] = new_star
+        self._sync_active_mirrors()
+        jump_note = "（虹霓奇蹟連跳 2 星！）" if jump == 2 else ""
+        return (
+            True,
+            f"強化成功！{name} 升至 {new_star} 星！{jump_note}",
+            {"success": True, "mode": "star", "star_level": new_star, "jump": jump, "upgrade_pity": 0},
+        )
+
+    def get_reserve_pool_next_expand(self) -> dict[str, int] | None:
+        cur_cap = max(30, int(self.state.get("reserve_pool_cap", 30) or 30))
+        for cap, cost in RESERVE_POOL_TIERS:
+            if cap > cur_cap:
+                return {"target_cap": cap, "cost_shells": cost}
+        return None
+
+    def expand_reserve_pool(self) -> tuple[bool, str]:
+        nxt = self.get_reserve_pool_next_expand()
+        if nxt is None:
+            return False, "備用水池已擴充至最大容量 500 格"
+        if not self.economy.spend(self.state, {"shells": nxt["cost_shells"]}):
+            return False, f"海貝不足（需要 {nxt['cost_shells']:,} 海貝）"
+        self.state["reserve_pool_cap"] = nxt["target_cap"]
+        return True, f"備用水池已擴充至 {nxt['target_cap']} 格！"
+
+    def store_fish_in_reserve(self, fish_uid: str) -> tuple[bool, str]:
+        pool = self.state.setdefault("reserve_pool", [])
+        cap = max(30, int(self.state.get("reserve_pool_cap", 30) or 30))
+        if len(pool) >= cap:
+            return False, f"備用水池已滿 ({len(pool)}/{cap})，請先擴充容量"
+        total_active = sum(
+            len((self.state["tanks"].get(tid) or {}).get("fish") or [])
+            for tid in self.state.get("unlocked_tanks", [])
+        )
+        if total_active <= 1:
+            return False, "展示水箱至少須保留 1 條魚"
+        b = self._active_bucket()
+        for idx, fish in enumerate(b["fish"]):
+            if fish.get("uid") != fish_uid:
+                continue
+            moved = b["fish"].pop(idx)
+            pool.append(moved)
+            name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
+            self._sync_active_mirrors()
+            return True, f"已將 {name} 溫柔移入備用水池收藏"
+        return False, "找不到該條魚"
+
+    def store_fish_batch_in_reserve(self, fish_uids: list[str]) -> tuple[bool, str, list[str]]:
+        if not fish_uids:
+            return False, "尚未選取任何魚隻", []
+        seen: set[str] = set()
+        ordered_uids: list[str] = []
+        for raw_uid in fish_uids:
+            uid = str(raw_uid or "")
+            if uid and uid not in seen:
+                seen.add(uid)
+                ordered_uids.append(uid)
+        if not ordered_uids:
+            return False, "尚未選取任何魚隻", []
+
+        b = self._active_bucket()
+        uid_set = set(ordered_uids)
+        matched = [f for f in b["fish"] if f.get("uid") in uid_set]
+        if not matched:
+            return False, "找不到選取的魚隻", []
+
+        pool = self.state.setdefault("reserve_pool", [])
+        cap = max(30, int(self.state.get("reserve_pool_cap", 30) or 30))
+        if len(pool) + len(matched) > cap:
+            remain = max(0, cap - len(pool))
+            return False, f"備用水池空間不足（剩餘 {remain} 格，需要 {len(matched)} 格）", []
+
+        total_active = sum(
+            len((self.state["tanks"].get(tid) or {}).get("fish") or [])
+            for tid in self.state.get("unlocked_tanks", [])
+        )
+        if total_active - len(matched) < 1:
+            return False, "展示水箱至少須保留 1 條魚", []
+
+        matched_ids = {f["uid"] for f in matched}
+        b["fish"] = [f for f in b["fish"] if f.get("uid") not in matched_ids]
+        moved_uids: list[str] = []
+        for f in matched:
+            pool.append(f)
+            moved_uids.append(str(f["uid"]))
+        self._sync_active_mirrors()
+        return True, f"已將 {len(moved_uids)} 條魚溫柔移入備用水池收藏", moved_uids
+
+    def retrieve_fish_from_reserve(self, fish_uid: str, target_tank_id: str | None = None) -> tuple[bool, str]:
+        tid = target_tank_id or self.state["active_tank"]
+        if tid not in self.state.get("unlocked_tanks", []):
+            return False, "目標水箱尚未解鎖"
+        dest = self.state["tanks"][tid]
+        cap = self.get_effective_fish_cap(tid)
+        if len(dest["fish"]) >= cap:
+            return False, f"目標水箱已達上限 ({cap} 隻)"
+        pool = self.state.setdefault("reserve_pool", [])
+        for idx, fish in enumerate(pool):
+            if fish.get("uid") != fish_uid:
+                continue
+            moved = pool.pop(idx)
+            dest["fish"].append(moved)
+            name = (moved.get("nickname") or "").strip() or self.fish_by_id[moved["species_id"]]["name"]
+            tname = self.tanks_by_id.get(tid, {}).get("name", tid)
+            self._sync_active_mirrors()
+            return True, f"已將 {name} 放回 {tname}"
+        return False, "備用水池中找不到該條魚"
+
+    def build_pavilion_recipe(self, species_id: str) -> dict[str, Any] | None:
+        """Deterministically synthesize a Fusion Lab recipe for any theme-pavilion species (lazy)."""
+        spec = self.fish_by_id.get(species_id)
+        if not spec or spec.get("pavilion") not in FUSION_ONLY_PAVILIONS:
+            return None
+        tier = max(1, min(6, int(spec.get("tier", 3) or 3)))
+        unlock_lv = max(1, int(spec.get("unlock_level", 20) or 20))
+        sig = sum((i + 1) * ord(ch) for i, ch in enumerate(species_id))
+        t_low = self._drop_items_by_tier.get(max(1, min(tier - 1, 3))) or self._drop_items_by_tier.get(1) or []
+        t_mid = self._drop_items_by_tier.get(min(tier, 4)) or self._drop_items_by_tier.get(1) or []
+        pool_all = t_low + t_mid
+        if not pool_all:
+            return None
+        ingredients: list[str] = [
+            pool_all[sig % len(pool_all)],
+            pool_all[(sig + 3) % len(pool_all)],
+            pool_all[(sig + 7) % len(pool_all)],
+        ]
+        cost_shells = max(15000, int(round(12000 * (2.6 ** (tier - 1)))))
+        cost_pearls = max(0, tier - 2)
+        return {
+            "id": f"pav_{species_id}",
+            "result_species_id": species_id,
+            "result_name": spec.get("name", species_id),
+            "pavilion": spec.get("pavilion"),
+            "tier": tier,
+            "unlock_level": unlock_lv,
+            "ingredients": ingredients,
+            "cost_shells": cost_shells,
+            "cost_pearls": cost_pearls,
+            "hatch_sec": 1200 + tier * 600,
+        }
+
+    def get_pavilion_fusion_recipes(
+        self,
+        pavilion: str,
+        limit: int = 80,
+        search: str = "",
+    ) -> list[dict[str, Any]]:
+        if pavilion not in FUSION_ONLY_PAVILIONS:
+            return []
+        q = str(search or "").strip().lower()
+        lv = int(self.state.get("level", 1) or 1)
+        out: list[dict[str, Any]] = []
+        for spec in self.fish_list:
+            if spec.get("pavilion") != pavilion:
+                continue
+            if q and q not in str(spec.get("name", "")).lower() and q not in str(spec.get("id", "")).lower():
+                continue
+            rec = self.build_pavilion_recipe(spec["id"])
+            if rec is None:
+                continue
+            rec["unlocked"] = lv >= rec["unlock_level"]
+            out.append(rec)
+            if len(out) >= limit:
+                break
+        return out
+
+    def start_pavilion_fusion(self, species_id: str) -> tuple[bool, str]:
+        rec = self.build_pavilion_recipe(species_id)
+        if rec is None:
+            return False, "找不到該主題分館合成配方"
+        lv = int(self.state.get("level", 1) or 1)
+        if lv < int(rec["unlock_level"]):
+            return False, f"需要 Lv.{rec['unlock_level']} 解鎖合成公式"
+        pods = self.state.setdefault("fusion_pods", [])
+        if len(pods) >= 3:
+            return False, "融合槽位已滿 (3/3)"
+        inv = self.state.setdefault("inventory", {})
+        needed: dict[str, int] = {}
+        for iid in rec["ingredients"]:
+            needed[iid] = needed.get(iid, 0) + 1
+        for iid, qty in needed.items():
+            if int(inv.get(iid, 0)) < qty:
+                return False, f"融合素材不足（{iid}）"
+        cost = {"shells": rec["cost_shells"], "star_pearls": rec["cost_pearls"]}
+        if not self.economy.can_afford(self.state, cost):
+            return False, f"貨幣不足（需要 {cost['shells']:,} 海貝 + {cost['star_pearls']} 珍珠）"
+        self.economy.spend(self.state, cost)
+        for iid in rec["ingredients"]:
+            inv[iid] = int(inv.get(iid, 0)) - 1
+            if inv[iid] <= 0:
+                inv.pop(iid, None)
+        eff_sec = max(60.0, float(rec["hatch_sec"]) / max(0.5, self._get_fusion_speed_mult()))
+        pod = {
+            "pod_id": f"pod_{self.rng.randint(100000, 999999)}",
+            "recipe_id": rec["id"],
+            "result_species_id": rec["result_species_id"],
+            "result_name": rec["result_name"],
+            "duration_sec": round(eff_sec, 1),
+            "remain_sec": round(eff_sec, 1),
+            "ready": False,
+        }
+        pods.append(pod)
+        return True, f"已投入分館融合：{pod['result_name']}"
+
+    def claim_v51_welcome_gift(self) -> tuple[bool, str]:
+        self.state["v51_migration_notice_seen"] = True
+        if self.state.get("v51_welcome_gift_claimed"):
+            return True, "改版歡迎禮包已領取過"
+        self.state["v51_welcome_gift_claimed"] = True
+        self.economy.add_currency(self.state, shells=5000, star_pearls=5)
+        return True, "已領取 v5.1 改版禮包：+5,000 海貝 + 5 星輝珍珠！"
+
     def get_fish_effective_cost(self, species_id: str) -> dict[str, int]:
         spec = self.fish_by_id.get(species_id)
         if not spec:
@@ -842,12 +1448,33 @@ class SimulationEngine:
         spec = self.fish_by_id[fish["species_id"]]
         drop_spec = spec["drop"]
         stage = int(fish.get("stage", 0))
-        stage_mult = 3.5 if stage >= 3 else (2.5 if stage >= 2 else 1.0)
         val_mult = self.get_value_multiplier(tank_id)
         star_mult = self._get_species_star_mult(fish["species_id"], tank_id)
 
-        variant = str(fish.get("variant") or "normal")
-        var_mult = 2.0 if variant == "crystal" else (1.5 if variant == "shiny" else 1.0)
+        # v5.1 quality + crown scaling (preserves legacy variant ordering when quality absent)
+        q_revealed = bool(fish.get("quality_revealed"))
+        quality = fish.get("quality") if (q_revealed and fish.get("quality") in QUALITY_TIERS) else None
+        if quality is not None:
+            if stage >= 3:
+                stage_q_mult = QUALITY_CROWN_MULT[quality] * 1.4
+            elif stage >= 2:
+                stage_q_mult = QUALITY_CROWN_MULT[quality]
+            else:
+                stage_q_mult = QUALITY_VALUE_MULT[quality]
+            # Preserve legacy variant ordering if a test directly mutates variant
+            variant = str(fish.get("variant") or "normal")
+            if variant == "crystal" and quality == "normal":
+                stage_q_mult *= 2.0
+            elif variant == "shiny" and quality == "normal":
+                stage_q_mult *= 1.5
+        else:
+            stage_mult = 3.5 if stage >= 3 else (2.5 if stage >= 2 else 1.0)
+            variant = str(fish.get("variant") or "normal")
+            var_mult = 2.0 if variant == "crystal" else (1.5 if variant == "shiny" else 1.0)
+            stage_q_mult = stage_mult * var_mult
+
+        fish_star_lv = max(0, min(5, int(fish.get("star_level", 0) or 0)))
+        fish_star_mult = 1.0 + 0.12 * fish_star_lv
 
         synergy_mult = 1.12 if spec.get("synergy_tank") == tank_id else 1.0
         if tank_id == "tank04_sakura" and (
@@ -859,7 +1486,7 @@ class SimulationEngine:
             synergy_mult += 0.20
 
         return int(
-            round(int(drop_spec["base_value_shells"]) * stage_mult * val_mult * star_mult * var_mult * synergy_mult)
+            round(int(drop_spec["base_value_shells"]) * stage_q_mult * fish_star_mult * val_mult * star_mult * synergy_mult)
         )
 
     def _create_drop(
@@ -872,10 +1499,17 @@ class SimulationEngine:
         spec = self.fish_by_id[fish["species_id"]]
         drop_spec = spec["drop"]
         stage = int(fish.get("stage", 0))
-        pearl_chance = float(drop_spec.get("crown_pearl_chance", 0.08))
+        pearl_chance = float(drop_spec.get("crown_pearl_chance", 0.08)) + self.talents.get_bonus(self.state, "e2_pearl_luster")
         if tank_id == "tank05_nebula":
             pearl_chance *= 1.30
         shell_value = self._get_fish_drop_value(tank_id, fish)
+
+        # East Keystone: Harvest Tide God (18% double drop + extra same-tier material)
+        harvest_bonus_item = False
+        if not double_drop and self.talents.is_keystone_active(self.state, "e7_keystone_harvest"):
+            if self.rng.random() < self.talents.get_bonus(self.state, "e7_keystone_harvest"):
+                double_drop = True
+                harvest_bonus_item = True
 
         count = 2 if double_drop else 1
         created: list[dict[str, Any]] = []
@@ -911,6 +1545,15 @@ class SimulationEngine:
             fish["total_drops"] = int(fish.get("total_drops", 0)) + 1
             if stage == 1 and fish["drops_produced"] >= int(spec.get("crown_drops_needed", 12)):
                 fish["stage"] = 2
+                q = fish.get("quality") if fish.get("quality_revealed") else "normal"
+                self._record_codex_v2(fish["species_id"], q, crowned=True)
+                self._record_codex(fish["species_id"], variant=str(fish.get("variant", "normal")), stage=2)
+        if harvest_bonus_item:
+            tier_num = max(1, min(6, int(spec.get("tier", 1) or 1)))
+            mat_pool = self._drop_items_by_tier.get(tier_num) or self._drop_items_by_tier.get(1) or []
+            if mat_pool:
+                bonus_iid = self.rng.choice(mat_pool)
+                self.economy.add_item(self.state, bonus_iid, 1)
         return created
 
     def _record_daily_history(self, keys: int = 0, clicks: int = 0, pomodoros: int = 0) -> None:
@@ -1038,7 +1681,8 @@ class SimulationEngine:
 
     def get_effective_pet_cap(self, tank_id: str | None = None) -> int:
         lv = int(self.state["level"])
-        return self.progression.get_pet_cap(lv) + self.get_tank_expansion(tank_id)["pet_bonus"]
+        fleet_bonus = 1 if self.talents.is_keystone_active(self.state, "w6_keystone_fleet") else 0
+        return self.progression.get_pet_cap(lv) + self.get_tank_expansion(tank_id)["pet_bonus"] + fleet_bonus
 
     def get_tank_expansion_cost(self, tank_id: str, kind: str) -> dict[str, int] | None:
         exp = self.get_tank_expansion(tank_id)
@@ -1105,7 +1749,7 @@ class SimulationEngine:
         return True, f"飼料品質升級至 Lv.{lv + 1}！"
 
     def _get_global_speed_mult(self, tank_id: str) -> float:
-        mult = 1.0 + self.talents.get_bonus(self.state, "tal_global_speed")
+        mult = 1.0 + self.talents.get_bonus(self.state, "core_lumina")
         if self.has_equipped_pet("pet_ray_glide", tank_id):
             mult += 0.06 * self.get_pet_power_mult("pet_ray_glide")
         if self.has_equipped_pet("pet_turtle_chrono", tank_id):
@@ -1136,7 +1780,8 @@ class SimulationEngine:
 
     def _get_offline_params(self) -> tuple[float, float]:
         cap = OFFLINE_MAX_SEC_EXT if self.has_pet_anywhere("pet_lobster_time") else OFFLINE_MAX_SEC
-        eff = OFFLINE_EFFICIENCY + self.talents.get_bonus(self.state, "tal_offline_eff")
+        cap += self.talents.get_bonus(self.state, "e4_offline_harbor") * 3600.0
+        eff = OFFLINE_EFFICIENCY
         if self.has_pet_anywhere("pet_whale_mini"):
             eff += 0.10 * self.get_pet_power_mult("pet_whale_mini")
         if self.has_pet_anywhere("pet_turtle_chrono"):
@@ -1215,10 +1860,9 @@ class SimulationEngine:
                 settings["typing_fx_enabled"] = bool(patch["typing_fx_enabled"])
             if "combo_hud_enabled" in patch:
                 settings["combo_hud_enabled"] = bool(patch["combo_hud_enabled"])
-            if "auto_sell_normal_on_buy" in patch:
-                settings["auto_sell_normal_on_buy"] = bool(patch["auto_sell_normal_on_buy"])
-            if "auto_sell_shiny_on_buy" in patch:
-                settings["auto_sell_shiny_on_buy"] = bool(patch["auto_sell_shiny_on_buy"])
+            # v5.1: silently ignore deprecated auto-sell keys
+            for dep_key in DEPRECATED_SETTING_KEYS:
+                settings.pop(dep_key, None)
         self.state["settings"] = settings
         return dict(settings)
 
@@ -1280,13 +1924,14 @@ class SimulationEngine:
         return syns
 
     def _get_fusion_speed_mult(self) -> float:
-        spd = 1.0 + self.talents.get_bonus(self.state, "tal_fusion_speed")
+        cut = min(0.65, self.talents.get_bonus(self.state, "s4_fusion_swift"))
+        spd = 1.0 / max(0.35, 1.0 - cut)
         if self.has_equipped_pet("pet_anemone_catalyst"):
             spd += 0.25 * self.get_pet_power_mult("pet_anemone_catalyst")
         if self.has_equipped_pet("pet_mecha_octo"):
             spd += 0.40 * self.get_pet_power_mult("pet_mecha_octo")
         if "真理工坊" in self.get_active_synergies():
-            spd += 0.25
+            spd += 0.25 * (1.0 + self.talents.get_bonus(self.state, "w2_pet_bond"))
         return spd
 
     def start_fusion(self, recipe_id: str) -> tuple[bool, str]:
@@ -1523,8 +2168,9 @@ class SimulationEngine:
             if target["growth_exp"] >= need:
                 target["stage"] = 1
                 target["cooldown_remain"] = base_cd
-                self._record_codex(target["species_id"], variant=str(target.get("variant", "normal")), stage=1)
-                msg = f"使用時光發條！{display_name} 迅速成長為成魚"
+                rev = self._reveal_fish_quality(target, active)
+                emitted.append({"type": "quality_revealed", **rev})
+                msg = f"使用時光發條！{display_name} 成長為成魚並鑑定出【{rev['quality_name']}】"
             else:
                 msg = f"使用時光發條！{display_name} 成長 +3 ({target['growth_exp']}/{need})"
             emitted.append({"type": "time_spring_used", "fish_uid": fish_uid, "stage": target["stage"]})
@@ -1541,6 +2187,8 @@ class SimulationEngine:
                 emitted.append({"type": "drop_spawned", "drop": d})
         if int(target.get("stage", 0)) == 1 and int(target.get("drops_produced", 0)) >= int(spec.get("crown_drops_needed", 12)):
             target["stage"] = 2
+            q = target.get("quality") if target.get("quality_revealed") else "normal"
+            self._record_codex_v2(target["species_id"], q, crowned=True)
             self._record_codex(target["species_id"], variant=str(target.get("variant", "normal")), stage=2)
         emitted.append({"type": "time_spring_used", "fish_uid": fish_uid, "drops": len(drops_created)})
         self._sync_active_mirrors()
@@ -1607,22 +2255,20 @@ class SimulationEngine:
         uid = f"f_{self.state['next_fish_uid']}"
         self.state["next_fish_uid"] = int(self.state["next_fish_uid"]) + 1
         fish = _ensure_fish_profile({
-            "uid": uid, "species_id": sid, "stage": 0, "variant": variant,
+            "uid": uid, "species_id": sid, "stage": 0, "variant": "normal",
+            "quality": None, "quality_revealed": False, "hidden_quality": None,
+            "from_fusion": True, "star_level": 0, "upgrade_pity": 0,
             "food_eaten": 0, "drops_produced": 0,
             "cooldown_remain": float(spec["drop"]["base_cooldown_sec"]),
             "idle_hunger_sec": 0.0, "hungry": False,
             "x_norm": self.rng.uniform(0.2, 0.8), "y_norm": self.rng.uniform(0.25, 0.62),
         }, time.time())
         self._active_bucket()["fish"].append(fish)
-        self._record_codex(sid, variant=variant, stage=0)
+        self._record_codex(sid, variant="normal", stage=0)
         stats = self.state.setdefault("stats", {})
         stats["fusion_count"] = int(stats.get("fusion_count", 0) or 0) + 1
 
-        extra_note = ""
-        if variant == "shiny":
-            extra_note += "（流光異色！）"
-        elif variant == "crystal":
-            extra_note += "（水晶透明種！）"
+        extra_note = "（未鑑定幼魚，長大揭曉品質！）"
 
         # Elder Alchemy Turtle: 15% base twin hatch (scales with pet level up to 40%)
         twin_chance = min(0.40, 0.15 * self.get_pet_power_mult("pet_turtle_master"))
@@ -1631,16 +2277,17 @@ class SimulationEngine:
             if len(self._active_bucket()["fish"]) < cap:
                 uid2 = f"f_{self.state['next_fish_uid']}"
                 self.state["next_fish_uid"] = int(self.state["next_fish_uid"]) + 1
-                v2 = self._roll_variant(active, species_id=sid, allow_crystal=True)
                 twin = _ensure_fish_profile({
-                    "uid": uid2, "species_id": sid, "stage": 0, "variant": v2,
+                    "uid": uid2, "species_id": sid, "stage": 0, "variant": "normal",
+                    "quality": None, "quality_revealed": False, "hidden_quality": None,
+                    "from_fusion": True, "star_level": 0, "upgrade_pity": 0,
                     "food_eaten": 0, "drops_produced": 0,
                     "cooldown_remain": float(spec["drop"]["base_cooldown_sec"]),
                     "idle_hunger_sec": 0.0, "hungry": False,
                     "x_norm": self.rng.uniform(0.2, 0.8), "y_norm": self.rng.uniform(0.25, 0.62),
                 }, time.time())
                 self._active_bucket()["fish"].append(twin)
-                self._record_codex(sid, variant=v2, stage=0)
+                self._record_codex(sid, variant="normal", stage=0)
                 extra_note += "（鍊金龜雙生奇蹟！）"
             else:
                 self.economy.add_currency(self.state, shells=1500)
@@ -1949,11 +2596,20 @@ class SimulationEngine:
             now=now,
             value=value,
             shortcut_id=shortcut_id,
-            volt_bonus_sec=volt_bonus,
+            volt_bonus_sec=volt_bonus + self.talents.get_bonus(self.state, "n5_fever_extend"),
+            combo_timeout_bonus=self.talents.get_bonus(self.state, "n2_combo_flow"),
+            key_cdr_mult=1.0 + self.talents.get_bonus(self.state, "n1_breeze_key"),
+            deep_current_mult=1.0 + self.talents.get_bonus(self.state, "n3_scroll_wave"),
         )
         ui_events: list[dict[str, Any]] = []
         if not delta["accepted"]:
             return {"delta": delta, "events": ui_events}
+        # North n6_starlight_trail: typing bubbles occasionally crystallize into bonus shells
+        trail_chance = self.talents.get_bonus(self.state, "n6_starlight_trail")
+        if event_type == "key" and trail_chance > 0.0 and self.rng.random() < trail_chance:
+            bonus_sh = max(5, int(self.state.get("level", 1) or 1) * 4)
+            self.economy.add_currency(self.state, shells=bonus_sh)
+            ui_events.append({"type": "starlight_trail_shell", "shells": bonus_sh})
 
         self._ensure_daily_rollover()
         stats = self.state.setdefault("stats", {})
@@ -2083,9 +2739,15 @@ class SimulationEngine:
         if delta["trigger_enter_finisher"]:
             push_sec = max(30.0, min(180.0, 30.0 + delta["enter_combo"] * 3.0))
             if "超導電網" in self.get_active_synergies(active):
-                push_sec *= 1.5
-            crit_chance = 0.15 + self.talents.get_bonus(self.state, "tal_enter_crit")
+                push_sec *= 1.5 * (1.0 + self.talents.get_bonus(self.state, "w2_pet_bond"))
+            crit_chance = 0.15
             crit = delta["enter_combo"] >= 25 and self.rng.random() < crit_chance
+            # North n4_enter_bloom: grant bonus growth progress to babies on Enter firework
+            bloom_pct = self.talents.get_bonus(self.state, "n4_enter_bloom")
+            if bloom_pct > 0.0:
+                for f in b["fish"]:
+                    if int(f.get("stage", 0)) == 0:
+                        f["growth_exp"] = int(f.get("growth_exp", 0)) + max(1, int(round(bloom_pct * 2)))
             clank_active = self.has_equipped_pet("pet_crab_clank", active)
             narwhal_active = self.has_equipped_pet("pet_narwhal_lance", active)
             dbl_chance = (
@@ -2114,6 +2776,14 @@ class SimulationEngine:
                     "crit": crit,
                     "clank_sonar": clank_active,
                 })
+            # North Keystone: Tidal Duet (25% double golden tsunami: -30s all & 3-6 free shells)
+            if self.talents.is_keystone_active(self.state, "n7_keystone_duet") and self.rng.random() < self.talents.get_bonus(self.state, "n7_keystone_duet"):
+                for drop in self._advance_fish_cooldowns(30.0, tank_id=active):
+                    ui_events.append({"type": "drop_spawned", "drop": drop})
+                duet_count = self.rng.randint(3, 6)
+                duet_shells = duet_count * max(20, int(self.state.get("level", 1) or 1) * 15)
+                self.economy.add_currency(self.state, shells=duet_shells)
+                ui_events.append({"type": "tidal_duet", "count": duet_count, "shells": duet_shells})
             if clank_active:
                 pct = (
                     float(self.pets_by_id["pet_crab_clank"]["params"].get("cdr_percent", 0.01))
@@ -2193,13 +2863,16 @@ class SimulationEngine:
             base_cd = float(spec["drop"]["base_cooldown_sec"])
             prev_stage = int(fish.get("stage", 0))
 
+            revealed_info = None
             if prev_stage == 0 and fish["growth_exp"] >= int(spec.get("growth_food_needed", 4)):
                 fish["stage"] = 1
                 fish["cooldown_remain"] = base_cd
                 evolved = True
+                revealed_info = self._reveal_fish_quality(fish, active)
             elif prev_stage >= 1:
+                digest_mult = 1.0 + self.talents.get_bonus(self.state, "e5_feed_digest")
                 base_cdr = self.rng.uniform(600.0, 900.0) if golden else self.rng.uniform(180.0, 300.0)
-                cdr_sec = base_cdr * (1.0 + (food_lv - 1) * 0.08)
+                cdr_sec = base_cdr * (1.0 + (food_lv - 1) * 0.08) * digest_mult
                 fish["cooldown_remain"] = float(fish.get("cooldown_remain", base_cd)) - cdr_sec
                 while fish["cooldown_remain"] <= 0.0:
                     fish["cooldown_remain"] += base_cd
@@ -2210,6 +2883,8 @@ class SimulationEngine:
                 if int(fish.get("stage", 0)) == 1 and int(fish.get("drops_produced", 0)) >= int(spec.get("crown_drops_needed", 12)):
                     fish["stage"] = 2
                     evolved = True
+                    q = fish.get("quality") if fish.get("quality_revealed") else "normal"
+                    self._record_codex_v2(fish["species_id"], q, crowned=True)
                     self._record_codex(fish["species_id"], variant=str(fish.get("variant", "normal")), stage=2)
 
             self._sync_active_mirrors()
@@ -2218,6 +2893,7 @@ class SimulationEngine:
                 "fish_uid": fish_uid,
                 "stage": fish["stage"],
                 "evolved": evolved,
+                "quality_revealed": revealed_info,
                 "feeding_cd_sec": round(cd_duration, 1),
                 "feeding_cd_until": fish["feeding_cd_until"],
                 "cdr_sec": round(cdr_sec, 1),
@@ -2270,6 +2946,8 @@ class SimulationEngine:
         spec = self.fish_by_id.get(species_id)
         if not spec:
             return False, "找不到魚種", None
+        if not self.is_shop_fish(spec):
+            return False, "此主題分館魚種請至融合實驗室合成孵化", None
         lv = int(self.state["level"])
         if not self.progression.is_unlocked(lv, int(spec.get("unlock_level", 1))):
             return False, f"需要飼養員 Lv.{spec['unlock_level']} 解鎖", None
@@ -2286,8 +2964,6 @@ class SimulationEngine:
         if not self.economy.spend(self.state, eff_cost):
             return False, "海貝幣不足", None
 
-        active = self.state["active_tank"]
-        variant = self._roll_variant(active, species_id=species_id, allow_crystal=True)
         uid = f"f_{self.state['next_fish_uid']}"
         self.state["next_fish_uid"] = int(self.state["next_fish_uid"]) + 1
         fish = _ensure_fish_profile(
@@ -2295,7 +2971,12 @@ class SimulationEngine:
                 "uid": uid,
                 "species_id": species_id,
                 "stage": 0,
-                "variant": variant,
+                "variant": "normal",
+                "quality": None,
+                "quality_revealed": False,
+                "hidden_quality": None,
+                "star_level": 0,
+                "upgrade_pity": 0,
                 "food_eaten": 0,
                 "drops_produced": 0,
                 "cooldown_remain": float(spec["drop"]["base_cooldown_sec"]),
@@ -2306,38 +2987,9 @@ class SimulationEngine:
             },
             time.time(),
         )
-        self._record_codex(species_id, variant=variant, stage=0)
-
-        settings = self.state.get("settings") or {}
-        auto_sell_normal = bool(settings.get("auto_sell_normal_on_buy", False))
-        auto_sell_shiny = bool(settings.get("auto_sell_shiny_on_buy", False))
-        total_existing = sum(
-            len((self.state["tanks"].get(tid) or {}).get("fish") or [])
-            for tid in self.state.get("unlocked_tanks", [])
-        )
-        should_auto_sell = total_existing >= 1 and (
-            (variant == "normal" and auto_sell_normal)
-            or (variant == "shiny" and auto_sell_shiny)
-        )
-        if should_auto_sell:
-            payout = self.get_fish_sell_value(fish)
-            self.economy.add_currency(
-                self.state,
-                shells=payout["shells"],
-                star_pearls=payout["star_pearls"],
-            )
-            self._sync_active_mirrors()
-            var_label = "流光異色" if variant == "shiny" else "原色"
-            return (
-                True,
-                f"買到{var_label} {spec['name']}，已自動出售退回 {payout['shells']} 海貝",
-                None,
-            )
-
         b["fish"].append(fish)
         self._sync_active_mirrors()
-        tag = "（流光異色！）" if variant == "shiny" else ("（水晶透明種！）" if variant == "crystal" else "")
-        return True, f"歡迎新夥伴：{spec['name']}{tag}", fish
+        return True, f"歡迎未鑑定幼魚：{spec['name']}（養大揭曉品質！）", fish
 
     def buy_pet(self, pet_id: str) -> tuple[bool, str]:
         spec = self.pets_by_id.get(pet_id)
@@ -2579,7 +3231,7 @@ class SimulationEngine:
         return {"water_quality": round(b["water_quality"], 1), "algae_level": round(b["algae_level"], 1)}
 
     def claim_order(self, order_id: str) -> tuple[bool, str, list[dict[str, Any]]]:
-        reward_mult = 1.0
+        reward_mult = 1.0 + self.talents.get_bonus(self.state, "e3_merchant_favor")
         if self.has_pet_anywhere("pet_crab_porter"):
             reward_mult += 0.08 * self.get_pet_power_mult("pet_crab_porter")
         if self.state.get("active_tank") == "tank03_atlantis":
@@ -2595,21 +3247,25 @@ class SimulationEngine:
         if not ok or not order:
             return False, msg, []
         exp_mult = (
-            1.0 + 0.25 * self.get_pet_power_mult("pet_coral_scribe")
-            if self.has_pet_anywhere("pet_coral_scribe")
-            else 1.0
+            1.0 + self.talents.get_bonus(self.state, "e3_merchant_favor") + (
+                0.25 * self.get_pet_power_mult("pet_coral_scribe")
+                if self.has_pet_anywhere("pet_coral_scribe")
+                else 0.0
+            )
         )
         lv_events = self.progression.add_exp(self.state, int(round(int(order["reward_exp"]) * exp_mult)))
         return True, msg, lv_events
 
     def claim_weekly_order(self, order_id: str) -> tuple[bool, str, list[dict[str, Any]]]:
-        reward_mult = 1.0
+        reward_mult = 1.0 + self.talents.get_bonus(self.state, "e3_merchant_favor")
         if self.has_pet_anywhere("pet_crab_porter"):
             reward_mult += 0.08 * self.get_pet_power_mult("pet_crab_porter")
         exp_mult = (
-            1.0 + 0.25 * self.get_pet_power_mult("pet_coral_scribe")
-            if self.has_pet_anywhere("pet_coral_scribe")
-            else 1.0
+            1.0 + self.talents.get_bonus(self.state, "e3_merchant_favor") + (
+                0.25 * self.get_pet_power_mult("pet_coral_scribe")
+                if self.has_pet_anywhere("pet_coral_scribe")
+                else 0.0
+            )
         )
         bonus_pearls = 1 if self.has_pet_anywhere("pet_puffin_scout") else 0
         ok, msg, order = self.economy.claim_weekly_order(
@@ -2647,6 +3303,7 @@ class SimulationEngine:
                 "tanks": self.tanks_list,
                 "recipes": self.fusion.recipes,
                 "talents": self.talents.talents,
+                "talent_branches": self.talents.branches,
                 "tank": active_tank_spec,
             }
         else:
@@ -2655,6 +3312,22 @@ class SimulationEngine:
             "state": {
                 **self.state,
                 "app_version": self.app_version,
+                "talent_points": int(self.state.get("talent_points", 0) or 0),
+                "talent_respec_cost": self.talents.get_respec_cost(self.state),
+                "reserve_pool": list(self.state.get("reserve_pool") or []),
+                "reserve_pool_cap": max(30, int(self.state.get("reserve_pool_cap", 30) or 30)),
+                "reserve_pool_next_expand": self.get_reserve_pool_next_expand(),
+                "quality_probs": self.get_quality_probabilities(),
+                "quality_names": QUALITY_NAMES,
+                "fusion_only_pavilions": sorted(FUSION_ONLY_PAVILIONS),
+                "scout_speed_mult": round(1.0 + self.talents.get_bonus(self.state, "w4_auto_scout"), 2),
+                "fish_upgrade_map": {
+                    f["uid"]: self.get_fish_upgrade_info(f["uid"])
+                    for f in self._active_bucket()["fish"]
+                },
+                "v51_migration_notice_seen": bool(self.state.get("v51_migration_notice_seen", True)),
+                "v51_welcome_gift_claimed": bool(self.state.get("v51_welcome_gift_claimed", True)),
+                "v51_migration_summary": dict(self.state.get("v51_migration_summary") or {}),
                 "server_time": time.time(),
                 "level_title": info.get("title", ""),
                 "next_level_exp": (

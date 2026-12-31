@@ -20,8 +20,8 @@ from typing import Any
 
 from PIL import Image
 
-ALLOWED_ASSET_CATS = {"fish", "pets", "decor", "tanks", "events", "items"}
-CACHE_VERSION = "v2"
+ALLOWED_ASSET_CATS = {"fish", "pets", "decor", "tanks", "events", "items", "ui"}
+CACHE_VERSION = "v4"
 
 
 class LocalAssetServer:
@@ -98,7 +98,8 @@ class LocalAssetServer:
                     pass
 
             with Image.open(full_path) as raw_img:
-                if category in ("fish", "pets", "decor", "events", "items"):
+                is_bg = category == "tanks" or (category == "ui" and full_path.stem == "talent_chart_bg")
+                if not is_bg and category in ("fish", "pets", "decor", "events", "items", "ui"):
                     rgba = raw_img.convert("RGBA")
                     alpha = rgba.getchannel("A")
                     bbox = alpha.point(lambda a: 255 if a >= 16 else 0).getbbox()
@@ -111,7 +112,7 @@ class LocalAssetServer:
                         rgba = padded
 
                     rw, rh = rgba.size
-                    max_edge = 256 if category == "items" else 512
+                    max_edge = 256 if category in ("items", "ui") else 512
                     if max(rw, rh) > max_edge:
                         scale = max_edge / float(max(rw, rh))
                         rgba = rgba.resize(
@@ -122,7 +123,7 @@ class LocalAssetServer:
                     rgba.save(buf, format="PNG", optimize=False, compress_level=1)
                     data = buf.getvalue()
                 else:
-                    img = raw_img.convert("RGB")
+                    img = raw_img.convert("RGBA" if category == "ui" else "RGB")
                     tw, th = img.size
                     if tw > 2560:
                         scale = 2560.0 / float(tw)

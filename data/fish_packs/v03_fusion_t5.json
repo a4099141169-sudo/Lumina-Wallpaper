@@ -1,7 +1,7 @@
 {
   "pack_id": "v03_fusion_t5",
   "pack_name": "T3 深淵與 T5 寶物融合系（v0.3 新增 20 種）",
-  "schema_version": 3,
+  "schema_version": 17,
   "fish": [
     {
       "id": "t3_abyss_lantern",
@@ -19,7 +19,7 @@
         "glow": "#88B4E8"
       },
       "cost": {
-        "shells": 12800
+        "shells": 120000
       },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
@@ -51,7 +51,7 @@
         "glow": "#B8EAFF"
       },
       "cost": {
-        "shells": 15200
+        "shells": 170000
       },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
@@ -83,7 +83,7 @@
         "glow": "#C8DCF2"
       },
       "cost": {
-        "shells": 18400
+        "shells": 230000
       },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
@@ -115,7 +115,7 @@
         "glow": "#B4B8FF"
       },
       "cost": {
-        "shells": 21800
+        "shells": 320000
       },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
@@ -147,7 +147,7 @@
         "glow": "#A8F0E6"
       },
       "cost": {
-        "shells": 25600
+        "shells": 450000
       },
       "growth_food_needed": 9,
       "crown_drops_needed": 16,
@@ -179,7 +179,7 @@
         "glow": "#FFB8C6"
       },
       "cost": {
-        "shells": 0
+        "shells": 2500000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -212,7 +212,7 @@
         "glow": "#FFE28A"
       },
       "cost": {
-        "shells": 0
+        "shells": 2700000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -245,7 +245,7 @@
         "glow": "#B4E2A8"
       },
       "cost": {
-        "shells": 0
+        "shells": 3000000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -278,7 +278,7 @@
         "glow": "#9CB0EE"
       },
       "cost": {
-        "shells": 0
+        "shells": 3200000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -311,7 +311,7 @@
         "glow": "#FFD6D0"
       },
       "cost": {
-        "shells": 0
+        "shells": 3500000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -344,7 +344,7 @@
         "glow": "#FFF0A2"
       },
       "cost": {
-        "shells": 0
+        "shells": 3800000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -377,7 +377,7 @@
         "glow": "#FFD4EC"
       },
       "cost": {
-        "shells": 0
+        "shells": 4100000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -410,7 +410,7 @@
         "glow": "#F2C482"
       },
       "cost": {
-        "shells": 0
+        "shells": 4500000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -443,7 +443,7 @@
         "glow": "#F896A6"
       },
       "cost": {
-        "shells": 0
+        "shells": 4900000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -476,7 +476,7 @@
         "glow": "#88B6F8"
       },
       "cost": {
-        "shells": 0
+        "shells": 5300000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -509,7 +509,7 @@
         "glow": "#80E2BC"
       },
       "cost": {
-        "shells": 0
+        "shells": 5700000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -542,7 +542,7 @@
         "glow": "#C8A8F8"
       },
       "cost": {
-        "shells": 0
+        "shells": 6200000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -575,7 +575,7 @@
         "glow": "#D8F6C8"
       },
       "cost": {
-        "shells": 0
+        "shells": 6800000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -608,7 +608,7 @@
         "glow": "#FFE48A"
       },
       "cost": {
-        "shells": 0
+        "shells": 7400000
       },
       "fusion_only": true,
       "growth_food_needed": 10,
@@ -641,7 +641,7 @@
         "glow": "#B8D2EE"
       },
       "cost": {
-        "shells": 0
+        "shells": 8000000
       },
       "fusion_only": true,
       "growth_food_needed": 10,

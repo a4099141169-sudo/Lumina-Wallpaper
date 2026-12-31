@@ -1,7 +1,7 @@
 {
   "pack_id": "v04_rare_t3_t4",
   "pack_name": "T3–T4 稀有錦鯉與櫻庭系（v0.4 新增 25 種）",
-  "schema_version": 4,
+  "schema_version": 17,
   "fish": [
     {
       "id": "t3_koi_kohaku",
@@ -19,7 +19,7 @@
         "glow": "#FFD6C8"
       },
       "cost": {
-        "shells": 26000
+        "shells": 120000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -51,7 +51,7 @@
         "glow": "#4A5268"
       },
       "cost": {
-        "shells": 28400
+        "shells": 130000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -83,7 +83,7 @@
         "glow": "#F8E8D8"
       },
       "cost": {
-        "shells": 30800
+        "shells": 140000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -115,7 +115,7 @@
         "glow": "#FFE278"
       },
       "cost": {
-        "shells": 33200
+        "shells": 160000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -147,7 +147,7 @@
         "glow": "#FFFFFF"
       },
       "cost": {
-        "shells": 35600
+        "shells": 180000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -179,7 +179,7 @@
         "glow": "#B8DCF8"
       },
       "cost": {
-        "shells": 38000
+        "shells": 190000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -211,7 +211,7 @@
         "glow": "#FFF2F8"
       },
       "cost": {
-        "shells": 40400
+        "shells": 210000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -243,7 +243,7 @@
         "glow": "#A8B8C8"
       },
       "cost": {
-        "shells": 42800
+        "shells": 230000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -275,7 +275,7 @@
         "glow": "#FFE4E0"
       },
       "cost": {
-        "shells": 45200
+        "shells": 260000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -307,7 +307,7 @@
         "glow": "#FFD882"
       },
       "cost": {
-        "shells": 47600
+        "shells": 280000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -339,7 +339,7 @@
         "glow": "#FFE66E"
       },
       "cost": {
-        "shells": 50000
+        "shells": 310000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -371,7 +371,7 @@
         "glow": "#C6E8A2"
       },
       "cost": {
-        "shells": 52400
+        "shells": 340000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -403,7 +403,7 @@
         "glow": "#A4D4FF"
       },
       "cost": {
-        "shells": 54800
+        "shells": 370000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -435,7 +435,7 @@
         "glow": "#F8D862"
       },
       "cost": {
-        "shells": 57200
+        "shells": 410000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -467,7 +467,7 @@
         "glow": "#88C2F8"
       },
       "cost": {
-        "shells": 59600
+        "shells": 450000
       },
       "growth_food_needed": 10,
       "crown_drops_needed": 16,
@@ -499,7 +499,7 @@
         "glow": "#FFD8EA"
       },
       "cost": {
-        "shells": 62000
+        "shells": 1200000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -531,7 +531,7 @@
         "glow": "#FFE4F0"
       },
       "cost": {
-        "shells": 64400
+        "shells": 1400000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -563,7 +563,7 @@
         "glow": "#FFCE9E"
       },
       "cost": {
-        "shells": 66800
+        "shells": 1600000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -595,7 +595,7 @@
         "glow": "#FFD0D4"
       },
       "cost": {
-        "shells": 69200
+        "shells": 1900000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -627,7 +627,7 @@
         "glow": "#9EE6BE"
       },
       "cost": {
-        "shells": 71600
+        "shells": 2200000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -659,7 +659,7 @@
         "glow": "#D2BAFA"
       },
       "cost": {
-        "shells": 74000
+        "shells": 2600000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -691,7 +691,7 @@
         "glow": "#FFA072"
       },
       "cost": {
-        "shells": 76400
+        "shells": 3000000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -723,7 +723,7 @@
         "glow": "#C6E8B2"
       },
       "cost": {
-        "shells": 78800
+        "shells": 3500000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -755,7 +755,7 @@
         "glow": "#F6E8FF"
       },
       "cost": {
-        "shells": 81200
+        "shells": 4100000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,
@@ -787,7 +787,7 @@
         "glow": "#D8E4F2"
       },
       "cost": {
-        "shells": 83600
+        "shells": 4800000
       },
       "growth_food_needed": 11,
       "crown_drops_needed": 18,

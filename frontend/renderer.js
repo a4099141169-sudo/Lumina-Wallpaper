@@ -1496,8 +1496,63 @@
     }
 
     _updateScale() {
-      const refH = (this.primaryRect && this.primaryRect.height) ? this.primaryRect.height : this.height;
-      this.globalScale = clamp((refH / 720) * 0.88, 0.88, 1.42);
+      // v5.1 Cross-DPI normalized height scaling:
+      // viewportScale = clamp(logicalH / 1080, 0.55, 1.8) using CSS logical height ONLY.
+      // NEVER multiply by window.devicePixelRatio (PixiJS already handles DPR backing buffer).
+      // Guarantees identical visual ratios across 768p, 1080p(100%~150% DPI), 2K, and 4K.
+      const logicalH = (this.primaryRect && this.primaryRect.height)
+        ? this.primaryRect.height
+        : ((this.app && this.app.screen && this.app.screen.height) ? this.app.screen.height : this.height);
+      this.viewportScale = clamp(logicalH / 1080, 0.55, 1.8);
+      this.globalScale = this.viewportScale;
+      // Re-normalize all live pets on viewport resize / monitor hotplug
+      if (this.petEntities && this.petEntities.size > 0) {
+        for (const pent of this.petEntities.values()) {
+          if (pent && pent.sprite && pent.sprite.texture) {
+            this._applyPetScale(pent, pent.sprite.texture);
+          }
+        }
+      }
+    }
+
+    _getPetTargetHeight(petId, isFloater) {
+      // Cross-DPI normalized pet heights at 1080p (scaled 1.5x from initial v5.1 lock per user feedback)
+      if (petId === "pet_snail_stinky") return 102;
+      if (petId === "pet_crab_clank") return 108;
+      if (!isFloater) return 108;
+      return 126;
+    }
+
+    _applyPetScale(pent, tex) {
+      if (!pent || !pent.sprite) return;
+      const t = tex || pent.sprite.texture;
+      const texH = Math.max(32, (t && t.height) ? t.height : 192);
+      const petLv = Number((this.petLevels && this.petLevels[pent.id]) || 1);
+      // Hard-cap pet level growth scaling <= 1.15x across Lv.1 -> Lv.20
+      const lvScale = clamp(1.0 + Math.max(0, petLv - 1) * (0.15 / 19), 1.0, 1.15);
+      const targetLogicalH = this._getPetTargetHeight(pent.id, pent.isFloater);
+      const vScale = this.viewportScale || clamp((this.height || 1080) / 1080, 0.55, 1.8);
+      const sc = (targetLogicalH * vScale * lvScale) / texH;
+      pent.baseScale = sc;
+      pent.sprite.scale.set((pent.facing || 1) * sc, sc);
+    }
+
+    triggerQualityRevealFx(fishUid, qualityKey) {
+      const ent = this.fishEntities.get(fishUid);
+      if (ent && typeof ent.triggerQualityReveal === "function") {
+        ent.triggerQualityReveal(qualityKey);
+      }
+      if (ent && this.effects) {
+        const pal = (root.LuminaMesh && root.LuminaMesh.CROWN_PALETTES && root.LuminaMesh.CROWN_PALETTES[qualityKey])
+          ? root.LuminaMesh.CROWN_PALETTES[qualityKey]
+          : { mid: "#F6C46D" };
+        for (let i = 0; i < 16; i++) {
+          this.effects.spawnBubble(ent.x + (Math.random() - 0.5) * 44, ent.y + (Math.random() - 0.5) * 28, true, 0.85);
+        }
+        if (this.effects.spawnSparkBurst) {
+          this.effects.spawnSparkBurst(ent.x, ent.y, pal.mid, 18);
+        }
+      }
     }
 
     _getHScale() {
@@ -1813,7 +1868,14 @@
             }
           }
           for (const pent of this.petEntities.values()) {
-            if (pent.id === id) pent.sprite.texture = tex;
+            if (pent.id === id) {
+              pent.sprite.texture = tex;
+              this._applyPetScale(pent, tex);
+            }
+          }
+          if (id.startsWith("crown_") && root.LuminaMesh && root.LuminaMesh.setCrownOverrideTexture) {
+            const qKey = id.slice("crown_".length);
+            root.LuminaMesh.setCrownOverrideTexture(qKey, tex);
           }
           for (const evItem of this.eventSprites.values()) {
             if (evItem.kind === id && evItem.sprite) {
@@ -1877,7 +1939,9 @@
           }
           for (const pent of this.petEntities.values()) {
             if (pent.id === assetId && pent.sprite && pent.sprite.texture === stale) {
-              pent.sprite.texture = this.getTexture(assetId, "pet", this.petById[assetId]);
+              const fbPetTex = this.getTexture(assetId, "pet", this.petById[assetId]);
+              pent.sprite.texture = fbPetTex;
+              this._applyPetScale(pent, fbPetTex);
             }
           }
           for (const evItem of this.eventSprites.values()) {
@@ -1979,6 +2043,8 @@
       const ent = new root.LuminaMesh.FishMeshEntity(f.uid, spec, tex, 134, segs);
       ent.stage = f.stage || 0;
       ent.variant = variant;
+      ent.quality = f.quality || null;
+      ent.qualityRevealed = Boolean(f.quality_revealed);
       ent.hungry = Boolean(f.hungry);
       ent.feedingCdUntil = Number(f.feeding_cd_until || 0);
       ent.isSelected = Boolean(this.selectedFishUid && f.uid === this.selectedFishUid);
@@ -2082,6 +2148,8 @@
           if (ent) {
             ent.exiting = false;
             ent.stage = f.stage || 0;
+            ent.quality = f.quality || null;
+            ent.qualityRevealed = Boolean(f.quality_revealed);
             ent.hungry = Boolean(f.hungry);
             ent.feedingCdUntil = Number(f.feeding_cd_until || 0);
             ent.isSelected = Boolean(this.selectedFishUid && f.uid === this.selectedFishUid);
@@ -2093,6 +2161,8 @@
           const rec = this.ownedFishByUid.get(ent.uid);
           if (rec) {
             ent.stage = rec.stage || 0;
+            ent.quality = rec.quality || null;
+            ent.qualityRevealed = Boolean(rec.quality_revealed);
             ent.hungry = Boolean(rec.hungry);
             ent.feedingCdUntil = Number(rec.feeding_cd_until || 0);
             ent.isSelected = Boolean(this.selectedFishUid && ent.uid === this.selectedFishUid);
@@ -2183,6 +2253,50 @@
       const fx = clamp(typeof x === "number" ? x : this.width * 0.5, 80, this.width - 80);
       const fy = clamp(typeof y === "number" ? y : this.height * 0.5, 80, this.height - 80);
       this.effects.spawnFloatingText(fx, fy - 18, label, isStar ? "#FFE892" : "#FFF6DA");
+    }
+
+    getFishScreenPos(fishUid) {
+      const ent = fishUid ? this.fishEntities.get(fishUid) : null;
+      if (!ent) return null;
+      return { x: ent.x, y: ent.y };
+    }
+
+    playReserveStoreFx(fishUid, fallbackX, fallbackY) {
+      const ent = fishUid ? this.fishEntities.get(fishUid) : null;
+      const rawX = ent ? ent.x : (typeof fallbackX === "number" ? fallbackX : this.width * 0.5);
+      const rawY = ent ? ent.y : (typeof fallbackY === "number" ? fallbackY : this.height * 0.45);
+      const fx = clamp(rawX, 50, this.width - 50);
+      const fy = clamp(rawY, 50, this.height - 50);
+      this.effects.spawnShockwave(fx, fy, 0x9ef8ec, 0.58, 1.85);
+      this.effects.spawnShockwave(fx, fy, 0xffe68a, 0.46, 1.35);
+      const bubbleCount = this.lowPowerMode ? 6 : 12;
+      for (let i = 0; i < bubbleCount; i++) {
+        const ang = (i / bubbleCount) * Math.PI * 2;
+        const rad = (10 + (i % 3) * 12) * this.globalScale;
+        const bx = clamp(fx + Math.cos(ang) * rad, 30, this.width - 30);
+        const by = clamp(fy + Math.sin(ang) * rad * 0.65, 30, this.height - 30);
+        this.effects.spawnBubble(bx, by, true, 0.62 + (i % 3) * 0.16);
+      }
+      this.effects.spawnBurst(fx, fy, this.lowPowerMode ? 6 : 10, true);
+      this.effects.spawnFloatingText(fx, fy - 24, "移入水池", "#FFF6DA");
+    }
+
+    playReserveRetrieveFx(fishUid) {
+      const ent = fishUid ? this.fishEntities.get(fishUid) : null;
+      const rawX = ent ? ent.x : this.width * 0.5;
+      const rawY = ent ? ent.y : this.height * 0.34;
+      const fx = clamp(rawX, 60, this.width - 60);
+      const fy = clamp(rawY, 60, this.height - 60);
+      this.effects.spawnShockwave(fx, fy, 0x9ef8ec, 0.52, 1.65);
+      this.effects.spawnShockwave(fx, fy, 0xffe68a, 0.42, 1.25);
+      const bubbleCount = this.lowPowerMode ? 5 : 10;
+      for (let i = 0; i < bubbleCount; i++) {
+        const bx = clamp(fx + (Math.random() - 0.5) * 56 * this.globalScale, 30, this.width - 30);
+        const by = clamp(fy + (Math.random() - 0.5) * 32 * this.globalScale, 30, this.height - 30);
+        this.effects.spawnBubble(bx, by, true, 0.6 + Math.random() * 0.25);
+      }
+      this.effects.spawnBurst(fx, fy, this.lowPowerMode ? 5 : 9, true);
+      this.effects.spawnFloatingText(fx, fy - 22, "歸隊！", "#FFE892");
     }
 
     _applyEventSpriteScale(evItem, tex) {
@@ -2316,6 +2430,7 @@
       }
       this.activeSynergies = Array.isArray(state.active_synergies) ? state.active_synergies.slice() : [];
       this.petLevels = Object.assign({}, state.pet_levels || {});
+      this.scoutSpeedMult = Math.max(1.0, Number(state.scout_speed_mult || 1.0));
 
       this.ownedFishRecords = Array.isArray(state.fish) ? state.fish.slice() : [];
       this.ownedFishByUid.clear();
@@ -2324,24 +2439,24 @@
       }
       this._reconcileCrowd(tankChanged || this.fishEntities.size === 0);
 
-      // Sync equipped special pets
+      // Sync equipped special pets with strict cross-DPI logical height scaling
       const eqPets = new Set(state.equipped_pets || []);
       for (const pid of eqPets) {
-        if (this.petEntities.has(pid)) continue;
+        if (this.petEntities.has(pid)) {
+          this._applyPetScale(this.petEntities.get(pid));
+          continue;
+        }
         const pspec = this.petById[pid];
         if (!pspec) continue;
         const tex = this.getTexture(pid, "pet", pspec);
         const sp = new PIXI.Sprite(tex);
         const isFloater = /(jelly|dolphin|swordfish|angler|seahorse|whale|ray|dragonfly|butterfly|crane|phoenix|wyrm|narwhal|orb|sneezy|puffin)/.test(pid);
         sp.anchor.set(0.5, isFloater ? 0.5 : 0.86);
-        const sz = (isFloater ? 94 : 84) * this.globalScale;
-        const sc = sz / Math.max(32, Math.max(tex.width, tex.height));
-        sp.scale.set(sc);
         const px = this.width * (0.25 + Math.random() * 0.5);
         const py = isFloater ? this.height * (0.28 + Math.random() * 0.25) : root.LuminaAquascape.getSandY(px, this.width, this.height, this.monitors) + 8;
         sp.position.set(px, py);
         this.petLayer.addChild(sp);
-        this.petEntities.set(pid, {
+        const pent = {
           id: pid,
           isFloater,
           sprite: sp,
@@ -2349,8 +2464,10 @@
           y: py,
           facing: 1,
           phase: Math.random() * Math.PI * 2,
-          baseScale: sc
-        });
+          baseScale: 1.0
+        };
+        this._applyPetScale(pent, tex);
+        this.petEntities.set(pid, pent);
       }
       for (const [pid, pent] of this.petEntities.entries()) {
         if (!eqPets.has(pid)) {
@@ -3142,7 +3259,10 @@
           const turbo = pent.id === "pet_snail_stinky" && this.deepCurrentRemaining > 0 ? 2.5 : 1.0;
           const petLv = Number((this.petLevels && this.petLevels[pent.id]) || 1);
           const lvMult = 1 + 0.05 * Math.max(0, petLv - 1);
-          const spd = (pent.id === "pet_snail_stinky" ? 44 : 28) * turbo * lvMult;
+          const scoutMult = (pent.id === "pet_snail_stinky" || pent.id === "pet_shrimp_bubbles" || pent.id === "pet_jelly_niko")
+            ? Math.max(1.0, Number(this.scoutSpeedMult || 1.0))
+            : 1.0;
+          const spd = (pent.id === "pet_snail_stinky" ? 44 : 28) * turbo * lvMult * scoutMult;
           if ((pent.id === "pet_snail_stinky" || pent.id === "pet_crab_porter") && this.dropSprites.size > 0) {
             let bestDrop = null;
             let bestDist = Infinity;
@@ -3194,10 +3314,10 @@
       for (const pent of this.petEntities.values()) {
         const lv = Number((this.petLevels && this.petLevels[pent.id]) || 1);
         if (lv < 5) continue;
-        const cy = pent.isFloater ? pent.sprite.y : pent.sprite.y - 26 * this.globalScale;
+        const cy = pent.isFloater ? pent.sprite.y : pent.sprite.y - 38 * this.globalScale;
         const cx = pent.sprite.x;
         const pulse = 1 + Math.sin(this.simTime * 2.6 + pent.phase) * 0.06;
-        const baseR = (pent.isFloater ? 38 : 34) * this.globalScale * pulse;
+        const baseR = (pent.isFloater ? 54 : 48) * this.globalScale * pulse;
         if (lv >= 20) {
           this.synergyGfx.lineStyle(2.4, 0xffe49a, 0.58);
           this.synergyGfx.drawCircle(cx, cy, baseR + 6);

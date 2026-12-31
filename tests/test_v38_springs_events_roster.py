@@ -27,7 +27,7 @@ def test_schema_v14_migration_real_save_copy(tmp_path: Path) -> None:
     migrated, _ = mgr.load()
     assert migrated is not None
     assert migrated["schema_version"] == SCHEMA_VERSION and SCHEMA_VERSION >= 14
-    assert migrated["time_springs"] == 0
+    assert migrated["time_springs"] == int(src.get("time_springs", 0) or 0)
     assert migrated["shells"] == src["shells"]
 
 

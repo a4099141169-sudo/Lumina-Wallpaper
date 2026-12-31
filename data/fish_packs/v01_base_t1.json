@@ -1,7 +1,7 @@
 {
   "pack_id": "v01_base_t1",
   "pack_name": "T1 淺海入門系（v0.1 首發 15 種）",
-  "schema_version": 1,
+  "schema_version": 17,
   "fish": [
     {
       "id": "t1_guppy_sun",
@@ -18,7 +18,9 @@
         "highlight": "#FFF2DC",
         "glow": "#FFCA7D"
       },
-      "cost": { "shells": 80 },
+      "cost": {
+        "shells": 80
+      },
       "growth_food_needed": 4,
       "crown_drops_needed": 12,
       "drop": {
@@ -47,7 +49,9 @@
         "highlight": "#FFF7FA",
         "glow": "#FFC4DF"
       },
-      "cost": { "shells": 90 },
+      "cost": {
+        "shells": 100
+      },
       "growth_food_needed": 4,
       "crown_drops_needed": 12,
       "drop": {
@@ -76,7 +80,9 @@
         "highlight": "#EEF9FF",
         "glow": "#90E6FF"
       },
-      "cost": { "shells": 120 },
+      "cost": {
+        "shells": 130
+      },
       "growth_food_needed": 4,
       "crown_drops_needed": 12,
       "drop": {
@@ -105,7 +111,9 @@
         "highlight": "#EDFBFF",
         "glow": "#78F0FF"
       },
-      "cost": { "shells": 140 },
+      "cost": {
+        "shells": 170
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 12,
       "drop": {
@@ -134,7 +142,9 @@
         "highlight": "#FFF0EE",
         "glow": "#FF98A0"
       },
-      "cost": { "shells": 180 },
+      "cost": {
+        "shells": 210
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 12,
       "drop": {
@@ -163,7 +173,9 @@
         "highlight": "#FFF8FA",
         "glow": "#FFD0E2"
       },
-      "cost": { "shells": 210 },
+      "cost": {
+        "shells": 270
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 12,
       "drop": {
@@ -192,7 +204,9 @@
         "highlight": "#FFFBE6",
         "glow": "#FFE68C"
       },
-      "cost": { "shells": 260 },
+      "cost": {
+        "shells": 340
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 13,
       "drop": {
@@ -221,7 +235,9 @@
         "highlight": "#E4F4FF",
         "glow": "#82C4FF"
       },
-      "cost": { "shells": 320 },
+      "cost": {
+        "shells": 440
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 13,
       "drop": {
@@ -250,7 +266,9 @@
         "highlight": "#FFFFEE",
         "glow": "#FFF09A"
       },
-      "cost": { "shells": 360 },
+      "cost": {
+        "shells": 560
+      },
       "growth_food_needed": 5,
       "crown_drops_needed": 13,
       "drop": {
@@ -279,7 +297,9 @@
         "highlight": "#FAFDFF",
         "glow": "#B8D6F0"
       },
-      "cost": { "shells": 440 },
+      "cost": {
+        "shells": 710
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
       "drop": {
@@ -308,7 +328,9 @@
         "highlight": "#FFFFFF",
         "glow": "#FFE6EA"
       },
-      "cost": { "shells": 540 },
+      "cost": {
+        "shells": 910
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
       "drop": {
@@ -337,7 +359,9 @@
         "highlight": "#FFF8F0",
         "glow": "#FFA98C"
       },
-      "cost": { "shells": 680 },
+      "cost": {
+        "shells": 1200
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
       "drop": {
@@ -366,7 +390,9 @@
         "highlight": "#C6B6AE",
         "glow": "#F0BA6B"
       },
-      "cost": { "shells": 760 },
+      "cost": {
+        "shells": 1500
+      },
       "growth_food_needed": 6,
       "crown_drops_needed": 14,
       "drop": {
@@ -395,7 +421,9 @@
         "highlight": "#FFF6EA",
         "glow": "#FFC482"
       },
-      "cost": { "shells": 920 },
+      "cost": {
+        "shells": 1900
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
       "drop": {
@@ -424,7 +452,9 @@
         "highlight": "#E8FFF9",
         "glow": "#78F5D8"
       },
-      "cost": { "shells": 1150 },
+      "cost": {
+        "shells": 2400
+      },
       "growth_food_needed": 7,
       "crown_drops_needed": 15,
       "drop": {

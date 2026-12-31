@@ -49,29 +49,28 @@ def test_schema_v8_migration_and_zero_loss_real_save_copy(tmp_path: Path) -> Non
 def test_all_six_talents_wired() -> None:
     sim = SimulationEngine(BASE_DIR, None)
     base_val = sim.get_value_multiplier()
-    base_spd = sim._get_global_speed_mult("tank01_reef")
     base_fus = sim._get_fusion_speed_mult()
-    _, base_off_eff = sim._get_offline_params()
+    base_off_cap, _base_off_eff = sim._get_offline_params()
 
-    sim.state["abyssal_essence"] = 5000
+    sim.state["talent_points"] = 20
     for tid in (
-        "tal_offline_eff",
-        "tal_global_speed",
-        "tal_shiny_luck",
-        "tal_fusion_speed",
-        "tal_enter_crit",
-        "tal_pearl_yield",
+        "e1_shell_tide",
+        "e2_pearl_luster",
+        "e4_offline_harbor",
+        "s1_prism_sense",
+        "s2_star_blessing",
+        "s4_fusion_swift",
+        "w1_pet_haste",
     ):
         ok, msg = sim.upgrade_talent(tid)
         assert ok is True, msg
 
     assert sim.get_value_multiplier() > base_val
-    assert sim._get_global_speed_mult("tank01_reef") > base_spd
     assert sim._get_fusion_speed_mult() > base_fus
-    _, new_off_eff = sim._get_offline_params()
-    assert new_off_eff > base_off_eff
-    assert sim.talents.get_bonus(sim.state, "tal_shiny_luck") > 0
-    assert sim.talents.get_bonus(sim.state, "tal_enter_crit") > 0
+    new_off_cap, _ = sim._get_offline_params()
+    assert new_off_cap > base_off_cap
+    assert sim.talents.get_bonus(sim.state, "s1_prism_sense") > 0
+    assert sim.talents.get_bonus(sim.state, "e2_pearl_luster") > 0
 
 
 def test_species_stars_variant_multipliers_and_tank_synergy() -> None:

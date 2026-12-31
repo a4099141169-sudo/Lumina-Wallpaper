@@ -24,7 +24,7 @@ def test_schema_v16_migration_real_save_copy(tmp_path: Path) -> None:
         raw = json.loads(dst.read_text(encoding="utf-8"))
         mgr = SaveManager(dst)
         loaded, _source = mgr.load()
-        assert loaded["schema_version"] == SCHEMA_VERSION == 16
+        assert loaded["schema_version"] == SCHEMA_VERSION and SCHEMA_VERSION >= 16
         assert isinstance(loaded.get("decor_inventory"), dict)
         assert int(loaded.get("next_decor_uid", 1)) >= 1
         assert isinstance(loaded["tanks"][loaded["active_tank"]].get("placed_decor"), list)

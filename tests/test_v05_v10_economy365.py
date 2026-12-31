@@ -23,10 +23,10 @@ def test_v05_v10_catalog_validator_and_counts() -> None:
 def test_talent_tree_upgrade_boosts_value_mult() -> None:
     sim = SimulationEngine(BASE_DIR, None)
     base = sim.get_value_multiplier()
-    sim.state["abyssal_essence"] = 500
-    ok, _msg = sim.upgrade_talent("tal_pearl_yield")
+    sim.state["talent_points"] = 5
+    ok, _msg = sim.upgrade_talent("e1_shell_tide")
     assert ok is True
-    assert sim.talents.get_rank(sim.state, "tal_pearl_yield") == 1
+    assert sim.talents.get_rank(sim.state, "e1_shell_tide") == 1
     assert sim.get_value_multiplier() > base
 
 

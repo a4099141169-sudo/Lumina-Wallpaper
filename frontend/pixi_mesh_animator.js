@@ -123,17 +123,34 @@
     return PIXI.Texture.from(canvas);
   }
 
-  function createCrownTexture() {
+  const QUALITY_SIZE_SCALE = {
+    normal: 1.00, // 常鱗（現行基準大小）
+    jade:   1.16, // 碧輝
+    azure:  1.32, // 琉璃
+    astral: 1.48, // 星輝
+    prism:  1.64  // 虹霓（原 v5.0.1 大體型尺寸）
+  };
+
+  const CROWN_PALETTES = {
+    normal: { top: "#FFFDF8", mid: "#E2E8F0", bot: "#94A3B8", stroke: "#475569", gem1: "#F8FAFC", gem2: "#CBD5E1" },
+    jade:   { top: "#D1FAE5", mid: "#34D399", bot: "#059669", stroke: "#065F46", gem1: "#6EE7B7", gem2: "#FEF08A" },
+    azure:  { top: "#E0F2FE", mid: "#38BDF8", bot: "#0284C7", stroke: "#0C4A6E", gem1: "#7DD3FC", gem2: "#FDE68A" },
+    astral: { top: "#F3E8FF", mid: "#A78BFA", bot: "#6D28D9", stroke: "#4C1D95", gem1: "#DDD6FE", gem2: "#67E8F9" },
+    prism:  { top: "#FFEDD5", mid: "#FB923C", bot: "#EA580C", stroke: "#9A3412", gem1: "#FDE047", gem2: "#F472B6" }
+  };
+
+  function createCrownTexture(qualityKey) {
+    const pal = CROWN_PALETTES[qualityKey] || CROWN_PALETTES.normal;
     const canvas = document.createElement("canvas");
     canvas.width = 48;
     canvas.height = 36;
     const ctx = canvas.getContext("2d");
     const grad = ctx.createLinearGradient(8, 6, 40, 30);
-    grad.addColorStop(0, "#FFF4BA");
-    grad.addColorStop(0.5, "#FFC854");
-    grad.addColorStop(1, "#C97E26");
+    grad.addColorStop(0, pal.top);
+    grad.addColorStop(0.5, pal.mid);
+    grad.addColorStop(1, pal.bot);
     ctx.fillStyle = grad;
-    ctx.strokeStyle = "#6E4218";
+    ctx.strokeStyle = pal.stroke;
     ctx.lineWidth = 2;
     ctx.lineJoin = "round";
     ctx.beginPath();
@@ -148,12 +165,11 @@
     ctx.fill();
     ctx.stroke();
 
-    // Warm ruby & sea-aqua jewels
-    ctx.fillStyle = "#F06A7E";
+    ctx.fillStyle = pal.gem1;
     ctx.beginPath();
     ctx.arc(24, 21, 3.1, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#7CE8F0";
+    ctx.fillStyle = pal.gem2;
     ctx.beginPath();
     ctx.arc(15, 22.5, 2.2, 0, Math.PI * 2);
     ctx.arc(33, 22.5, 2.2, 0, Math.PI * 2);
@@ -241,6 +257,7 @@
   class SharedOverlayTextures {
     constructor() {
       this.crown = null;
+      this.crowns = {};
       this.hungry = null;
       this.satisfied = null;
       this.aura = null;
@@ -251,7 +268,10 @@
     }
 
     ensure() {
-      if (!this.crown) this.crown = createCrownTexture();
+      if (!this.crown) this.crown = createCrownTexture("normal");
+      for (const q of ["normal", "jade", "azure", "astral", "prism"]) {
+        if (!this.crowns[q]) this.crowns[q] = createCrownTexture(q);
+      }
       if (!this.hungry) this.hungry = createHungryBubbleTexture();
       if (!this.satisfied) this.satisfied = createSatisfiedBubbleTexture();
       if (!this.aura) this.aura = createSoftGlowTexture("rgba(255, 234, 152, 0.65)", 140);
@@ -259,6 +279,18 @@
       if (!this.crystalAura) this.crystalAura = createSoftGlowTexture("rgba(164, 240, 255, 0.72)", 144);
       if (!this.astralAura) this.astralAura = createSoftGlowTexture("rgba(226, 188, 255, 0.82)", 168);
       if (!this.selectRing) this.selectRing = createSelectRingTexture();
+    }
+
+    setCrownOverride(qualityKey, tex) {
+      if (CROWN_PALETTES[qualityKey] && tex) {
+        this.crowns[qualityKey] = tex;
+        if (qualityKey === "normal") this.crown = tex;
+      }
+    }
+
+    getCrownTexture(qualityKey) {
+      this.ensure();
+      return this.crowns[qualityKey] || this.crowns.normal || this.crown;
     }
   }
 
@@ -349,6 +381,9 @@
       this.exitDir = 1;
       this.lifeTimer = 18 + Math.random() * 14;
       this.variant = "normal";
+      this.quality = null;
+      this.qualityRevealed = false;
+      this.revealTimer = 0;
       this.x = 400;
       this.y = 300;
       this.vx = 40;
@@ -453,6 +488,14 @@
       this.tailPulseTimer = 0.55;
     }
 
+    triggerQualityReveal(qualityKey) {
+      this.quality = qualityKey || "normal";
+      this.qualityRevealed = true;
+      this.revealTimer = 1.2;
+      this.eatBounce = 1.0;
+      this.keystrokeFlash = 0.42;
+    }
+
     triggerFlip(nextFacing, force = false) {
       if (nextFacing !== this.facing) {
         if (!force && this.flipCooldown > 0) return;
@@ -469,18 +512,27 @@
       if (this.spinTimer > 0) this.spinTimer = Math.max(0, this.spinTimer - dt);
       if (this.keystrokeFlash > 0) this.keystrokeFlash = Math.max(0, this.keystrokeFlash - dt);
       if (this.tailPulseTimer > 0) this.tailPulseTimer = Math.max(0, this.tailPulseTimer - dt);
+      if (this.revealTimer > 0) this.revealTimer = Math.max(0, this.revealTimer - dt);
 
       this.visualFacing += (this.facing - this.visualFacing) * Math.min(1, 10.5 * dt);
       if (Math.abs(this.facing - this.visualFacing) < 0.01) this.visualFacing = this.facing;
       const safeVisualFacing = (this.visualFacing >= 0 ? 1 : -1) * Math.max(0.16, Math.abs(this.visualFacing));
 
-      const stageScale = this.stage === 0 ? 0.68 : this.stage === 1 ? 0.98 : (this.stage >= 3 ? 1.18 : 1.12);
-      const specScale = (this.spec && typeof this.spec.scale === "number") ? this.spec.scale : 1.0;
-      const sBase = stageScale * specScale * globalScale;
+      // v5.1 Cross-DPI normalized height scaling:
+      // viewportScale = clamp(logicalH / 1080, 0.55, 1.8) — NEVER multiplied by devicePixelRatio.
+      // Consistent visual proportions across 768p, 1080p(100%~150% DPI), 2K, and 4K displays.
+      const viewportScale = Math.max(0.55, Math.min(1.8, globalScale || 1.0));
+      const stageScale = this.stage === 0 ? 0.68 : this.stage === 1 ? 0.98 : (this.stage >= 3 ? 1.16 : 1.10);
+      const specScale = (this.spec && typeof this.spec.scale === "number") ? Math.max(0.65, Math.min(1.55, this.spec.scale)) : 1.0;
+      const qKeySize = (this.qualityRevealed && this.quality && QUALITY_SIZE_SCALE[this.quality]) ? this.quality : "normal";
+      const qualityScale = QUALITY_SIZE_SCALE[qKeySize] || 1.0;
       const texW = Math.max(1, this.texW || 256);
       const texH = Math.max(1, this.texH || 192);
-      const normScale = this.baseWidth / texW;
-      const renderedHalfH = this.baseWidth * (texH / texW) * 0.5 * sBase;
+      const targetLogicalH = 74 * stageScale * specScale * qualityScale;
+      const sBase = stageScale * specScale * qualityScale * viewportScale;
+      this.scaleMul = stageScale * specScale * qualityScale;
+      const normScale = (targetLogicalH * viewportScale) / texH / Math.max(0.01, sBase);
+      const renderedHalfH = targetLogicalH * viewportScale * 0.5;
 
       let flipX = 1.0;
       let flipY = 1.0;
@@ -564,11 +616,16 @@
           : (isCrown ? 0.92 : (isShiny || isCrystal ? 0.65 : Math.min(0.68, (this.keystrokeFlash / 0.42) * 0.68)));
       }
       if (isCrown) {
+        const crownKey = (this.qualityRevealed && this.quality) ? this.quality : "normal";
+        const desiredCrown = sharedOverlays.getCrownTexture(crownKey);
+        if (this.crownSprite.texture !== desiredCrown) this.crownSprite.texture = desiredCrown;
         this.crownSprite.position.set(
-          this.visualFacing * 12 * sBase,
+          this.visualFacing * 10 * sBase,
           -renderedHalfH * 0.92 + Math.sin(time * 3.1 + this.phase) * 2
         );
-        this.crownSprite.scale.set((isAstral ? 0.72 : 0.62) * sBase);
+        const crownTargetH = (isAstral ? 28 : 24) * viewportScale * Math.min(1.32, 0.92 + qualityScale * 0.24);
+        const cScale = crownTargetH / Math.max(16, desiredCrown.height || 36);
+        this.crownSprite.scale.set(cScale);
       }
 
       const now = typeof nowSec === "number" ? nowSec : (Date.now() / 1000);
@@ -599,10 +656,17 @@
     }
   }
 
+  function setCrownOverrideTexture(qualityKey, tex) {
+    sharedOverlays.setCrownOverride(qualityKey, tex);
+  }
+
   root.LuminaMesh = {
     MESH_SEGMENTS,
     SWIM_ARCHETYPES,
+    QUALITY_SIZE_SCALE,
+    CROWN_PALETTES,
     resolveSwimProfile,
+    setCrownOverrideTexture,
     FishMeshEntity,
     createCausticsMesh,
     createCausticsFilter,

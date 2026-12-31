@@ -1,59 +1,614 @@
 {
-  "schema_version": 5,
+  "schema_version": 17,
+  "branches": {
+    "core": {
+      "name": "微光海心",
+      "direction": "center",
+      "color": "#F6C46D",
+      "desc": "原初海洋共鳴，星盤能量的起點。"
+    },
+    "north": {
+      "name": "星鍵洋流線",
+      "direction": "north",
+      "color": "#38BDF8",
+      "desc": "打字節律、Combo 連擊、Enter 煙花與 Fever 狂歡加乘。"
+    },
+    "east": {
+      "name": "豐饒潮汐線",
+      "direction": "east",
+      "color": "#F59E0B",
+      "desc": "海貝產值、星輝珍珠掉落、海商訂單與離線收益。"
+    },
+    "south": {
+      "name": "琉璃星蘊線",
+      "direction": "south",
+      "color": "#A78BFA",
+      "desc": "五階品質鑑定、溫柔保底、融合加速與 Mstar 拚階工坊。"
+    },
+    "west": {
+      "name": "百寵共生線",
+      "direction": "west",
+      "color": "#34D399",
+      "desc": "42 隻特殊寵物技能、流派羈絆、裝飾祝福與備用水池連結。"
+    }
+  },
   "talents": [
     {
-      "id": "tal_offline_eff",
-      "name": "深海靜眠",
-      "desc": "每級提升離線結算效率 +5%（最高 +30%）",
-      "max_rank": 6,
-      "base_cost": 10,
-      "cost_step": 10,
-      "per_rank": 0.05
+      "id": "core_lumina",
+      "name": "微光海心",
+      "branch": "core",
+      "desc": "系統初始免費解鎖。全水箱所有魚隻基礎成長速度 +5%、產出週期基礎縮短 5%。",
+      "max_rank": 1,
+      "values": [
+        0.05
+      ],
+      "per_rank": 0.05,
+      "requires": [],
+      "requires_any": false,
+      "is_keystone": false,
+      "free_core": true,
+      "icon": "talent_core_node",
+      "x": 500,
+      "y": 380
     },
     {
-      "id": "tal_global_speed",
-      "name": "潮汐共鳴",
-      "desc": "每級提升全缸產出速度 +6%",
-      "max_rank": 10,
-      "base_cost": 12,
-      "cost_step": 12,
-      "per_rank": 0.06
+      "id": "n1_breeze_key",
+      "name": "微風敲擊",
+      "branch": "north",
+      "desc": "單次字元敲擊的冷卻縮減時間額外提升 +10% / +20% / +30%。",
+      "max_rank": 3,
+      "values": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "per_rank": 0.1,
+      "requires": [
+        "core_lumina"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 500,
+      "y": 286,
+      "icon": "talent_n1_breeze_key"
     },
     {
-      "id": "tal_shiny_luck",
-      "name": "流光祝福",
-      "desc": "每級提升流光異色與水晶種出現率 +2%",
-      "max_rank": 8,
-      "base_cost": 15,
-      "cost_step": 15,
-      "per_rank": 0.02
+      "id": "n2_combo_flow",
+      "name": "連擊洋流",
+      "branch": "north",
+      "desc": "Combo 中斷寬容時間延長 +1.5 秒 / +3.0 秒 / +5.0 秒。",
+      "max_rank": 3,
+      "values": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "per_rank": 1.5,
+      "requires": [
+        "n1_breeze_key"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 420,
+      "y": 228,
+      "icon": "talent_n2_combo_flow"
     },
     {
-      "id": "tal_fusion_speed",
-      "name": "鍊金加速",
-      "desc": "每級提升寶物融合速度 +10%",
-      "max_rank": 6,
-      "base_cost": 12,
-      "cost_step": 12,
-      "per_rank": 0.1
+      "id": "n3_scroll_wave",
+      "name": "滑輪湧浪",
+      "branch": "north",
+      "desc": "滾輪洋流激發效果持續時間 +25% / +50%，洋流期間消化加速提升至 35%。",
+      "max_rank": 2,
+      "values": [
+        0.25,
+        0.5
+      ],
+      "per_rank": 0.25,
+      "requires": [
+        "n1_breeze_key"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 580,
+      "y": 228,
+      "icon": "talent_n3_scroll_wave"
     },
     {
-      "id": "tal_enter_crit",
-      "name": "終結震盪",
-      "desc": "每級提升 Enter 暴擊推進機率 +4%",
-      "max_rank": 5,
-      "base_cost": 18,
-      "cost_step": 18,
-      "per_rank": 0.04
+      "id": "n4_enter_bloom",
+      "name": "煙花共鳴",
+      "branch": "north",
+      "desc": "Enter 終結技水下煙花爆發時，使全缸魚隻獲得 +15% / +30% / +50% 額外成長經驗。",
+      "max_rank": 3,
+      "values": [
+        0.15,
+        0.3,
+        0.5
+      ],
+      "per_rank": 0.15,
+      "requires": [
+        "n2_combo_flow"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 402,
+      "y": 146,
+      "icon": "talent_n4_enter_bloom"
     },
     {
-      "id": "tal_pearl_yield",
-      "name": "星輝恩賜",
-      "desc": "每級提升全體寶物售價 +8%",
-      "max_rank": 10,
-      "base_cost": 14,
-      "cost_step": 14,
-      "per_rank": 0.08
+      "id": "n5_fever_extend",
+      "name": "潮湧狂歡",
+      "branch": "north",
+      "desc": "Fever 黃金飼料雨基礎持續時間延長 +5 秒 / +10 秒（最高 25 秒）。",
+      "max_rank": 2,
+      "values": [
+        5.0,
+        10.0
+      ],
+      "per_rank": 5.0,
+      "requires": [
+        "n3_scroll_wave"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 598,
+      "y": 146,
+      "icon": "talent_n5_fever_extend"
+    },
+    {
+      "id": "n6_starlight_trail",
+      "name": "微光彗尾",
+      "branch": "north",
+      "desc": "打字釋放的珊瑚微光氣泡有 8% / 15% 機率轉化為海貝微光粒子自動入帳。",
+      "max_rank": 2,
+      "values": [
+        0.08,
+        0.15
+      ],
+      "per_rank": 0.08,
+      "requires": [
+        "n4_enter_bloom",
+        "n5_fever_extend"
+      ],
+      "requires_any": true,
+      "is_keystone": false,
+      "x": 500,
+      "y": 168,
+      "icon": "talent_n6_starlight_trail"
+    },
+    {
+      "id": "n7_keystone_duet",
+      "name": "潮汐雙重奏",
+      "branch": "north",
+      "desc": "★大天賦：Enter 終結技有 25% 機率激發雙重金色海嘯，全缸再推進 30 秒並灑落 3～6 顆發光海貝。",
+      "max_rank": 1,
+      "values": [
+        0.25
+      ],
+      "per_rank": 0.25,
+      "requires": [
+        "n4_enter_bloom",
+        "n5_fever_extend",
+        "n6_starlight_trail"
+      ],
+      "requires_any": true,
+      "is_keystone": true,
+      "icon": "talent_keystone_north",
+      "x": 500,
+      "y": 84
+    },
+    {
+      "id": "e1_shell_tide",
+      "name": "海貝漲潮",
+      "branch": "east",
+      "desc": "全缸魚隻產出之基礎海貝幣價值永久提升 +8% / +16% / +25%。",
+      "max_rank": 3,
+      "values": [
+        0.08,
+        0.16,
+        0.25
+      ],
+      "per_rank": 0.08,
+      "requires": [
+        "core_lumina"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 608,
+      "y": 380,
+      "icon": "talent_e1_shell_tide"
+    },
+    {
+      "id": "e2_pearl_luster",
+      "name": "星輝凝珠",
+      "branch": "east",
+      "desc": "皇冠魚產出時掉落「星輝珍珠」的基礎機率提升 +3% / +6% / +10%。",
+      "max_rank": 3,
+      "values": [
+        0.03,
+        0.06,
+        0.1
+      ],
+      "per_rank": 0.03,
+      "requires": [
+        "e1_shell_tide"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 686,
+      "y": 310,
+      "icon": "talent_e2_pearl_luster"
+    },
+    {
+      "id": "e3_merchant_favor",
+      "name": "海商厚禮",
+      "branch": "east",
+      "desc": "完成深海商人每日／每週訂單獲得的海貝幣與經驗值報酬提升 +12% / +25% / +40%。",
+      "max_rank": 3,
+      "values": [
+        0.12,
+        0.25,
+        0.4
+      ],
+      "per_rank": 0.12,
+      "requires": [
+        "e1_shell_tide"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 686,
+      "y": 450,
+      "icon": "talent_e3_merchant_favor"
+    },
+    {
+      "id": "e4_offline_harbor",
+      "name": "靜謐港灣",
+      "branch": "east",
+      "desc": "離線累積計時上限延長 +4 小時 / +8 小時（最高 32 小時，搭配時間龍蝦可達 56 小時）。",
+      "max_rank": 2,
+      "values": [
+        4.0,
+        8.0
+      ],
+      "per_rank": 4.0,
+      "requires": [
+        "e2_pearl_luster"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 782,
+      "y": 292,
+      "icon": "talent_e4_offline_harbor"
+    },
+    {
+      "id": "e5_feed_digest",
+      "name": "美味消化",
+      "branch": "east",
+      "desc": "魚隻吃下飼料所提供的倒數冷卻縮減效果與飼養員 EXP 提升 +15% / +30% / +45%。",
+      "max_rank": 3,
+      "values": [
+        0.15,
+        0.3,
+        0.45
+      ],
+      "per_rank": 0.15,
+      "requires": [
+        "e3_merchant_favor"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 782,
+      "y": 468,
+      "icon": "talent_e5_feed_digest"
+    },
+    {
+      "id": "e6_crown_glory",
+      "name": "冠冕輝光",
+      "branch": "east",
+      "desc": "當前水箱每擁有 1 條皇冠魚，該水箱全體魚隻產出價值 +1.5% / +3.0%（單缸上限 +30%）。",
+      "max_rank": 2,
+      "values": [
+        0.015,
+        0.03
+      ],
+      "per_rank": 0.015,
+      "requires": [
+        "e2_pearl_luster",
+        "e3_merchant_favor"
+      ],
+      "requires_any": true,
+      "is_keystone": false,
+      "x": 768,
+      "y": 380,
+      "icon": "talent_e6_crown_glory"
+    },
+    {
+      "id": "e7_keystone_harvest",
+      "name": "豐收潮神",
+      "branch": "east",
+      "desc": "★大天賦：魚隻產出時有 18% 機率觸發雙倍豐收雨，產物成雙掉落並額外贈送 1 顆同階融合素材。",
+      "max_rank": 1,
+      "values": [
+        0.18
+      ],
+      "per_rank": 0.18,
+      "requires": [
+        "e4_offline_harbor",
+        "e5_feed_digest",
+        "e6_crown_glory"
+      ],
+      "requires_any": true,
+      "is_keystone": true,
+      "icon": "talent_keystone_east",
+      "x": 886,
+      "y": 380
+    },
+    {
+      "id": "s1_prism_sense",
+      "name": "靈鱗感應",
+      "branch": "south",
+      "desc": "長大成魚鑑定時，開出「碧輝」與「琉璃」品質的機率權重提升 +15% / +30% / +50%。",
+      "max_rank": 3,
+      "values": [
+        0.15,
+        0.3,
+        0.5
+      ],
+      "per_rank": 0.15,
+      "requires": [
+        "core_lumina"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 500,
+      "y": 474,
+      "icon": "talent_s1_prism_sense"
+    },
+    {
+      "id": "s2_star_blessing",
+      "name": "星輝祝禱",
+      "branch": "south",
+      "desc": "長大成魚鑑定時，開出稀有「星輝」與極品「虹霓」品質的機率權重提升 +20% / +40% / +65%。",
+      "max_rank": 3,
+      "values": [
+        0.2,
+        0.4,
+        0.65
+      ],
+      "per_rank": 0.2,
+      "requires": [
+        "s1_prism_sense"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 420,
+      "y": 532,
+      "icon": "talent_s2_star_blessing"
+    },
+    {
+      "id": "s3_pity_warmth",
+      "name": "溫柔保底",
+      "branch": "south",
+      "desc": "同種魚未出虹霓時的「同種保底累加量」由每次 +0.3% 提升至 +0.5% / +0.8%。",
+      "max_rank": 2,
+      "values": [
+        0.005,
+        0.008
+      ],
+      "per_rank": 0.005,
+      "requires": [
+        "s1_prism_sense"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 580,
+      "y": 532,
+      "icon": "talent_s3_pity_warmth"
+    },
+    {
+      "id": "s4_fusion_swift",
+      "name": "珊瑚催化",
+      "branch": "south",
+      "desc": "融合實驗室中進行魚蛋孵化的倒數耗時縮短 12% / 24% / 35%。",
+      "max_rank": 3,
+      "values": [
+        0.12,
+        0.24,
+        0.35
+      ],
+      "per_rank": 0.12,
+      "requires": [
+        "s2_star_blessing"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 402,
+      "y": 614,
+      "icon": "talent_s4_fusion_swift"
+    },
+    {
+      "id": "s5_upgrade_grace",
+      "name": "工坊巧手",
+      "branch": "south",
+      "desc": "Mstar 式魚隻星級強化與拚階工坊的基礎成功率額外提升 +4% / +8% / +12%。",
+      "max_rank": 3,
+      "values": [
+        0.04,
+        0.08,
+        0.12
+      ],
+      "per_rank": 0.04,
+      "requires": [
+        "s3_pity_warmth"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 598,
+      "y": 614,
+      "icon": "talent_s5_upgrade_grace"
+    },
+    {
+      "id": "s6_pity_surge",
+      "name": "祈願滿盈",
+      "branch": "south",
+      "desc": "Mstar 升階失敗時，所累積的祝福值（Pity）額外增加 +25% / +50%。",
+      "max_rank": 2,
+      "values": [
+        0.25,
+        0.5
+      ],
+      "per_rank": 0.25,
+      "requires": [
+        "s4_fusion_swift",
+        "s5_upgrade_grace"
+      ],
+      "requires_any": true,
+      "is_keystone": false,
+      "x": 500,
+      "y": 592,
+      "icon": "talent_s6_pity_surge"
+    },
+    {
+      "id": "s7_keystone_creator",
+      "name": "虹霓造物主",
+      "branch": "south",
+      "desc": "★大天賦：融合實驗室誕生魚隻保底「碧輝」以上；Mstar 升階成功有 20% 機率連跳 2 顆星級。",
+      "max_rank": 1,
+      "values": [
+        0.2
+      ],
+      "per_rank": 0.2,
+      "requires": [
+        "s4_fusion_swift",
+        "s5_upgrade_grace",
+        "s6_pity_surge"
+      ],
+      "requires_any": true,
+      "is_keystone": true,
+      "icon": "talent_keystone_south",
+      "x": 500,
+      "y": 672
+    },
+    {
+      "id": "w1_pet_haste",
+      "name": "夥伴默契",
+      "branch": "west",
+      "desc": "全缸特殊寵物的主動技能與被動週期效率提升 +8% / +16% / +25%。",
+      "max_rank": 3,
+      "values": [
+        0.08,
+        0.16,
+        0.25
+      ],
+      "per_rank": 0.08,
+      "requires": [
+        "core_lumina"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 392,
+      "y": 380,
+      "icon": "talent_w1_pet_haste"
+    },
+    {
+      "id": "w2_pet_bond",
+      "name": "流派共鳴",
+      "branch": "west",
+      "desc": "水箱內啟動的寵物同流派羈絆光環數值效果提升 +15% / +30% / +50%。",
+      "max_rank": 3,
+      "values": [
+        0.15,
+        0.3,
+        0.5
+      ],
+      "per_rank": 0.15,
+      "requires": [
+        "w1_pet_haste"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 314,
+      "y": 310,
+      "icon": "talent_w2_pet_bond"
+    },
+    {
+      "id": "w3_decor_aura",
+      "name": "箱庭祝福",
+      "branch": "west",
+      "desc": "裝飾品景觀美感值所帶來的愉悅度收益加成提升 +20% / +40%。",
+      "max_rank": 2,
+      "values": [
+        0.2,
+        0.4
+      ],
+      "per_rank": 0.2,
+      "requires": [
+        "w1_pet_haste"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 314,
+      "y": 450,
+      "icon": "talent_w3_decor_aura"
+    },
+    {
+      "id": "w4_auto_scout",
+      "name": "勤勞海巡",
+      "branch": "west",
+      "desc": "後勤類寵物（小蝸牛、清潔蝦、抓寶水母）移動巡邏速度 +25% / +50%，拾取半徑擴大 35%。",
+      "max_rank": 2,
+      "values": [
+        0.25,
+        0.5
+      ],
+      "per_rank": 0.25,
+      "requires": [
+        "w2_pet_bond"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 218,
+      "y": 310,
+      "icon": "talent_w4_auto_scout"
+    },
+    {
+      "id": "w5_reserve_harmony",
+      "name": "星池連結",
+      "branch": "west",
+      "desc": "備用水池每休眠收藏 10 條皇冠魚，為目前展示水箱全體魚隻提供 +1.0% / +2.0% 產值祝福（上限 +20%）。",
+      "max_rank": 2,
+      "values": [
+        0.01,
+        0.02
+      ],
+      "per_rank": 0.01,
+      "requires": [
+        "w3_decor_aura"
+      ],
+      "requires_any": false,
+      "is_keystone": false,
+      "x": 218,
+      "y": 450,
+      "icon": "talent_w5_reserve_harmony"
+    },
+    {
+      "id": "w6_keystone_fleet",
+      "name": "群星領航",
+      "branch": "west",
+      "desc": "★大天賦：所有已解鎖水箱永久開放額外 +1 個特殊寵物出戰槽位，並共享 50% 跨缸羈絆被動。",
+      "max_rank": 1,
+      "values": [
+        1.0
+      ],
+      "per_rank": 1.0,
+      "requires": [
+        "w4_auto_scout",
+        "w5_reserve_harmony"
+      ],
+      "requires_any": true,
+      "is_keystone": true,
+      "icon": "talent_keystone_west",
+      "x": 114,
+      "y": 380
     }
   ]
 }

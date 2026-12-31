@@ -1,7 +1,7 @@
 {
   "pack_id": "v05_legend_t6",
   "pack_name": "T4/T6 終局傳說系（v0.5 新增 20 種，湊齊 100 種基礎魚）",
-  "schema_version": 5,
+  "schema_version": 17,
   "fish": [
     {
       "id": "t4_legend_01",
@@ -19,7 +19,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 138000,
+        "shells": 1200000,
         "star_pearls": 28
       },
       "growth_food_needed": 12,
@@ -52,7 +52,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 156000,
+        "shells": 1500000,
         "star_pearls": 31
       },
       "growth_food_needed": 12,
@@ -85,7 +85,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 174000,
+        "shells": 1800000,
         "star_pearls": 34
       },
       "growth_food_needed": 12,
@@ -118,7 +118,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 192000,
+        "shells": 2200000,
         "star_pearls": 37
       },
       "growth_food_needed": 12,
@@ -151,7 +151,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 210000,
+        "shells": 2600000,
         "star_pearls": 40
       },
       "growth_food_needed": 12,
@@ -184,7 +184,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 228000,
+        "shells": 3200000,
         "star_pearls": 43
       },
       "growth_food_needed": 12,
@@ -217,7 +217,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 246000,
+        "shells": 3900000,
         "star_pearls": 46
       },
       "growth_food_needed": 12,
@@ -250,7 +250,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 264000,
+        "shells": 4800000,
         "star_pearls": 49
       },
       "growth_food_needed": 12,
@@ -283,7 +283,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 282000,
+        "shells": 15000000,
         "star_pearls": 52
       },
       "growth_food_needed": 12,
@@ -316,7 +316,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 300000,
+        "shells": 17600000,
         "star_pearls": 55
       },
       "growth_food_needed": 12,
@@ -349,7 +349,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 318000,
+        "shells": 20600000,
         "star_pearls": 58
       },
       "growth_food_needed": 12,
@@ -382,7 +382,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 336000,
+        "shells": 24100000,
         "star_pearls": 61
       },
       "growth_food_needed": 12,
@@ -415,7 +415,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 354000,
+        "shells": 28200000,
         "star_pearls": 64
       },
       "growth_food_needed": 12,
@@ -448,7 +448,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 372000,
+        "shells": 33000000,
         "star_pearls": 67
       },
       "growth_food_needed": 12,
@@ -481,7 +481,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 390000,
+        "shells": 38600000,
         "star_pearls": 70
       },
       "growth_food_needed": 12,
@@ -514,7 +514,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 408000,
+        "shells": 45200000,
         "star_pearls": 73
       },
       "growth_food_needed": 12,
@@ -547,7 +547,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 426000,
+        "shells": 53000000,
         "star_pearls": 76
       },
       "growth_food_needed": 12,
@@ -580,7 +580,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 444000,
+        "shells": 62000000,
         "star_pearls": 79
       },
       "growth_food_needed": 12,
@@ -613,7 +613,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 462000,
+        "shells": 72600000,
         "star_pearls": 82
       },
       "growth_food_needed": 12,
@@ -646,7 +646,7 @@
         "glow": "#D8E8FF"
       },
       "cost": {
-        "shells": 480000,
+        "shells": 85000000,
         "star_pearls": 85
       },
       "growth_food_needed": 12,

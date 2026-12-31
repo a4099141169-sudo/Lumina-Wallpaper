@@ -320,6 +320,7 @@ class AppCoordinator:
             "decor": "decor",
             "event": "events",
             "item": "items",
+            "ui": "ui",
         }
 
         def _url_for(rel_path: Path, category: str) -> str:
@@ -977,6 +978,88 @@ class BridgeApi:
     def upgrade_talent(self, talent_id: str) -> dict[str, Any]:
         with self._c._sim_lock:
             ok, msg = self._c.sim.upgrade_talent(talent_id)
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def respec_talents(self) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.respec_talents()
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def store_fish_in_reserve(self, fish_uid: str) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.store_fish_in_reserve(str(fish_uid))
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def store_fish_batch_in_reserve(self, fish_uids: list[str]) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg, moved_uids = self._c.sim.store_fish_batch_in_reserve(list(fish_uids or []))
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {
+            "ok": ok,
+            "msg": msg,
+            "moved_uids": moved_uids,
+            "moved_count": len(moved_uids),
+            "snapshot": snap,
+        }
+
+    def retrieve_fish_from_reserve(
+        self,
+        fish_uid: str,
+        target_tank_id: str | None = None,
+    ) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.retrieve_fish_from_reserve(
+                str(fish_uid),
+                str(target_tank_id) if target_tank_id else None,
+            )
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def expand_reserve_pool(self) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.expand_reserve_pool()
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def upgrade_fish_workshop(self, fish_uid: str, mode: str = "star") -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg, detail = self._c.sim.upgrade_fish_workshop(str(fish_uid), str(mode or "star"))
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "detail": detail, "snapshot": snap}
+
+    def get_pavilion_fusion_recipes(self, pavilion: str, search: str = "") -> dict[str, Any]:
+        with self._c._sim_lock:
+            recipes = self._c.sim.get_pavilion_fusion_recipes(str(pavilion), search=str(search or ""))
+        return {"ok": True, "recipes": recipes}
+
+    def start_pavilion_fusion(self, species_id: str) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.start_pavilion_fusion(str(species_id))
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def claim_v51_welcome_gift(self) -> dict[str, Any]:
+        with self._c._sim_lock:
+            ok, msg = self._c.sim.claim_v51_welcome_gift()
             if ok:
                 self._c.save_mgr.save(self._c.sim.state)
             snap = self._c.sim.build_snapshot(include_catalogs=False)

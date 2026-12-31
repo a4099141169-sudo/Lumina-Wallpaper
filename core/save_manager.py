@@ -1,7 +1,8 @@
-"""Atomic dual-backup save manager with forward-compatible schema migrations (v1 -> v2)."""
+"""Atomic dual-backup save manager with forward-compatible schema migrations (v1 -> v17)."""
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import shutil
@@ -10,8 +11,39 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-SCHEMA_VERSION = 16
+SCHEMA_VERSION = 17
 ALLOWED_TARGET_FPS = (60, 30, 24)
+QUALITY_TIERS: tuple[str, ...] = ("normal", "jade", "azure", "astral", "prism")
+DEPRECATED_SETTING_KEYS: tuple[str, ...] = (
+    "auto_sell_non_shiny",
+    "auto_sell_normal_on_buy",
+    "auto_sell_shiny_on_buy",
+)
+LEGACY_TALENT_SPECS: dict[str, tuple[int, int]] = {
+    "tal_offline_eff": (10, 10),
+    "tal_global_speed": (12, 12),
+    "tal_shiny_luck": (15, 15),
+    "tal_fusion_speed": (12, 12),
+    "tal_enter_crit": (18, 18),
+    "tal_pearl_yield": (14, 14),
+}
+_VALID_V17_TALENT_IDS = frozenset({
+    "core_lumina",
+    "n1_breeze_key", "n2_combo_flow", "n3_scroll_wave", "n4_enter_bloom",
+    "n5_fever_extend", "n6_starlight_trail", "n7_keystone_duet",
+    "e1_shell_tide", "e2_pearl_luster", "e3_merchant_favor", "e4_offline_harbor",
+    "e5_feed_digest", "e6_crown_glory", "e7_keystone_harvest",
+    "s1_prism_sense", "s2_star_blessing", "s3_pity_warmth", "s4_fusion_swift",
+    "s5_upgrade_grace", "s6_pity_surge", "s7_keystone_creator",
+    "w1_pet_haste", "w2_pet_bond", "w3_decor_aura", "w4_auto_scout",
+    "w5_reserve_harmony", "w6_keystone_fleet",
+})
+
+
+def calc_talent_points_for_level(level: int) -> int:
+    """Compute cumulative Star Chart points granted for an aquarist level."""
+    lv = max(1, int(level or 1))
+    return lv + (lv // 10) * 2
 
 
 def normalize_target_fps(raw: Any) -> int:
@@ -29,8 +61,12 @@ def normalize_target_fps(raw: Any) -> int:
     return 60
 
 
+def _ordered_qualities(items: set[str]) -> list[str]:
+    return [q for q in QUALITY_TIERS if q in items]
+
+
 def _ensure_fish_profile(fish: dict[str, Any], default_ts: float) -> dict[str, Any]:
-    """Backfill raising-profile fields on any legacy fish record with zero data loss."""
+    """Backfill raising-profile & v5.1 quality fields on any fish record with zero data loss."""
     f = dict(fish)
     raw_adopted = f.get("adopted_at")
     if not isinstance(raw_adopted, (int, float)) or float(raw_adopted) <= 0:
@@ -54,7 +90,60 @@ def _ensure_fish_profile(fish: dict[str, Any], default_ts: float) -> dict[str, A
     f["total_value_pearls"] = int(f.get("total_value_pearls", 0) or 0)
     raw_var = str(f.get("variant") or "normal")
     f["variant"] = raw_var if raw_var in ("normal", "shiny", "crystal") else "normal"
+
+    stage = int(f.get("stage", 0) or 0)
+    raw_q = f.get("quality")
+    raw_hq = f.get("hidden_quality")
+    if "quality_revealed" in f:
+        revealed = bool(f.get("quality_revealed"))
+    else:
+        revealed = stage >= 1
+
+    if revealed:
+        f["quality_revealed"] = True
+        f["quality"] = raw_q if raw_q in QUALITY_TIERS else "normal"
+        f["hidden_quality"] = None
+    else:
+        f["quality_revealed"] = False
+        f["quality"] = raw_q if raw_q in QUALITY_TIERS else None
+        f["hidden_quality"] = raw_hq if raw_hq in QUALITY_TIERS else None
+
+    f["star_level"] = max(0, min(5, int(f.get("star_level", 0) or 0)))
+    f["upgrade_pity"] = max(0, min(100, int(f.get("upgrade_pity", 0) or 0)))
     return f
+
+
+def _migrate_single_fish_v16_to_v17(fish: dict[str, Any], default_ts: float) -> dict[str, Any]:
+    """Generously uplift a single v16 fish record into v17 5-tier blind-raise quality."""
+    f = dict(fish)
+    stage = int(f.get("stage", 0) or 0)
+    raw_var = str(f.get("variant") or "normal")
+    was_shiny = bool(f.get("is_shiny")) or raw_var == "shiny"
+    was_crystal = bool(f.get("is_crystal")) or raw_var == "crystal"
+
+    if was_shiny and was_crystal:
+        mapped_q = "prism"
+    elif was_crystal:
+        mapped_q = "astral"
+    elif was_shiny:
+        mapped_q = "azure"
+    elif stage >= 3:
+        mapped_q = "jade"
+    else:
+        mapped_q = "normal"
+
+    if stage >= 1:
+        f["quality_revealed"] = True
+        f["quality"] = mapped_q
+        f["hidden_quality"] = None
+    else:
+        f["quality_revealed"] = False
+        f["quality"] = None
+        f["hidden_quality"] = mapped_q if (was_shiny or was_crystal) else None
+
+    f["star_level"] = max(0, min(5, int(f.get("star_level", 0) or 0)))
+    f["upgrade_pity"] = max(0, min(100, int(f.get("upgrade_pity", 0) or 0)))
+    return _ensure_fish_profile(f, default_ts)
 
 
 def _migrate_v0_to_v1(data: dict[str, Any]) -> dict[str, Any]:
@@ -257,6 +346,150 @@ def _migrate_v15_to_v16(data: dict[str, Any]) -> dict[str, Any]:
     return migrated
 
 
+def migrate_v16_to_v17(data: dict[str, Any]) -> dict[str, Any]:
+    """Zero-loss deep-copy migration from schema v16 to v17 (v5.1 Coral Island Tide Star Chart)."""
+    migrated = copy.deepcopy(data)
+    now_ts = time.time()
+    migrated["schema_version"] = 17
+
+    # 1) Migrate all fish entities across tanks, mirror, and reserve_pool
+    migrated_fish_count = 0
+    tanks = migrated.get("tanks")
+    if isinstance(tanks, dict):
+        for tid, bucket in list(tanks.items()):
+            if not isinstance(bucket, dict):
+                continue
+            raw_fish = bucket.get("fish")
+            if isinstance(raw_fish, list):
+                new_fish = [
+                    _migrate_single_fish_v16_to_v17(f, now_ts)
+                    for f in raw_fish
+                    if isinstance(f, dict)
+                ]
+                bucket["fish"] = new_fish
+                migrated_fish_count += len(new_fish)
+
+    active_tid = str(migrated.get("active_tank") or "tank01_reef")
+    if isinstance(tanks, dict) and isinstance(tanks.get(active_tid), dict):
+        active_bucket_fish = tanks[active_tid].get("fish")
+        if isinstance(active_bucket_fish, list):
+            migrated["fish"] = copy.deepcopy(active_bucket_fish)
+    elif isinstance(migrated.get("fish"), list):
+        migrated["fish"] = [
+            _migrate_single_fish_v16_to_v17(f, now_ts)
+            for f in migrated["fish"]
+            if isinstance(f, dict)
+        ]
+        migrated_fish_count += len(migrated["fish"])
+
+    raw_reserve = migrated.get("reserve_pool")
+    if isinstance(raw_reserve, list):
+        migrated["reserve_pool"] = [
+            _migrate_single_fish_v16_to_v17(f, now_ts)
+            for f in raw_reserve
+            if isinstance(f, dict)
+        ]
+    else:
+        migrated["reserve_pool"] = []
+    migrated["reserve_pool_cap"] = max(30, int(migrated.get("reserve_pool_cap", 30) or 30))
+
+    # 2) Archive legacy codex & map to codex_v2
+    raw_codex = migrated.get("codex") if isinstance(migrated.get("codex"), dict) else {}
+    if "_legacy_codex_v16" not in migrated:
+        migrated["_legacy_codex_v16"] = copy.deepcopy(raw_codex)
+    codex_v2 = migrated.get("codex_v2") if isinstance(migrated.get("codex_v2"), dict) else {}
+    for sid, rec in raw_codex.items():
+        if not isinstance(rec, dict):
+            continue
+        existing = codex_v2.get(sid) if isinstance(codex_v2.get(sid), dict) else {}
+        seen: set[str] = set(existing.get("seen_qualities") or [])
+        crowned: set[str] = set(existing.get("crowned_qualities") or [])
+        if rec.get("crown"):
+            seen.add("normal")
+            crowned.add("normal")
+            if rec.get("shiny"):
+                seen.add("azure")
+                crowned.add("azure")
+            if rec.get("crystal"):
+                seen.add("astral")
+                crowned.add("astral")
+            if rec.get("astral"):
+                seen.add("jade")
+                crowned.add("jade")
+        else:
+            if rec.get("normal"):
+                seen.add("normal")
+            if rec.get("shiny"):
+                seen.add("azure")
+            if rec.get("crystal"):
+                seen.add("astral")
+            if rec.get("astral"):
+                seen.add("jade")
+        codex_v2[sid] = {
+            "seen_qualities": _ordered_qualities(seen),
+            "crowned_qualities": _ordered_qualities(crowned),
+            "pity_prism_bonus": max(0.0, float(existing.get("pity_prism_bonus", 0.0) or 0.0)),
+        }
+    migrated["codex_v2"] = codex_v2
+
+    # 3) Refund 100% of legacy 6 talents & initialize 28-node Star Chart
+    old_talents = migrated.get("talents") if isinstance(migrated.get("talents"), dict) else {}
+    refunded_essence = 0
+    refunded_shells = 0
+    refunded_pearls = 0
+    legacy_found: dict[str, int] = {}
+    new_talents: dict[str, int] = {"core_lumina": 1}
+
+    for tid, raw_rank in old_talents.items():
+        try:
+            rank = max(0, int(raw_rank or 0))
+        except (TypeError, ValueError):
+            rank = 0
+        if tid in LEGACY_TALENT_SPECS:
+            legacy_found[tid] = rank
+            base, step = LEGACY_TALENT_SPECS[tid]
+            refunded_essence += sum(base + k * step for k in range(rank))
+        elif tid in _VALID_V17_TALENT_IDS and tid != "core_lumina":
+            new_talents[tid] = rank
+
+    legacy_spent_extra = migrated.get("legacy_talent_spent")
+    if isinstance(legacy_spent_extra, dict):
+        refunded_shells += max(0, int(legacy_spent_extra.get("shells", 0) or 0))
+        refunded_pearls += max(0, int(legacy_spent_extra.get("star_pearls", 0) or 0))
+        refunded_essence += max(0, int(legacy_spent_extra.get("abyssal_essence", 0) or 0))
+
+    if legacy_found and "_legacy_talents_v16" not in migrated:
+        migrated["_legacy_talents_v16"] = copy.deepcopy(legacy_found)
+
+    migrated["abyssal_essence"] = max(0, int(migrated.get("abyssal_essence", 0) or 0)) + refunded_essence
+    migrated["shells"] = max(0, int(migrated.get("shells", 0) or 0)) + refunded_shells
+    migrated["star_pearls"] = max(0, int(migrated.get("star_pearls", 0) or 0)) + refunded_pearls
+    migrated["talents"] = new_talents
+
+    level = max(1, int(migrated.get("level", 1) or 1))
+    spent_v17 = sum(v for k, v in new_talents.items() if k != "core_lumina")
+    granted_pts = calc_talent_points_for_level(level)
+    migrated["talent_points"] = max(0, granted_pts - spent_v17)
+
+    migrated.setdefault("v51_migration_notice_seen", False)
+    migrated.setdefault("v51_welcome_gift_claimed", False)
+    migrated["v51_migration_summary"] = {
+        "refunded_essence": refunded_essence,
+        "refunded_shells": refunded_shells,
+        "refunded_pearls": refunded_pearls,
+        "granted_talent_points": granted_pts,
+        "migrated_fish_count": migrated_fish_count,
+        "migrated_codex_count": len(codex_v2),
+    }
+
+    # 4) Silently strip deprecated auto-sell setting keys
+    settings = dict(migrated.get("settings") or {})
+    for dep_key in DEPRECATED_SETTING_KEYS:
+        settings.pop(dep_key, None)
+    migrated["settings"] = settings
+    return migrated
+
+
 MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     0: _migrate_v0_to_v1,
     1: _migrate_v1_to_v2,
@@ -274,11 +507,12 @@ MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     13: _migrate_v13_to_v14,
     14: _migrate_v14_to_v15,
     15: _migrate_v15_to_v16,
+    16: migrate_v16_to_v17,
 }
 
 
 def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
-    payload = dict(data)
+    payload = copy.deepcopy(data)
     version = int(payload.get("schema_version", 0) or 0)
     while version < SCHEMA_VERSION:
         fn = MIGRATIONS.get(version)
@@ -288,7 +522,7 @@ def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
         payload = fn(payload)
         version = int(payload.get("schema_version", version + 1))
 
-    # Backfill raising-profile fields on ALL fish across top-level mirror & every tank
+    # Backfill raising-profile & quality fields across mirror, tanks, and reserve_pool
     now_ts = time.time()
     if isinstance(payload.get("fish"), list):
         payload["fish"] = [
@@ -308,8 +542,24 @@ def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
                 ]
             new_tanks[tid] = b
         payload["tanks"] = new_tanks
+    if isinstance(payload.get("reserve_pool"), list):
+        payload["reserve_pool"] = [
+            _ensure_fish_profile(f, now_ts) for f in payload["reserve_pool"] if isinstance(f, dict)
+        ]
+    else:
+        payload["reserve_pool"] = []
+    payload["reserve_pool_cap"] = max(30, int(payload.get("reserve_pool_cap", 30) or 30))
+    payload.setdefault("codex_v2", {})
+    payload.setdefault("talent_points", calc_talent_points_for_level(int(payload.get("level", 1) or 1)))
+    talents = dict(payload.get("talents") or {})
+    talents["core_lumina"] = max(1, int(talents.get("core_lumina", 1) or 1))
+    payload["talents"] = talents
+    payload.setdefault("v51_migration_notice_seen", True)
+    payload.setdefault("v51_welcome_gift_claimed", True)
 
     settings = dict(payload.get("settings") or {})
+    for dep_key in DEPRECATED_SETTING_KEYS:
+        settings.pop(dep_key, None)
     try:
         limit_val = int(round(float(settings.get("display_fish_limit", 30))))
     except (TypeError, ValueError):
@@ -324,13 +574,24 @@ def migrate_save(data: dict[str, Any]) -> dict[str, Any]:
 
 
 class SaveManager:
-    """Thread-safe atomic writer with automatic backup & corruption recovery."""
+    """Thread-safe atomic writer with permanent pre-v17 snapshots & rolling backups."""
 
-    def __init__(self, save_path: Path) -> None:
+    def __init__(self, save_path: Path, backup_dir: Path | None = None) -> None:
         self.save_path = Path(save_path)
         self.tmp_path = self.save_path.with_suffix(".tmp")
         self.bak_path = self.save_path.with_suffix(".bak")
+        self.backup_dir = Path(backup_dir) if backup_dir is not None else None
         self._lock = threading.Lock()
+
+    def _resolve_backup_dir(self, override: Path | None = None) -> Path:
+        if override is not None:
+            return Path(override)
+        if self.backup_dir is not None:
+            return self.backup_dir
+        env_dir = os.environ.get("LUMINA_BACKUP_DIR")
+        if env_dir:
+            return Path(env_dir)
+        return Path(os.environ.get("APPDATA") or Path.home()) / "LuminaWallpaperTank" / "backups"
 
     def _read_and_validate(self, path: Path) -> dict[str, Any] | None:
         if not path.is_file():
@@ -342,14 +603,50 @@ class SaveManager:
         except Exception:
             return None
 
+    def _snapshot_pre_v17(self, source_path: Path) -> Path | None:
+        """Copy raw pre-v17 save to a permanent snapshot outside the 5-file rolling rotation."""
+        try:
+            target_dir = self._resolve_backup_dir()
+            target_dir.mkdir(parents=True, exist_ok=True)
+            stamp = time.strftime("%Y%m%d_%H%M%S")
+            dest = target_dir / f"save_pre_v17_snapshot_{stamp}.json"
+            seq = 1
+            while dest.exists():
+                dest = target_dir / f"save_pre_v17_snapshot_{stamp}_{seq}.json"
+                seq += 1
+            shutil.copy2(source_path, dest)
+            return dest
+        except Exception:
+            return None
+
+    def _safe_load_migrate(self, raw: dict[str, Any], source_path: Path) -> dict[str, Any] | None:
+        raw_ver = int(raw.get("schema_version", 0) or 0)
+        if raw_ver < 17:
+            self._snapshot_pre_v17(source_path)
+        try:
+            migrated = migrate_save(copy.deepcopy(raw))
+            if not isinstance(migrated, dict) or int(migrated.get("schema_version", 0) or 0) != SCHEMA_VERSION:
+                return None
+            # Verify round-trip JSON serializability before returning
+            json.dumps(migrated, ensure_ascii=False)
+            return migrated
+        except Exception:
+            return None
+
     def load(self) -> tuple[dict[str, Any] | None, str]:
         with self._lock:
             primary = self._read_and_validate(self.save_path)
             if primary is not None:
-                return migrate_save(primary), "save.json"
+                migrated = self._safe_load_migrate(primary, self.save_path)
+                if migrated is not None:
+                    return migrated, "save.json"
+                return None, "migration_failed"
             backup = self._read_and_validate(self.bak_path)
             if backup is not None:
-                return migrate_save(backup), "save.bak"
+                migrated = self._safe_load_migrate(backup, self.bak_path)
+                if migrated is not None:
+                    return migrated, "save.bak"
+                return None, "migration_failed"
             return None, "new"
 
     def save(self, state: dict[str, Any]) -> bool:
@@ -388,18 +685,10 @@ class SaveManager:
         backup_dir: Path | None = None,
         max_keep: int = 5,
     ) -> tuple[bool, Path | None]:
-        """Write a rolling backup snapshot to %APPDATA% without touching self.save_path."""
+        """Write a rolling backup snapshot to %APPDATA% without touching permanent snapshots."""
         if not isinstance(state, dict):
             return False, None
-        target_dir = (
-            Path(backup_dir)
-            if backup_dir is not None
-            else (
-                Path(os.environ.get("APPDATA") or Path.home())
-                / "LuminaWallpaperTank"
-                / "backups"
-            )
-        )
+        target_dir = self._resolve_backup_dir(backup_dir)
         payload = dict(state)
         payload["schema_version"] = SCHEMA_VERSION
         payload["last_saved_at"] = time.time()
@@ -417,6 +706,7 @@ class SaveManager:
                     return False, None
                 os.replace(tmp, latest)
                 shutil.copy2(latest, dest)
+                # Rotate strictly save_backup_*.json; never delete save_pre_v17_snapshot_*.json
                 rolling = sorted(
                     target_dir.glob("save_backup_*.json"),
                     key=lambda p: p.stat().st_mtime,

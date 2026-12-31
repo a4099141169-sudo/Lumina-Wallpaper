@@ -30,7 +30,7 @@ def test_settings_defaults_validation_and_persistence(tmp_path: Path) -> None:
 
     # Legacy save migration preserves SCHEMA_VERSION and backfills all 4 new keys safely
     legacy = migrate_save({"schema_version": 15, "level": 3, "shells": 500, "settings": {"display_fish_limit": 25}})
-    assert legacy["schema_version"] == SCHEMA_VERSION == 16
+    assert legacy["schema_version"] == SCHEMA_VERSION and SCHEMA_VERSION >= 16
     assert legacy["settings"]["display_fish_limit"] == 25
     assert legacy["settings"]["target_fps"] == 60
     assert legacy["settings"]["low_power_mode"] is False

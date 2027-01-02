@@ -3075,6 +3075,7 @@
           x: px,
           y: py,
           facing: 1,
+          visualFacing: 1,
           phase: Math.random() * Math.PI * 2,
           baseScale: 1.0
         };
@@ -3253,7 +3254,7 @@
       for (const ent of this.fishEntities.values()) {
         if (ent.exiting) continue;
         const rad = Math.max(40, ent.baseWidth * 0.42 * ent.scaleMul * this.globalScale);
-        const hy = ent.isGardenEel ? (ent.y - 28 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
+        const hy = ent.isGardenEel ? (ent.y - 50 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
         if (Math.hypot(ent.x - x, hy - y) <= rad) {
           hoverUid = ent.uid;
           break;
@@ -3293,7 +3294,7 @@
       for (const ent of this.fishEntities.values()) {
         if (ent.isVisitor || ent.exiting) continue;
         const rad = Math.max(46, ent.baseWidth * 0.48 * ent.scaleMul * this.globalScale);
-        const hy = ent.isGardenEel ? (ent.y - 28 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
+        const hy = ent.isGardenEel ? (ent.y - 50 * (this.viewportScale || this.globalScale || 1.0)) : ent.y;
         const d = Math.hypot(ent.x - x, hy - y);
         if (d <= rad && d < hitDist) {
           hitDist = d;
@@ -3543,7 +3544,7 @@
         ent.x = ent.burrowX;
         ent.burrowSandY = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) + 4;
         ent.y = ent.burrowSandY;
-        const headY = ent.burrowSandY - 34 * vScale;
+        const headY = ent.burrowSandY - 58 * vScale;
         const distCursor = Math.hypot(this.globalPointerX - ent.x, this.globalPointerY - headY);
         const shyRadius = 125 * vScale;
         if (ent.eelShyCooldown > 0) ent.eelShyCooldown = Math.max(0, ent.eelShyCooldown - dt);
@@ -3561,12 +3562,35 @@
         } else {
           ent.eelEmerge = Math.min(1.0, ent.eelEmerge + dt * 0.95);
         }
-        // Let emerged garden eels nibble nearby falling/resting pellets
-        if (allowEat && ent.feedingCdUntil <= nowSec && ent.eelEmerge > 0.35 && this.foodPellets.length > 0) {
-          const mouthY = ent.burrowSandY - 26 * vScale;
+        // Gently look left/right while emerged (or toward nearby falling/resting pellets)
+        if (ent.eelEmerge > 0.65) {
+          let lookPellet = null;
+          let lookDist = 160 * vScale;
           for (let i = 0; i < this.foodPellets.length; i++) {
             const p = this.foodPellets[i];
-            if (Math.hypot(p.x - ent.x, p.y - mouthY) < 48 * vScale) {
+            const pd = Math.hypot(p.x - ent.x, p.y - headY);
+            if (pd < lookDist) {
+              lookDist = pd;
+              lookPellet = p;
+            }
+          }
+          if (lookPellet && Math.abs(lookPellet.x - ent.x) > 10) {
+            ent.triggerFlip(lookPellet.x >= ent.x ? 1 : -1);
+            ent.eelLookTimer = 3.2 + Math.random() * 2.5;
+          } else {
+            ent.eelLookTimer = (typeof ent.eelLookTimer === "number" ? ent.eelLookTimer : 5.0) - dt;
+            if (ent.eelLookTimer <= 0) {
+              ent.triggerFlip(ent.facing >= 0 ? -1 : 1);
+              ent.eelLookTimer = 5.0 + Math.random() * 7.0;
+            }
+          }
+        }
+        // Let emerged garden eels nibble nearby falling/resting pellets
+        if (allowEat && ent.feedingCdUntil <= nowSec && ent.eelEmerge > 0.35 && this.foodPellets.length > 0) {
+          const mouthY = ent.burrowSandY - 46 * vScale;
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            if (Math.hypot(p.x - ent.x, p.y - mouthY) < 56 * vScale) {
               this.foodLayer.removeChild(p.sprite);
               p.sprite.destroy();
               this.foodPellets.splice(i, 1);
@@ -3613,64 +3637,92 @@
         return false;
       }
 
-      if (mp === "crab_walk" || mp === "shrimp_hop") {
-        // Benthic shrimp & crab scurry locked to sand bed with occasional gentle hop & claw wave
-        ent.wanderTimer -= dt;
-        if (ent.pauseTimer > 0) {
-          ent.pauseTimer = Math.max(0, ent.pauseTimer - dt);
-          ent.vx *= 0.8;
-        } else {
-          if (ent.wanderTimer <= 0 || Math.abs(ent.targetX - ent.x) < 18) {
-            if (Math.random() < 0.36) ent.pauseTimer = 0.8 + Math.random() * 1.6;
-            ent.targetX = this.width * (0.08 + Math.random() * 0.84);
-            ent.wanderTimer = 3.2 + Math.random() * 4.4;
-          }
-          const dx = ent.targetX - ent.x;
-          const dir = dx >= 0 ? 1 : -1;
-          const scurrySpd = (mp === "crab_walk" ? 28 : 34) * slow * (0.85 + 0.15 * speedBoost);
-          ent.vx += (dir * scurrySpd - ent.vx) * Math.min(1, 5.2 * dt);
-          if (Math.abs(ent.vx) > 8) ent.triggerFlip(ent.vx >= 0 ? 1 : -1);
-        }
-        // Occasional playful shrimp/crab hop
-        ent.hopTimer -= dt;
-        if (ent.hopTimer <= 0 && ent.hopProgress <= 0) {
-          ent.hopProgress = 0.001;
-          ent.hopTimer = mp === "shrimp_hop" ? (3.2 + Math.random() * 3.0) : (6.0 + Math.random() * 4.5);
-        }
-        if (ent.hopProgress > 0) {
-          ent.hopProgress += dt * (mp === "shrimp_hop" ? 1.85 : 2.1);
-          if (ent.hopProgress >= 1.0) {
-            ent.hopProgress = 0.0;
-            ent.hopHeight = 0.0;
-          } else {
-            ent.hopHeight = Math.sin(ent.hopProgress * Math.PI) * (mp === "shrimp_hop" ? 28 : 16) * this.viewportScale;
-          }
-        } else {
-          ent.hopHeight = 0.0;
-        }
-        // Periodic crab claw wave
-        if (mp === "crab_walk") {
-          if (ent.clawWaveActive > 0) {
-            ent.clawWaveActive = Math.max(0, ent.clawWaveActive - dt);
-          } else {
-            ent.clawWaveTimer -= dt;
-            if (ent.clawWaveTimer <= 0) {
-              ent.clawWaveActive = 0.72;
-              ent.clawWaveTimer = 4.2 + Math.random() * 4.0;
+      if (mp === "crab_walk") {
+        // Grounded stop-go crab/lobster scurry with tip-toe waddle, claw wave & authentic sidestep
+        const vScale = this.viewportScale || this.globalScale || 1.0;
+        const isCrab = Boolean(ent.spec && ent.spec.body_template === "fauna_crab");
+        let targetFood = null;
+        if (allowEat && ent.feedingCdUntil <= nowSec && this.foodPellets.length > 0) {
+          let bestD = 220 * vScale;
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            const pd = Math.hypot(p.x - ent.x, p.y - ent.y);
+            if (pd < bestD) {
+              bestD = pd;
+              targetFood = p;
             }
           }
         }
+        ent.gaitTimer = (typeof ent.gaitTimer === "number" ? ent.gaitTimer : 1.0) - dt;
+        if (targetFood) {
+          ent.gaitState = "scurry";
+          ent.targetX = targetFood.x;
+          ent.crabSidestep = false;
+        } else if (ent.gaitTimer <= 0) {
+          if (ent.gaitState === "scurry") {
+            ent.gaitState = "pause";
+            ent.gaitTimer = 0.9 + Math.random() * 1.5;
+            ent.crabSidestep = false;
+            if (Math.random() < 0.65) {
+              ent.clawWaveActive = 0.78;
+            }
+          } else {
+            ent.gaitState = "scurry";
+            ent.gaitTimer = 0.55 + Math.random() * 0.80;
+            ent.targetX = clamp(
+              ent.x + (Math.random() < 0.5 ? -1 : 1) * (95 + Math.random() * 210) * vScale,
+              58,
+              this.width - 58
+            );
+            ent.crabSidestep = isCrab && Math.random() < 0.35;
+            if (this.effects && Math.random() < 0.55) {
+              this.effects.spawnBubble(ent.x - ent.facing * 10 * vScale, ent.y + 4, false, 0.34);
+            }
+          }
+        }
+        if (ent.clawWaveActive > 0) {
+          ent.clawWaveActive = Math.max(0, ent.clawWaveActive - dt);
+        } else {
+          ent.clawWaveTimer -= dt;
+          if (ent.clawWaveTimer <= 0) {
+            ent.clawWaveActive = 0.72;
+            ent.clawWaveTimer = 4.2 + Math.random() * 4.0;
+          }
+        }
+        let stepLift = 0;
+        if (ent.gaitState === "scurry") {
+          const dx = ent.targetX - ent.x;
+          if (!targetFood && Math.abs(dx) < 12) {
+            ent.gaitState = "pause";
+            ent.gaitTimer = 0.9 + Math.random() * 1.4;
+          } else {
+            const dir = dx >= 0 ? 1 : -1;
+            const scurrySpd = (isCrab ? 52 : 44) * slow * (0.85 + 0.15 * speedBoost);
+            ent.vx += (dir * scurrySpd - ent.vx) * Math.min(1, 9.5 * dt);
+            if (!ent.crabSidestep && Math.abs(ent.vx) > 6) {
+              ent.triggerFlip(dir);
+            }
+            ent.stepPhase = (ent.stepPhase || 0) + dt * 16.5;
+            stepLift = Math.abs(Math.sin(ent.stepPhase)) * 4.5 * vScale;
+            ent.stepTilt = Math.sin(ent.stepPhase) * 0.085;
+          }
+        } else {
+          ent.vx *= Math.pow(0.02, dt);
+          if (Math.abs(ent.vx) < 2) ent.vx = 0;
+          ent.stepTilt = (ent.stepTilt || 0) * Math.pow(0.08, dt);
+        }
+        ent.hopHeight = 0;
+        ent.hopProgress = 0;
         ent.x = clamp(ent.x + ent.vx * dt, 52, this.width - 52);
-        const floorB = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) - 10 * this.viewportScale;
-        const stepBob = Math.abs(ent.vx) > 6 ? Math.abs(Math.sin(this.simTime * 11.5 + ent.phase)) * 2.5 : 0;
-        ent.y = floorB - stepBob;
+        const floorB = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) - 9 * vScale;
+        ent.y = floorB - stepLift;
         ent.vy = 0;
         ent.pitch = 0;
-        // Let benthic shrimp/crabs nibble resting sand pellets
+        ent.glideStroke = 0;
         if (allowEat && ent.feedingCdUntil <= nowSec && this.foodPellets.length > 0) {
           for (let i = 0; i < this.foodPellets.length; i++) {
             const p = this.foodPellets[i];
-            if (Math.hypot(p.x - ent.x, p.y - ent.y) < 38 * this.viewportScale) {
+            if (Math.hypot(p.x - ent.x, p.y - ent.y) < 42 * vScale) {
               this.foodLayer.removeChild(p.sprite);
               p.sprite.destroy();
               this.foodPellets.splice(i, 1);
@@ -3682,6 +3734,239 @@
           }
         }
         if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+        return false;
+      }
+
+      if (mp === "shrimp_hop") {
+        // Sand-grazing nose-down walk alternating with brisk skitter and springy parabolic dart-hops
+        const vScale = this.viewportScale || this.globalScale || 1.0;
+        let targetFood = null;
+        if (allowEat && ent.feedingCdUntil <= nowSec && this.foodPellets.length > 0) {
+          let bestD = 240 * vScale;
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            const pd = Math.hypot(p.x - ent.x, p.y - ent.y);
+            if (pd < bestD) {
+              bestD = pd;
+              targetFood = p;
+            }
+          }
+        }
+        ent.gaitTimer = (typeof ent.gaitTimer === "number" ? ent.gaitTimer : 1.5) - dt;
+        if (ent.gaitState === "hop") {
+          const hopDur = 0.68;
+          ent.hopProgress += dt / hopDur;
+          if (ent.hopProgress >= 1.0) {
+            ent.hopProgress = 0.0;
+            ent.hopHeight = 0.0;
+            ent.gaitState = "graze";
+            ent.gaitTimer = 1.4 + Math.random() * 1.4;
+            ent.stepTilt = 0.08;
+            if (this.effects) {
+              this.effects.spawnBubble(ent.x, ent.y + 4, false, 0.36);
+            }
+          } else {
+            const p = ent.hopProgress;
+            const arcPeak = (34 + ((ent.phase * 13) % 24)) * vScale;
+            ent.hopHeight = 4 * p * (1 - p) * arcPeak;
+            // Nose lifts on launch, levels at apex, dips gently on touchdown
+            ent.stepTilt = -0.22 * (1 - 2 * p) + 0.04;
+            const dir = ent.facing >= 0 ? 1 : -1;
+            const hopSpd = 82 * slow * (0.85 + 0.15 * speedBoost);
+            ent.vx += (dir * hopSpd - ent.vx) * Math.min(1, 8.0 * dt);
+          }
+        } else {
+          if (targetFood) {
+            const dx = targetFood.x - ent.x;
+            const dir = dx >= 0 ? 1 : -1;
+            ent.triggerFlip(dir);
+            if (Math.abs(dx) > 95 * vScale && Math.random() < dt * 1.4) {
+              ent.gaitState = "hop";
+              ent.hopProgress = 0.001;
+              ent.vx = dir * 74 * slow;
+            } else {
+              ent.gaitState = "skitter";
+              ent.targetX = targetFood.x;
+            }
+          } else if (ent.gaitTimer <= 0) {
+            const roll = Math.random();
+            if (roll < 0.34) {
+              ent.gaitState = "hop";
+              ent.hopProgress = 0.001;
+              const hopDir = Math.random() < 0.5 ? ent.facing : -ent.facing;
+              ent.triggerFlip(hopDir, true);
+              ent.vx = hopDir * 76 * slow;
+              if (this.effects) {
+                this.effects.spawnBubble(ent.x - hopDir * 8 * vScale, ent.y + 3, false, 0.32);
+              }
+            } else if (roll < 0.72) {
+              ent.gaitState = "graze";
+              ent.gaitTimer = 1.3 + Math.random() * 1.5;
+              ent.targetX = clamp(ent.x + (Math.random() < 0.5 ? -1 : 1) * (50 + Math.random() * 90) * vScale, 56, this.width - 56);
+            } else {
+              ent.gaitState = "skitter";
+              ent.gaitTimer = 0.65 + Math.random() * 0.55;
+              ent.targetX = clamp(ent.x + (Math.random() < 0.5 ? -1 : 1) * (80 + Math.random() * 140) * vScale, 56, this.width - 56);
+            }
+          }
+          const dx = ent.targetX - ent.x;
+          const dir = dx >= 0 ? 1 : -1;
+          if (Math.abs(dx) > 10) ent.triggerFlip(dir);
+          if (ent.gaitState === "skitter") {
+            const spd = 42 * slow * (0.85 + 0.15 * speedBoost);
+            ent.vx += (dir * spd - ent.vx) * Math.min(1, 7.5 * dt);
+            ent.stepPhase = (ent.stepPhase || 0) + dt * 19;
+            ent.stepTilt = 0.03 + Math.sin(ent.stepPhase) * 0.03;
+            ent.hopHeight = Math.abs(Math.sin(ent.stepPhase)) * 2.2 * vScale;
+          } else {
+            const spd = 14 * slow;
+            ent.vx += (dir * spd - ent.vx) * Math.min(1, 5.0 * dt);
+            // Cute nose-down pecking while grazing on the sand bed
+            ent.stepPhase = (ent.stepPhase || 0) + dt * 7.5;
+            ent.stepTilt = 0.11 + Math.sin(ent.stepPhase) * 0.035;
+            ent.hopHeight = 0;
+          }
+        }
+        ent.x = clamp(ent.x + ent.vx * dt, 52, this.width - 52);
+        const floorB = root.LuminaAquascape.getSandY(ent.x, this.width, this.height, this.monitors) - 10 * vScale;
+        ent.y = floorB;
+        ent.vy = 0;
+        ent.pitch = 0;
+        ent.glideStroke = 0;
+        if (allowEat && ent.feedingCdUntil <= nowSec && this.foodPellets.length > 0) {
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            if (Math.hypot(p.x - ent.x, p.y - (ent.y - (ent.hopHeight || 0))) < 42 * vScale) {
+              this.foodLayer.removeChild(p.sprite);
+              p.sprite.destroy();
+              this.foodPellets.splice(i, 1);
+              ent.triggerEatBounce();
+              ent.feedingCdUntil = nowSec + 22;
+              if (this.cb.onFeedFish) this.cb.onFeedFish(ent.uid, p.golden);
+              break;
+            }
+          }
+        }
+        if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+        return false;
+      }
+
+      if (mp === "slow_glide") {
+        // Dedicated stroke-and-glide propulsion for turtles & rays; rhythmic umbrella-pulse bob for dumbo octo / sea angel
+        const vScale = this.viewportScale || this.globalScale || 1.0;
+        const isFloatBob = Boolean(ent.spec && ent.spec.float_bob);
+        const isTurtle = Boolean(ent.spec && ent.spec.body_template === "fauna_turtle");
+        const cycleDur = isFloatBob ? 2.4 : (isTurtle ? 3.2 : 3.6);
+        ent.glidePhase = ((ent.glidePhase || 0) + (dt / cycleDur) * Math.PI * 2) % (Math.PI * 2000);
+        const u = ((ent.glidePhase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2);
+        // First ~28% of cycle is power stroke (surge), remaining ~72% is effortless coasting glide
+        const strokePulse = u < 0.28 ? Math.sin((u / 0.28) * Math.PI) : 0.0;
+        ent.glideStroke = strokePulse;
+        const glideBoost = isFloatBob
+          ? (0.55 + strokePulse * 1.15)
+          : (0.48 + (u < 0.28 ? strokePulse * 1.32 : Math.pow(1 - (u - 0.28) / 0.72, 1.55) * 0.48));
+
+        if (ent.exiting) {
+          const exitX = ent.exitDir > 0 ? this.width + 150 : -150;
+          const dx = exitX - ent.x;
+          const spd = 76 * speedBoost * glideBoost;
+          ent.vx += (Math.sign(dx || ent.exitDir) * spd - ent.vx) * Math.min(1, 2.2 * dt);
+          ent.vy *= 0.94;
+          ent.x += ent.vx * dt;
+          ent.y += ent.vy * dt;
+          if (Math.abs(ent.vx) > 8) ent.triggerFlip(ent.vx >= 0 ? 1 : -1, true);
+          ent.pitch *= 0.92;
+          if (updateVisuals) ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec);
+          return ent.x < -130 || ent.x > this.width + 130;
+        }
+        if (ent.entering && Math.abs(ent.targetX - ent.x) < 120) {
+          ent.entering = false;
+        }
+
+        let targetFood = null;
+        let targetFoodIdx = -1;
+        if (allowEat && ent.feedingCdUntil <= nowSec && !ent.entering && this.foodPellets.length > 0) {
+          let bestD = 320 * vScale;
+          for (let i = 0; i < this.foodPellets.length; i++) {
+            const p = this.foodPellets[i];
+            const pd = Math.hypot(p.x - ent.x, p.y - ent.y);
+            if (pd < bestD) {
+              bestD = pd;
+              targetFood = p;
+              targetFoodIdx = i;
+            }
+          }
+        }
+
+        let desiredVx = 0;
+        let desiredVy = 0;
+        if (targetFood) {
+          const dx = targetFood.x - ent.x;
+          const dy = targetFood.y - ent.y;
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const chaseSpd = (isFloatBob ? 58 : 74) * slow * speedBoost * (0.72 + strokePulse * 0.55);
+          desiredVx = (dx / dist) * chaseSpd;
+          desiredVy = (dy / dist) * chaseSpd;
+          if (dist < 42 * vScale) {
+            this.foodLayer.removeChild(targetFood.sprite);
+            targetFood.sprite.destroy();
+            this.foodPellets.splice(targetFoodIdx, 1);
+            ent.triggerEatBounce();
+            this.effects.spawnBubble(ent.x + ent.facing * 24 * vScale, ent.y - 6, Boolean(targetFood.golden), 0.52);
+            ent.feedingCdUntil = nowSec + 22;
+            if (this.cb.onFeedFish) this.cb.onFeedFish(ent.uid, targetFood.golden);
+          }
+        } else {
+          ent.wanderTimer -= dt;
+          if (ent.wanderTimer <= 0 || Math.hypot(ent.targetX - ent.x, ent.targetY - ent.y) < 68) {
+            const dirPick = Math.random() < 0.72 ? ent.facing : -ent.facing;
+            let tx = ent.x + dirPick * this.width * (0.26 + Math.random() * 0.30);
+            if (tx < this.width * 0.08 || tx > this.width * 0.92) {
+              tx = this.width * (0.14 + Math.random() * 0.72);
+            }
+            ent.targetX = tx;
+            const clampTX = clamp(ent.targetX, 40, this.width - 40);
+            const floorAtT = root.LuminaAquascape.getSandY(clampTX, this.width, this.height, this.monitors);
+            const topAtT = root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(clampTX, this.monitors) : 0;
+            const usableH = Math.max(120, floorAtT - topAtT - 190);
+            const dMin = (ent.swimProfile && ent.swimProfile.depthMin != null) ? ent.swimProfile.depthMin : 0.24;
+            const dMax = (ent.swimProfile && ent.swimProfile.depthMax != null) ? ent.swimProfile.depthMax : 0.70;
+            ent.targetY = topAtT + 92 + (dMin + Math.random() * Math.max(0.08, dMax - dMin)) * usableH;
+            ent.wanderTimer = isFloatBob ? (5.5 + Math.random() * 4.5) : (7.0 + Math.random() * 6.0);
+          }
+          const dx = ent.targetX - ent.x;
+          const dy = ent.targetY - ent.y;
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const baseGlide = (isFloatBob ? 22 : (isTurtle ? 32 : 38)) * slow * speedBoost;
+          if (isFloatBob) {
+            // Rhythmic umbrella-pulse lift + dreamy parachute sink between beats
+            desiredVx = (dx / dist) * baseGlide * (0.65 + strokePulse * 0.65);
+            const pulseLift = strokePulse > 0.05 ? (-46 * strokePulse) : 14;
+            desiredVy = (dy / dist) * (baseGlide * 0.6) + pulseLift;
+          } else {
+            desiredVx = (dx / dist) * baseGlide * glideBoost;
+            const arcLift = strokePulse > 0.05 ? (-10 * strokePulse) : 4.5;
+            desiredVy = (dy / dist) * baseGlide * (0.72 + glideBoost * 0.28) + arcLift;
+          }
+        }
+        const steer = isFloatBob ? 1.8 : 1.05;
+        ent.vx += (desiredVx - ent.vx) * Math.min(1, steer * dt);
+        ent.vy += (desiredVy - ent.vy) * Math.min(1, steer * dt);
+        ent.x = clamp(ent.x + ent.vx * dt, 58, this.width - 58);
+        const clampedX = clamp(ent.x, 40, this.width - 40);
+        const topLim = (root.LuminaAquascape.getLocalTop ? root.LuminaAquascape.getLocalTop(clampedX, this.monitors) : 0) + 74;
+        const botLim = root.LuminaAquascape.getSandY(clampedX, this.width, this.height, this.monitors) - 62 * vScale;
+        ent.y = clamp(ent.y + ent.vy * dt, topLim, Math.max(topLim + 80, botLim));
+        if (Math.abs(ent.vx) > 8) ent.triggerFlip(ent.vx >= 0 ? 1 : -1);
+        const tPitch = isFloatBob
+          ? clamp(-strokePulse * 0.08 + 0.03, -0.14, 0.14)
+          : clamp(Math.atan2(ent.vy, Math.max(40, Math.abs(ent.vx))) * 0.48 - strokePulse * 0.05, -0.26, 0.26);
+        ent.pitch += (tPitch - ent.pitch) * Math.min(1, 3.2 * dt);
+        ent.stepTilt = 0;
+        if (updateVisuals) {
+          const skipSpine = Boolean(this._throttleFishMesh) && (((this._frameCounter + (ent._meshPhaseOffset || 0)) & 1) === 1);
+          ent.updateVisual(this.simTime, dt, this.globalScale, speedBoost, nowSec, skipSpine);
+        }
         return false;
       }
 
@@ -4036,12 +4321,21 @@
             pent.x += (dx / dist) * 165 * dt;
             pent.y += (dy / dist) * 120 * dt;
             pent.facing = dx >= 0 ? 1 : -1;
+            pent.visualFacing = pent.facing;
             pent.sprite.scale.set(pent.facing * pent.baseScale, pent.baseScale);
           } else {
-            pent.x += Math.sin(this.simTime * 0.65 + pent.phase) * 32 * dt;
+            const dvx = Math.sin(this.simTime * 0.65 + pent.phase) * 32;
+            pent.x += dvx * dt;
             pent.y += Math.sin(this.simTime * 1.4 + pent.phase) * 18 * dt;
+            const isSymmetricFloater = /^(pet_jelly_|pet_orb_spirit)/.test(pent.id);
+            if (!isSymmetricFloater && Math.abs(dvx) > 2.5) {
+              pent.facing = dvx >= 0 ? 1 : -1;
+            }
+            const curVf = typeof pent.visualFacing === "number" ? pent.visualFacing : (pent.facing || 1);
+            pent.visualFacing = curVf + ((pent.facing || 1) - curVf) * Math.min(1, 10 * dt);
+            const safeVf = (pent.visualFacing >= 0 ? 1 : -1) * Math.max(0.18, Math.abs(pent.visualFacing));
             const b = 1 + Math.sin(this.simTime * 3.0 + pent.phase) * 0.06;
-            pent.sprite.scale.set(pent.baseScale * b, pent.baseScale / b);
+            pent.sprite.scale.set((isSymmetricFloater ? 1 : safeVf) * pent.baseScale * b, pent.baseScale / b);
           }
           pent.sprite.position.set(clamp(pent.x, 90, this.width - 90), clamp(pent.y, 120, this.height * 0.58));
           pent.sprite.rotation = 0;

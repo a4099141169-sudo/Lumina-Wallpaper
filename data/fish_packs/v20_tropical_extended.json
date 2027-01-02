@@ -3847,7 +3847,7 @@
       "id": "v20_trop_121",
       "name": "紫藤蝶翼豚",
       "tier": 1,
-      "unlock_level": 10,
+      "unlock_level": 23,
       "body_template": "guppy_fan",
       "scale": 1.08,
       "palette": {
@@ -3879,7 +3879,7 @@
       "id": "v20_trop_122",
       "name": "流蘇蝶翼豚",
       "tier": 2,
-      "unlock_level": 11,
+      "unlock_level": 24,
       "body_template": "clown_round",
       "scale": 1.12,
       "palette": {
@@ -3911,7 +3911,7 @@
       "id": "v20_trop_123",
       "name": "冰川蝶翼豚",
       "tier": 3,
-      "unlock_level": 12,
+      "unlock_level": 25,
       "body_template": "butterfly_tall",
       "scale": 1.1600000000000001,
       "palette": {
@@ -3943,7 +3943,7 @@
       "id": "v20_trop_124",
       "name": "淺草蝶翼豚",
       "tier": 4,
-      "unlock_level": 13,
+      "unlock_level": 27,
       "body_template": "angel_ribbon",
       "scale": 1.2000000000000002,
       "palette": {
@@ -3975,7 +3975,7 @@
       "id": "v20_trop_125",
       "name": "日冕蝶翼豚",
       "tier": 5,
-      "unlock_level": 14,
+      "unlock_level": 28,
       "body_template": "puffer_chubby",
       "scale": 1.24,
       "palette": {
@@ -4007,7 +4007,7 @@
       "id": "v20_trop_126",
       "name": "晚風蝶翼豚",
       "tier": 1,
-      "unlock_level": 15,
+      "unlock_level": 24,
       "body_template": "tetra_sleek",
       "scale": 1.08,
       "palette": {
@@ -7687,7 +7687,7 @@
       "id": "v20_trop_241",
       "name": "白茶帆鰭魚",
       "tier": 1,
-      "unlock_level": 10,
+      "unlock_level": 37,
       "body_template": "guppy_fan",
       "scale": 1.08,
       "palette": {
@@ -7719,7 +7719,7 @@
       "id": "v20_trop_242",
       "name": "玫瑰帆鰭魚",
       "tier": 2,
-      "unlock_level": 11,
+      "unlock_level": 38,
       "body_template": "clown_round",
       "scale": 1.12,
       "palette": {
@@ -7751,7 +7751,7 @@
       "id": "v20_trop_243",
       "name": "蔚藍帆鰭魚",
       "tier": 3,
-      "unlock_level": 12,
+      "unlock_level": 39,
       "body_template": "butterfly_tall",
       "scale": 1.1600000000000001,
       "palette": {
@@ -7783,7 +7783,7 @@
       "id": "v20_trop_244",
       "name": "檸香帆鰭魚",
       "tier": 4,
-      "unlock_level": 13,
+      "unlock_level": 41,
       "body_template": "angel_ribbon",
       "scale": 1.2000000000000002,
       "palette": {
@@ -7815,7 +7815,7 @@
       "id": "v20_trop_245",
       "name": "星夜帆鰭魚",
       "tier": 5,
-      "unlock_level": 14,
+      "unlock_level": 42,
       "body_template": "puffer_chubby",
       "scale": 1.24,
       "palette": {
@@ -7847,7 +7847,7 @@
       "id": "v20_trop_246",
       "name": "珍珠帆鰭魚",
       "tier": 1,
-      "unlock_level": 15,
+      "unlock_level": 38,
       "body_template": "tetra_sleek",
       "scale": 1.08,
       "palette": {
@@ -11527,7 +11527,7 @@
       "id": "v20_trop_361",
       "name": "晴空絨尾魚",
       "tier": 1,
-      "unlock_level": 10,
+      "unlock_level": 51,
       "body_template": "guppy_fan",
       "scale": 1.08,
       "palette": {
@@ -11559,7 +11559,7 @@
       "id": "v20_trop_362",
       "name": "霜藍絨尾魚",
       "tier": 2,
-      "unlock_level": 11,
+      "unlock_level": 52,
       "body_template": "clown_round",
       "scale": 1.12,
       "palette": {
@@ -11591,7 +11591,7 @@
       "id": "v20_trop_363",
       "name": "蜜桃絨尾魚",
       "tier": 3,
-      "unlock_level": 12,
+      "unlock_level": 53,
       "body_template": "butterfly_tall",
       "scale": 1.1600000000000001,
       "palette": {
@@ -11623,7 +11623,7 @@
       "id": "v20_trop_364",
       "name": "松露絨尾魚",
       "tier": 4,
-      "unlock_level": 13,
+      "unlock_level": 55,
       "body_template": "angel_ribbon",
       "scale": 1.2000000000000002,
       "palette": {
@@ -11655,7 +11655,7 @@
       "id": "v20_trop_365",
       "name": "雲朵絨尾魚",
       "tier": 5,
-      "unlock_level": 14,
+      "unlock_level": 56,
       "body_template": "puffer_chubby",
       "scale": 1.24,
       "palette": {
@@ -11687,7 +11687,7 @@
       "id": "v20_trop_366",
       "name": "極光絨尾魚",
       "tier": 1,
-      "unlock_level": 15,
+      "unlock_level": 52,
       "body_template": "tetra_sleek",
       "scale": 1.08,
       "palette": {

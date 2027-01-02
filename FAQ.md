@@ -93,7 +93,7 @@
 
 ## Q8：怎麼備份存檔或換到另一台電腦繼續玩？
 
-- **自動雙備份**：系統每 `30 秒` 執行原子存檔（`save.tmp → 驗證 → save.bak → save.json`）。手動存檔、點擊設定頁「備份至 AppData」或透過系統匣「存檔並關閉遊戲」，會額外在 `%APPDATA%\LuminaWallpaperTank\backups\` 滾動保存最新 5 份備份。
+- **精簡分層自動備份**：系統每 `60 秒` 執行主存檔原子更新（`save.tmp → 驗證 → save.bak → save.json`），並每 `5 分鐘` 於 `%APPDATA%\LuminaWallpaperTank\backups\` 建立精簡備份：**當天**保留每 5 分鐘 1 份，跨日後自動整理為**每天最多 6 份（間隔 4 小時）**，最多保存 `30 天`；手動存檔、點「備份至 AppData」或系統匣「存檔並關閉遊戲」皆會套用相同分層清理規則。
 - **多電腦與 Google Drive 接手步驟**：
   1. 在原電腦由系統匣點「**存檔並關閉遊戲**」，確保最新進度寫入 `save.json`。
   2. 等待 Google Drive 完整同步完成（或手動將 `save.json` 複製至新電腦的專案根目錄）。

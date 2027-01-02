@@ -2039,7 +2039,7 @@ class SimulationEngine:
         )
         return ok, msg
 
-    def start_dynamic_fusion(self, items: list[str]) -> tuple[bool, str]:
+    def _get_dynamic_fusion_pool(self, items: list[str] | None = None) -> tuple[list[dict[str, Any]], int]:
         dynamic_pavilions = {
             "crystal_matrix",
             "botanical",
@@ -2053,19 +2053,40 @@ class SimulationEngine:
             "ocean_kingdom",
             "celestial",
         }
-        pool = [
+        base_pool = [
             f
             for f in self.fish_list
             if f.get("pavilion") in dynamic_pavilions or int(f.get("tier", 1)) == 5
         ]
-        if not pool:
-            pool = list(self.fish_list)
+        if not base_pool:
+            base_pool = list(self.fish_list)
+        player_lv = int(self.state.get("level", 1) or 1)
+        max_ing_lv = 1
+        if items:
+            drop_to_lv = {
+                str((f.get("drop") or {}).get("item_id") or ""): int(f.get("unlock_level", 1) or 1)
+                for f in self.fish_list
+                if isinstance(f.get("drop"), dict)
+            }
+            for iid in items:
+                max_ing_lv = max(max_ing_lv, drop_to_lv.get(str(iid), 1))
+        cap_lv = max(player_lv + 8, 18, max_ing_lv + 5)
+        gated = [f for f in base_pool if int(f.get("unlock_level", 1) or 1) <= cap_lv]
+        if not gated:
+            min_lv = min(int(f.get("unlock_level", 1) or 1) for f in base_pool)
+            gated = [f for f in base_pool if int(f.get("unlock_level", 1) or 1) <= min_lv]
+        return gated, cap_lv
+
+    def start_dynamic_fusion(self, items: list[str]) -> tuple[bool, str]:
+        pool, cap_lv = self._get_dynamic_fusion_pool(items)
         ok, msg, _pod = self.fusion.start_dynamic_matrix(
             self.state,
             items,
             pool,
             speed_mult=self._get_fusion_speed_mult(),
         )
+        if ok:
+            msg = f"{msg}（依目前進度解鎖上限 Lv.{cap_lv}）"
         return ok, msg
 
     def ascend_fish_to_astral(self, fish_uid: str) -> tuple[bool, str]:
@@ -3485,6 +3506,8 @@ class SimulationEngine:
                 "beauty_score": self.get_beauty_score(),
                 "active_sets": self.get_active_sets(),
                 "active_synergies": self.get_active_synergies(),
+                "dynamic_fusion_cap_level": self._get_dynamic_fusion_pool()[1],
+                "dynamic_fusion_pool_count": len(self._get_dynamic_fusion_pool()[0]),
                 "value_mult": val_bd["total"],
                 "value_breakdown": val_bd,
                 "fish_discount_pct": 10 if self.has_pet_anywhere("pet_tanuki_shell") else 0,

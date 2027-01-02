@@ -158,7 +158,7 @@
       q: "Q8：怎麼備份存檔或換到另一台電腦繼續玩？",
       a:
         "<ul>" +
-        "<li><strong>自動雙備份</strong>：系統每 30 秒執行原子存檔（save.tmp → 驗證 → save.bak → save.json）；手動存檔、點「備份至 AppData」或系統匣「存檔並關閉遊戲」會額外於 %APPDATA%\\LuminaWallpaperTank\\backups\\ 滾動保存最新 5 份備份。</li>" +
+        "<li><strong>精簡分層自動備份</strong>：系統每 60 秒原子更新主存檔（save.tmp → 驗證 → save.bak → save.json）；並每 5 分鐘於 %APPDATA%\\LuminaWallpaperTank\\backups\\ 建立精簡壓縮備份：<strong>今天</strong>保留每 5 分鐘 1 份，跨日後自動整理為<strong>每天最多 6 份（間隔 4 小時）</strong>，最多保留 30 天，不佔磁碟空間。</li>" +
         "<li><strong>跨電腦與 Google Drive 接手</strong>：先於原電腦由系統匣點「存檔並關閉遊戲」確保進度完整寫入 save.json → 等待 Google Drive 同步完成（或手動將 save.json 複製到新電腦專案根目錄）→ 再啟動新電腦遊戲。請避免兩台電腦同時開啟造成覆寫衝突，舊版存檔會自動無損升級。</li>" +
         "</ul>"
     }
@@ -496,6 +496,8 @@
     let lastNativeDomMoveTs = 0;
     let lastNativeDomWheelTs = 0;
     let lastNativeDomEscTs = 0;
+    let lastNativeDomTabTs = 0;
+    let tabSwitchBusy = false;
     let inspectorDragging = false;
     let inspectorDragOffX = 0;
     let inspectorDragOffY = 0;
@@ -1395,6 +1397,23 @@
       if (!keepActive) updatePromptDismissed = true;
       if (notifyBackend && !keepActive && hasPyWebView() && root.pywebview.api.dismiss_update_prompt) {
         root.pywebview.api.dismiss_update_prompt().catch(() => {});
+      }
+    }
+
+    async function handleTabTankSwitch(step) {
+      if (!interactive || tabSwitchBusy || !hasPyWebView() || !root.pywebview.api.cycle_tank) return;
+      const activeEl = document.activeElement;
+      const tag = activeEl && activeEl.tagName ? String(activeEl.tagName).toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      tabSwitchBusy = true;
+      try {
+        const res = await root.pywebview.api.cycle_tank(step || 1);
+        if (res && res.snapshot) applySnapshot(res.snapshot);
+        if (res && res.ok && root.LuminaAudio) root.LuminaAudio.playClick();
+        if (res && res.msg) showToast(res.msg);
+      } catch (_err) {
+      } finally {
+        tabSwitchBusy = false;
       }
     }
 
@@ -2761,8 +2780,11 @@
           );
         })
         .join("");
+      const dynCapLv = Number((derived && derived.dynamic_fusion_cap_level) || 0);
+      const dynPoolCnt = Number((derived && derived.dynamic_fusion_pool_count) || 0);
+      const dynHint = dynCapLv > 0 ? `目前可融合至 Lv.${dynCapLv}（${dynPoolCnt} 種候選）` : "任意 3 件產物 → 水晶 / 融合魚";
       matBox.innerHTML =
-        `<div class="section-title-row"><span>動態三件融合矩陣</span><span>任意 3 件產物 → 水晶 / 融合魚</span></div>` +
+        `<div class="section-title-row"><span>動態三件融合矩陣</span><span>${escapeHtml(dynHint)}</span></div>` +
         `<div class="matrix-slots">${slotChips}<button id="btn-matrix-go" class="card-btn" type="button" style="min-height:26px;padding:3px 12px;margin-top:0;" ${matrixSelection.length === 3 && pods.length < 3 ? "" : "disabled"}>啟動矩陣融合</button><button id="btn-matrix-clear" class="card-btn secondary" type="button" style="min-height:26px;padding:3px 10px;margin-top:0;">清空</button></div>` +
         `<div class="inv-picker" id="matrix-inv-picker"></div>`;
       const picker = matBox.querySelector("#matrix-inv-picker");
@@ -3839,14 +3861,13 @@
             `<button id="btn-startup-toggle" type="button" class="card-btn${startupOn ? " equipped" : ""}">${startupOn ? "開機自啟：開啟" : "開機自啟：關閉"}</button>` +
             '<button id="btn-manual-save" type="button" class="card-btn">立即存檔</button>' +
             '<button id="btn-backup-appdata" type="button" class="card-btn secondary">備份至 AppData</button>' +
-            '<button id="btn-rescan-assets" type="button" class="card-btn secondary">重掃素材</button>' +
             '<button id="btn-open-snapshots" type="button" class="card-btn secondary">截圖資料夾</button>' +
             '<button id="btn-open-backups" type="button" class="card-btn secondary">備份資料夾</button>' +
             '<button id="btn-export-diag" type="button" class="card-btn secondary">匯出診斷報告</button>' +
             '<button id="btn-check-updates" type="button" class="card-btn secondary">檢查更新</button>' +
             '<button id="btn-apply-update" type="button" class="card-btn hidden">立即安全更新</button>' +
           "</div>" +
-          `<div id="update-status-line" class="setting-desc">${escapeHtml(updateStatusText || "系統每 30 秒自動原子備份；系統匣提供「存檔並關閉遊戲」。")}</div>` +
+          `<div id="update-status-line" class="setting-desc">${escapeHtml(updateStatusText || "每 60 秒自動存檔・每 5 分鐘精簡備份（跨日後每日留 6 份間隔 4 小時，上限 30 天）。")}</div>` +
         "</div>" +
 
         '<div class="setting-row">' +
@@ -3863,6 +3884,7 @@
               ["雙擊魚隻", "互動模式魚兒旋轉慶祝"],
               ["點擊寵物", "互動／施放寵物主動技能"],
               ["Esc", "互動模式關閉檔案卡或抽屜"],
+              ["Tab", "互動模式快速切換已解鎖水箱"],
               ["1–0 / C / P", "快切 10 分頁／一鍵收成／拍照"],
             ].map(([k, desc]) => `<div class="shortcut-row"><span class="shortcut-key">${k}</span><span>${desc}</span></div>`).join("") +
           "</div>" +
@@ -4029,11 +4051,6 @@
         if (!hasPyWebView()) return;
         const res = await root.pywebview.api.backup_save_now();
         showToast((res && res.msg) || "備份完成");
-      });
-      document.getElementById("btn-rescan-assets").addEventListener("click", async () => {
-        if (!hasPyWebView()) return;
-        const res = await root.pywebview.api.rescan_assets();
-        showToast((res && res.msg) || "已完成素材重掃");
       });
       document.getElementById("btn-open-snapshots").addEventListener("click", async () => {
         if (!hasPyWebView()) return;
@@ -4282,6 +4299,12 @@
         if (ev.key === "Escape") {
           lastNativeDomEscTs = performance.now();
           handleEscapeAction();
+          return;
+        }
+        if (ev.key === "Tab") {
+          ev.preventDefault();
+          lastNativeDomTabTs = performance.now();
+          handleTabTankSwitch(ev.shiftKey ? -1 : 1);
           return;
         }
         const tabOrder = ["shop", "pets", "orders", "decor", "tanks", "fusion", "codex", "talents", "stats", "settings"];
@@ -4922,6 +4945,11 @@
           if (!interactive) return;
           if (performance.now() - lastNativeDomEscTs < 200) return;
           handleEscapeAction();
+        },
+        onNativeTab() {
+          if (!interactive) return;
+          if (performance.now() - lastNativeDomTabTs < 250) return;
+          handleTabTankSwitch(1);
         },
         onNativeMouse(kind, rx, ry, wheelDelta) {
           if (!interactive) return;

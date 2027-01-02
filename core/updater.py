@@ -136,7 +136,7 @@ def _parse_version_json_payload(data: dict[str, Any], local_ver: str, repo: str)
         "download_url": str(data.get("download_url") or data.get("html_url") or ""),
         "sha256": str(data.get("sha256") or "").strip().lower(),
         "published_at": str(data.get("published_at") or ""),
-        "changelog": str(data.get("changelog") or data.get("body") or "")[:600],
+        "changelog": str(data.get("changelog") or data.get("body") or "")[:1400],
         "repo": repo,
         "message": f"發現新版本 v{remote_ver}" if has_update else f"已是最新版本 v{local_ver}",
     }

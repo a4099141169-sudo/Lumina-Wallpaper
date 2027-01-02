@@ -431,7 +431,20 @@
       this.clawWaveActive = 0.0;
       this.bubbleRingTimer = 25.0 + Math.random() * 15.0;
       this.planktonTimer = 0.45 + Math.random() * 0.65;
+      this.glidePhase = Math.random() * Math.PI * 2;
+      this.glideStroke = 0.0;
+      this.stepPhase = Math.random() * Math.PI * 2;
+      this.stepTilt = 0.0;
+      this.gaitState = this.motionProfile === "shrimp_hop" ? "graze" : "pause";
+      this.gaitTimer = 0.6 + Math.random() * 1.4;
+      this.crabSidestep = false;
       this.isGardenEel = this.motionProfile === "garden_eel";
+      this.eelLookTimer = 4.5 + Math.random() * 6.5;
+      if (this.isGardenEel) {
+        const initDir = Math.random() < 0.5 ? 1 : -1;
+        this.facing = initDir;
+        this.visualFacing = initDir;
+      }
       this.eelMask = null;
       this.eelMaskY = -1;
 
@@ -597,8 +610,8 @@
         // Benthic shrimp & crabs locked to crisp 36px - 54px logical height at 1080p
         targetLogicalH = Math.max(36, Math.min(54, 42 * (0.85 + 0.15 * stageScale) * (0.9 + 0.1 * qualityScale)));
       } else if (mp === "garden_eel") {
-        // Garden eels locked to 48px - 64px logical height at 1080p
-        targetLogicalH = Math.max(48, Math.min(64, 54 * (0.86 + 0.14 * stageScale) * (0.9 + 0.1 * qualityScale)));
+        // Garden eels scaled to 88px - 118px logical height at 1080p for clear visual presence
+        targetLogicalH = Math.max(88, Math.min(118, 96 * (0.86 + 0.14 * stageScale) * (0.88 + 0.12 * qualityScale)));
       } else if (mp === "slow_glide") {
         // Turtles, rays, dumbo octo, sea angels locked to 72px - 105px logical height at 1080p
         targetLogicalH = Math.max(72, Math.min(105, 80 * (0.85 + 0.15 * stageScale) * (0.88 + 0.12 * qualityScale)));
@@ -652,14 +665,23 @@
           this.eelMask.endFill();
         }
       } else {
+        const stroke = this.glideStroke || 0;
+        const isFloatBob = Boolean(this.spec && this.spec.float_bob);
+        const tpl = (this.spec && this.spec.body_template) || "";
+        const strokeScaleX = isFloatBob
+          ? (1 + stroke * 0.08)
+          : (tpl === "fauna_turtle" ? (1 + stroke * 0.045) : (tpl === "fauna_manta" ? (1 + stroke * 0.035) : 1.0));
+        const strokeScaleY = isFloatBob
+          ? (1 - stroke * 0.055)
+          : (tpl === "fauna_turtle" ? (1 - stroke * 0.04) : (tpl === "fauna_manta" ? (1 + stroke * 0.075) : 1.0));
         this.container.position.set(this.x, this.y - (this.hopHeight || 0));
         this.rope.scale.set(
-          safeVisualFacing * flipX * eatPop * moteLift * hoverLift * sBase * normScale,
-          flipY * eatPop * moteLift * hoverLift * breathe * sBase * normScale
+          safeVisualFacing * flipX * eatPop * moteLift * hoverLift * strokeScaleX * sBase * normScale,
+          flipY * eatPop * moteLift * hoverLift * breathe * strokeScaleY * sBase * normScale
         );
         const spinWiggle = this.spinTimer > 0 ? Math.sin(this.spinTimer * 26) * 0.24 : 0;
-        const hopTilt = this.hopProgress > 0 ? Math.sin(this.hopProgress * Math.PI) * -0.14 * this.visualFacing : 0;
-        this.rope.rotation = this.pitch * this.visualFacing * 0.68 + spinWiggle + clawWiggle + hopTilt;
+        const stepTilt = this.stepTilt || 0;
+        this.rope.rotation = this.pitch * this.visualFacing * 0.68 + spinWiggle + clawWiggle + stepTilt * this.visualFacing;
       }
 
       // S-wave spine deformation using incremental phase integration (prevents high-time jitter)
@@ -673,16 +695,45 @@
       this.rope.autoUpdate = !skipSpineUpdate;
       if (!skipSpineUpdate) {
         if (!this.isGardenEel) {
-          const speedAmpMul = 0.78 + 0.22 * Math.min(1.6, this.smoothSpeed);
-          const maxAmp = texH * (this.hungry ? 0.032 : 0.058) * speedAmpMul * ampMul;
           const halfW = texW * 0.5;
           const segs = this.points.length;
-          for (let i = 0; i < segs; i++) {
-            const u = i / (segs - 1); // 0 = tail, 1 = head
-            const flexibility = this.flexWeights[i];
-            const wave = Math.sin(this.swimPhase - (1 - u) * 2.8);
-            this.points[i].x = u * texW - halfW;
-            this.points[i].y = wave * maxAmp * flexibility;
+          const tpl = (this.spec && this.spec.body_template) || "";
+          if (mp === "crab_walk") {
+            // Hard rigid carapace: zero rubbery fish tail-wag
+            for (let i = 0; i < segs; i++) {
+              const u = i / (segs - 1);
+              this.points[i].x = u * texW - halfW;
+              this.points[i].y = 0;
+            }
+          } else if (mp === "shrimp_hop") {
+            // Grounded shrimp stays crisp; gentle arch only during parabolic dart-hops
+            const hopping = (this.hopProgress || 0) > 0;
+            const archAmp = hopping ? texH * 0.055 * Math.sin(this.hopProgress * Math.PI) : 0;
+            for (let i = 0; i < segs; i++) {
+              const u = i / (segs - 1);
+              this.points[i].x = u * texW - halfW;
+              this.points[i].y = hopping ? Math.sin(u * Math.PI) * archAmp : 0;
+            }
+          } else if (tpl === "fauna_manta") {
+            // Broad, serene wing-glide undulation synced to stroke-and-glide phase
+            const glideWave = this.glidePhase || 0;
+            const maxAmp = texH * 0.068 * ampMul;
+            for (let i = 0; i < segs; i++) {
+              const u = i / (segs - 1);
+              this.points[i].x = u * texW - halfW;
+              this.points[i].y = Math.sin(glideWave - (1 - u) * 1.9) * maxAmp * (0.28 + 0.72 * this.flexWeights[i]);
+            }
+          } else {
+            const speedAmpMul = 0.78 + 0.22 * Math.min(1.6, this.smoothSpeed);
+            const turtleRigid = tpl === "fauna_turtle" ? 0.14 : 1.0;
+            const maxAmp = texH * (this.hungry ? 0.032 : 0.058) * speedAmpMul * ampMul * turtleRigid;
+            for (let i = 0; i < segs; i++) {
+              const u = i / (segs - 1); // 0 = tail, 1 = head
+              const flexibility = this.flexWeights[i];
+              const wave = Math.sin(this.swimPhase - (1 - u) * 2.8);
+              this.points[i].x = u * texW - halfW;
+              this.points[i].y = wave * maxAmp * flexibility;
+            }
           }
         }
       }

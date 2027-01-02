@@ -86,7 +86,7 @@ def test_five_tier_badges_workshop_reserve_starchart_and_clean_rules() -> None:
 
 
 def test_version_and_updater_trampoline_save_whitelist() -> None:
-    assert _read("version.txt").strip() == "5.2.1"
+    assert _read("version.txt").strip() == "5.2.2"
     bat = _read("tools/updater_trampoline.bat")
     for guarded in ("save.json", "config.json", "*.bak", "*.tmp", ".env"):
         assert guarded in bat, f"Missing {guarded} exclusion in updater_trampoline.bat"

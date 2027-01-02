@@ -5,13 +5,20 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 import shutil
 import threading
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
 SCHEMA_VERSION = 18
+BACKUP_INTERVAL_SEC = 300.0
+BACKUP_RETENTION_DAYS = 30
+BACKUP_PAST_SLOT_HOURS = 4
+BACKUP_TODAY_SLOT_MINUTES = 5
+_BACKUP_STAMP_RE = re.compile(r"^save_backup_(\d{8})_(\d{6})\.json$")
 BENTHIC_SLOTS_DEFAULT = 3
 BENTHIC_SLOTS_MAX = 6
 PELAGIC_SHOW_SLOTS_DEFAULT = 1
@@ -784,26 +791,104 @@ class SaveManager:
                     pass
                 return False
 
+    def prune_tiered_backups(
+        self,
+        backup_dir: Path | None = None,
+        now_dt: datetime | None = None,
+        retention_days: int = BACKUP_RETENTION_DAYS,
+        past_slot_hours: int = BACKUP_PAST_SLOT_HOURS,
+        today_slot_minutes: int = BACKUP_TODAY_SLOT_MINUTES,
+    ) -> dict[str, int]:
+        """Apply tiered GFS backup retention to save_backup_YYYYMMDD_HHMMSS.json ONLY.
+
+        - Today (age_days <= 0): keep latest 1 file per 5-minute slot.
+        - Past 1..30 days: keep latest 1 file per 4-hour slot (6 snapshots/day max).
+        - Older than 30 days: delete.
+        - Never touches save_backup.json or permanent migration/guard snapshots.
+        """
+        target_dir = self._resolve_backup_dir(backup_dir)
+        if not target_dir.is_dir():
+            return {"kept": 0, "deleted": 0}
+        ref_dt = now_dt if now_dt is not None else datetime.now()
+        today = ref_dt.date()
+        keep_days = max(1, int(retention_days))
+        slot_hours = max(1, int(past_slot_hours))
+        slot_mins = max(1, int(today_slot_minutes))
+
+        today_buckets: dict[tuple[Any, int], tuple[datetime, Path]] = {}
+        past_buckets: dict[tuple[Any, int], tuple[datetime, Path]] = {}
+        to_delete: list[Path] = []
+        kept = 0
+
+        for path in target_dir.glob("save_backup_*.json"):
+            m = _BACKUP_STAMP_RE.match(path.name)
+            if m:
+                try:
+                    fdt = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M%S")
+                except ValueError:
+                    continue
+            else:
+                continue
+            age_days = (today - fdt.date()).days
+            if age_days > keep_days:
+                to_delete.append(path)
+                continue
+            if age_days <= 0:
+                bucket_key = (fdt.date(), (fdt.hour * 60 + fdt.minute) // slot_mins)
+                prev = today_buckets.get(bucket_key)
+                if prev is None or (fdt, path.name) >= (prev[0], prev[1].name):
+                    if prev is not None:
+                        to_delete.append(prev[1])
+                    today_buckets[bucket_key] = (fdt, path)
+                else:
+                    to_delete.append(path)
+            else:
+                bucket_key = (fdt.date(), fdt.hour // slot_hours)
+                prev = past_buckets.get(bucket_key)
+                if prev is None or (fdt, path.name) >= (prev[0], prev[1].name):
+                    if prev is not None:
+                        to_delete.append(prev[1])
+                    past_buckets[bucket_key] = (fdt, path)
+                else:
+                    to_delete.append(path)
+
+        deleted = 0
+        for stale in to_delete:
+            try:
+                stale.unlink()
+                deleted += 1
+            except OSError:
+                pass
+        kept = len(today_buckets) + len(past_buckets)
+        return {"kept": kept, "deleted": deleted}
+
     def backup_to_appdata(
         self,
         state: dict[str, Any],
         backup_dir: Path | None = None,
-        max_keep: int = 5,
+        max_keep: int | None = None,
+        now_dt: datetime | None = None,
     ) -> tuple[bool, Path | None]:
-        """Write a rolling backup snapshot to %APPDATA% without touching permanent snapshots."""
+        """Write a compact backup snapshot to %APPDATA% with tiered retention.
+
+        Never touches permanent migration/guard snapshots. When max_keep is explicitly
+        passed (legacy callers/tests), rolls strictly by max_keep count; otherwise uses
+        tiered GFS retention (5-min today, 6x4h/day for past 30 days, delete >30 days).
+        """
         if not isinstance(state, dict):
             return False, None
         target_dir = self._resolve_backup_dir(backup_dir)
+        dt = now_dt if now_dt is not None else datetime.now()
         payload = dict(state)
         payload["schema_version"] = SCHEMA_VERSION
         payload["last_saved_at"] = time.time()
-        stamp = time.strftime("%Y%m%d_%H%M%S")
+        stamp = dt.strftime("%Y%m%d_%H%M%S")
         dest = target_dir / f"save_backup_{stamp}.json"
         latest = target_dir / "save_backup.json"
         with self._lock:
             try:
                 target_dir.mkdir(parents=True, exist_ok=True)
-                raw = json.dumps(payload, ensure_ascii=False, indent=2)
+                raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
                 tmp = target_dir / f".backup_{os.getpid()}_{threading.get_ident()}.tmp"
                 tmp.write_text(raw, encoding="utf-8")
                 if self._read_and_validate(tmp) is None:
@@ -811,17 +896,20 @@ class SaveManager:
                     return False, None
                 os.replace(tmp, latest)
                 shutil.copy2(latest, dest)
-                # Rotate strictly save_backup_*.json; never delete save_pre_v17_snapshot_*.json
-                rolling = sorted(
-                    target_dir.glob("save_backup_*.json"),
-                    key=lambda p: p.stat().st_mtime,
-                    reverse=True,
-                )
-                for stale in rolling[max(1, int(max_keep)):]:
-                    try:
-                        stale.unlink()
-                    except OSError:
-                        pass
+                if max_keep is not None:
+                    # Rotate strictly save_backup_*.json; never delete permanent snapshots
+                    rolling = sorted(
+                        target_dir.glob("save_backup_*.json"),
+                        key=lambda p: p.stat().st_mtime,
+                        reverse=True,
+                    )
+                    for stale in rolling[max(1, int(max_keep)):]:
+                        try:
+                            stale.unlink()
+                        except OSError:
+                            pass
+                else:
+                    self.prune_tiered_backups(target_dir, now_dt=dt)
                 return True, dest
             except Exception:
                 return False, None

@@ -238,6 +238,8 @@ class GlobalInputListener:
         self._alt_h_held = False
         self._toggle_pending = False
         self._escape_pending = False
+        self._tab_held = False
+        self._tab_pending = False
         self._last_mouse_pos: tuple[float, float] | None = None
         self._mouse_accum_px = 0.0
 
@@ -291,6 +293,12 @@ class GlobalInputListener:
                 self._escape_pending = True
                 return
 
+            if key == keyboard.Key.tab and not self._ctrl_pressed:
+                if not self._tab_held:
+                    self._tab_held = True
+                    self._tab_pending = True
+                return
+
             if key == keyboard.Key.enter:
                 self._queue.append(("enter", now, 1.0, ""))
             elif key in (keyboard.Key.backspace, keyboard.Key.delete):
@@ -316,6 +324,9 @@ class GlobalInputListener:
                 return
             if self._is_h(key):
                 self._alt_h_held = False
+                return
+            if key == keyboard.Key.tab:
+                self._tab_held = False
 
     def _on_mouse_click(self, x: int, y: int, button: Any, pressed: bool) -> None:
         if self._on_mouse_event is not None and button == mouse.Button.left:
@@ -380,6 +391,12 @@ class GlobalInputListener:
         with self._lock:
             val = self._escape_pending
             self._escape_pending = False
+        return val
+
+    def drain_tab(self) -> bool:
+        with self._lock:
+            val = self._tab_pending
+            self._tab_pending = False
         return val
 
     def drain_interactive_mouse(self) -> list[tuple[str, int, int, int]]:

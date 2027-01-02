@@ -115,7 +115,7 @@ def _extract_latest_changelog(base_dir: Path, version: str) -> str:
             break
     if not chosen and len(sections) > 1:
         chosen = sections[-1].strip()
-    return _sanitize_markdown_paths(chosen)[:1200]
+    return _sanitize_markdown_paths(chosen)[:1400]
 
 
 def _sha256_file(path: Path) -> str:
@@ -162,7 +162,81 @@ def _run_preflight_checks(base_dir: Path) -> None:
         raise RuntimeError(f"diagnose_project.py failed with exit code {r_diag.returncode}")
 
 
-def _build_pyinstaller_bundle(base_dir: Path, out_dir: Path, version: str) -> Path | None:
+_WEBP_ASSET_CATS = frozenset({"fish", "pets", "decor", "events", "items", "ui", "tanks"})
+
+
+def _copy_optimized_assets(
+    src_assets: Path,
+    dst_assets: Path,
+    use_webp: bool = True,
+    webp_quality: int = 90,
+) -> dict[str, int]:
+    """Copy assets/ into a release bundle, optionally slimming PNGs to pre-trimmed WebP.
+
+    Never mutates src_assets. Keeps original master PNGs safe in the dev workspace.
+    """
+    from PIL import Image
+
+    src_root = Path(src_assets).resolve()
+    dst_root = Path(dst_assets).resolve()
+    if dst_root.exists():
+        shutil.rmtree(dst_root)
+    dst_root.mkdir(parents=True, exist_ok=True)
+
+    stats = {"copied": 0, "converted": 0, "src_bytes": 0, "dst_bytes": 0}
+    for item in sorted(src_root.rglob("*")):
+        if not item.is_file():
+            continue
+        rel = item.relative_to(src_root)
+        stats["src_bytes"] += item.stat().st_size
+        cat = rel.parts[0] if len(rel.parts) >= 2 else ""
+        if use_webp and item.suffix.lower() == ".png" and cat in _WEBP_ASSET_CATS:
+            out_path = (dst_root / rel).with_suffix(".webp")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            is_bg = cat == "tanks" or (cat == "ui" and item.stem == "talent_chart_bg")
+            with Image.open(item) as raw_img:
+                if not is_bg:
+                    rgba = raw_img.convert("RGBA")
+                    alpha = rgba.getchannel("A")
+                    bbox = alpha.point(lambda a: 255 if a >= 16 else 0).getbbox()
+                    if bbox is not None:
+                        cropped = rgba.crop(bbox)
+                        cw, ch = cropped.size
+                        pad = max(4, int(round(max(cw, ch) * 0.04)))
+                        padded = Image.new("RGBA", (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
+                        padded.paste(cropped, (pad, pad))
+                        rgba = padded
+                    rw, rh = rgba.size
+                    max_edge = 256 if cat in ("items", "ui") else 512
+                    if max(rw, rh) > max_edge:
+                        scale = max_edge / float(max(rw, rh))
+                        rgba = rgba.resize(
+                            (max(1, int(round(rw * scale))), max(1, int(round(rh * scale)))),
+                            Image.Resampling.LANCZOS,
+                        )
+                    rgba.save(out_path, format="WEBP", quality=webp_quality, method=4)
+                else:
+                    img = raw_img.convert("RGBA" if cat == "ui" else "RGB")
+                    tw, th = img.size
+                    if tw > 2560:
+                        scale = 2560.0 / float(tw)
+                        img = img.resize(
+                            (2560, max(1, int(round(th * scale)))),
+                            Image.Resampling.LANCZOS,
+                        )
+                    img.save(out_path, format="WEBP", quality=webp_quality, method=4)
+            stats["converted"] += 1
+            stats["dst_bytes"] += out_path.stat().st_size
+        else:
+            out_path = dst_root / rel
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(item, out_path)
+            stats["copied"] += 1
+            stats["dst_bytes"] += out_path.stat().st_size
+    return stats
+
+
+def _build_pyinstaller_bundle(base_dir: Path, out_dir: Path, version: str, use_webp: bool = True) -> Path | None:
     if importlib.util.find_spec("PyInstaller") is None:
         print(
             "[build_release] PyInstaller 未安裝。若要封裝 .exe，請先執行：\n"
@@ -226,9 +300,19 @@ def _build_pyinstaller_bundle(base_dir: Path, out_dir: Path, version: str) -> Pa
         src = base_dir / dirname
         dst = bundle_dir / dirname
         if src.is_dir():
-            if dst.exists():
-                shutil.rmtree(dst)
-            shutil.copytree(src, dst)
+            if dirname == "assets":
+                st = _copy_optimized_assets(src, dst, use_webp=use_webp)
+                if use_webp and st["converted"] > 0:
+                    src_mb = st["src_bytes"] / (1024 * 1024)
+                    dst_mb = st["dst_bytes"] / (1024 * 1024)
+                    print(
+                        f"[build_release] Assets optimized to WebP: {st['converted']} converted, "
+                        f"{st['copied']} copied ({src_mb:.1f} MB -> {dst_mb:.1f} MB)"
+                    )
+            else:
+                if dst.exists():
+                    shutil.rmtree(dst)
+                shutil.copytree(src, dst)
     tools_dst = bundle_dir / "tools"
     tools_dst.mkdir(parents=True, exist_ok=True)
     tramp_src = base_dir / "tools" / "updater_trampoline.bat"
@@ -251,6 +335,7 @@ def build_release(
     repo: str | None = None,
     skip_tests: bool = False,
     build_exe: bool = False,
+    use_webp: bool = True,
 ) -> dict[str, Any]:
     root = Path(base_dir).resolve()
     version = read_local_version(root)
@@ -271,7 +356,7 @@ def build_release(
         zip_path.unlink()
 
     if build_exe:
-        exe_dir = _build_pyinstaller_bundle(root, out_dir, version)
+        exe_dir = _build_pyinstaller_bundle(root, out_dir, version, use_webp=use_webp)
         if exe_dir is None:
             return {"ok": False, "reason": "pyinstaller_missing"}
         source_root = exe_dir
@@ -353,6 +438,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build Lumina Wallpaper Tank release artifacts.")
     parser.add_argument("--skip-tests", action="store_true", help="Skip pytest & diagnostics preflight.")
     parser.add_argument("--exe", action="store_true", help="Build PyInstaller onedir bundle (requires pyinstaller).")
+    parser.add_argument("--raw-png", action="store_true", help="Keep original PNGs instead of slimming to WebP in release bundle.")
     parser.add_argument("--repo", default=None, help=f"GitHub owner/repo override (default: {GITHUB_RELEASE_REPO}).")
     parser.add_argument("--out", default=None, help="Output directory (default: dist/).")
     args = parser.parse_args()
@@ -363,6 +449,7 @@ def main() -> int:
         repo=args.repo,
         skip_tests=args.skip_tests,
         build_exe=args.exe,
+        use_webp=not args.raw_png,
     )
     if not res.get("ok"):
         return 1

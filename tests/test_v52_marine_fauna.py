@@ -318,12 +318,12 @@ def test_v52_phase2_rendering_motions_recolor_and_ui() -> None:
     # 2) Six specialized motion profiles & DPI logical-height locks
     for token in ("shrimp_hop", "crab_walk", "garden_eel", "slow_glide", "beluga_cruise", "deep_whale"):
         assert token in mesh
-        assert token in renderer or token == "slow_glide"
+        assert token in renderer
     assert "wagMul = s.float_bob ? 0.52 : 0.45" in mesh
     assert "ent.eelHideTimer = 1.5;" in renderer
     assert "25.0 + Math.random() * 15.0" in renderer
     assert "Math.max(36, Math.min(54" in mesh
-    assert "Math.max(48, Math.min(64" in mesh
+    assert "Math.max(88, Math.min(118" in mesh
     assert "Math.max(72, Math.min(105" in mesh
     assert "isDeepWhale ? 0.78" in mesh
 
@@ -351,7 +351,7 @@ def test_v52_phase2_rendering_motions_recolor_and_ui() -> None:
         assert "#000000" not in src.lower()
         assert ".shadowBlur" not in src
 
-    assert (BASE_DIR / "version.txt").read_text(encoding="utf-8").strip() == "5.2.1"
+    assert (BASE_DIR / "version.txt").read_text(encoding="utf-8").strip() == "5.2.2"
 
 
 def test_v52_archived_ocean_10_sprites_quality_and_manifest() -> None:
@@ -586,6 +586,11 @@ for (const spec of pack.fish) {
       ent.clawWaveActive = 0.4;
       ent.hopProgress = 0.5;
       ent.hopHeight = 14;
+      ent.glidePhase = 1.1;
+      ent.glideStroke = 0.7;
+      ent.stepPhase = 2.4;
+      ent.stepTilt = 0.08;
+      ent.gaitState = spec.motion_profile === "shrimp_hop" ? "hop" : "scurry";
       for (const emerge of [0.0, 0.5, 1.0]) {
         ent.eelEmerge = emerge;
         ent.updateVisual(12.34, 0.016, 1.0, 1.1, 1000, emerge === 0.5);
@@ -618,6 +623,279 @@ console.log("NODE_FAUNA_OK:" + pack.fish.length + ":" + checks);
     assert "catch (_fishErr)" in renderer
     assert "catch (_petErr)" in renderer
     assert "catch (_fxErr)" in renderer
+    # Garden eel left/right facing & floating pet (seahorse etc.) swim-direction facing
+    mesh = (BASE_DIR / "frontend" / "pixi_mesh_animator.js").read_text(encoding="utf-8")
+    assert "this.eelLookTimer" in mesh
+    assert "const initDir = Math.random() < 0.5 ? 1 : -1;" in mesh
+    assert "ent.eelLookTimer" in renderer
+    assert "const isSymmetricFloater = /^(pet_jelly_|pet_orb_spirit)/.test(pent.id);" in renderer
+    assert "if (!isSymmetricFloater && Math.abs(dvx) > 2.5)" in renderer
+    assert "pent.visualFacing" in renderer
+    # Dedicated gaits: crab stop-go sidestep, shrimp graze+parabolic hop, turtle/ray stroke-and-glide
+    assert 'if (mp === "crab_walk")' in renderer
+    assert 'if (mp === "shrimp_hop")' in renderer
+    assert 'if (mp === "slow_glide")' in renderer
+    assert "ent.crabSidestep" in renderer
+    assert "ent.glideStroke" in renderer
+    assert "ent.gaitState" in renderer
+    assert 'if (mp === "crab_walk")' in mesh
+    assert 'else if (mp === "shrimp_hop")' in mesh
+    assert 'tpl === "fauna_turtle" ? 0.14 : 1.0' in mesh
+
+
+def test_tab_hotkey_cycles_unlocked_tanks_and_respects_alt_tab() -> None:
+    from pynput import keyboard
+    from core.bridge_api import AppCoordinator, BridgeApi
+    from core.input_engine import GlobalInputListener
+
+    listener = GlobalInputListener(on_toggle_mode=lambda: None)
+    # Plain Tab queues drain_tab() once while held
+    listener._on_key_press(keyboard.Key.tab)
+    listener._on_key_press(keyboard.Key.tab)
+    assert listener.drain_tab() is True
+    assert listener.drain_tab() is False
+    listener._on_key_release(keyboard.Key.tab)
+
+    # Alt+Tab preserves shortcut and does NOT trigger tank cycle
+    listener._on_key_press(keyboard.Key.alt_l)
+    listener._on_key_press(keyboard.Key.tab)
+    assert listener.drain_tab() is False
+    _toggle, evs = listener.drain()
+    assert any(ev[0] == "shortcut" and ev[3] == "alt_tab" for ev in evs)
+    listener._on_key_release(keyboard.Key.tab)
+    listener._on_key_release(keyboard.Key.alt_l)
+
+    # Ctrl+Tab does NOT trigger tank cycle
+    listener._on_key_press(keyboard.Key.ctrl_l)
+    listener._on_key_press(keyboard.Key.tab)
+    assert listener.drain_tab() is False
+    listener._on_key_release(keyboard.Key.tab)
+    listener._on_key_release(keyboard.Key.ctrl_l)
+
+    # BridgeApi.cycle_tank() behavior (isolated from live save.json)
+    coord = AppCoordinator(
+        BASE_DIR,
+        {"vx": 0, "vy": 0, "vw": 1920, "vh": 1080, "safeBottom": 64},
+        asset_base_url="http://127.0.0.1:0",
+    )
+    coord.save_mgr.save = lambda _state: True  # type: ignore[method-assign]
+    coord.sim.state["unlocked_tanks"] = ["tank01_reef"]
+    coord.sim.state["active_tank"] = "tank01_reef"
+    api = BridgeApi(coord)
+
+    # Single tank unlocked -> friendly guidance
+    r1 = api.cycle_tank()
+    assert r1["ok"] is False and "Tab" in r1["msg"]
+
+    # Unlock second tank -> cycles forward & backward cleanly
+    coord.sim.state["level"] = 30
+    coord.sim.state["shells"] = 1_000_000
+    assert coord.sim.unlock_tank("tank02_abyss")[0] is True
+    assert coord.sim.switch_tank("tank01_reef")[0] is True
+
+    r2 = api.cycle_tank(1)
+    assert r2["ok"] is True and r2["tank_id"] == "tank02_abyss"
+    assert "2/2" in r2["msg"]
+    r3 = api.cycle_tank(1)
+    assert r3["ok"] is True and r3["tank_id"] == "tank01_reef"
+    assert "1/2" in r3["msg"]
+    r4 = api.cycle_tank(-1)
+    assert r4["ok"] is True and r4["tank_id"] == "tank02_abyss"
+
+    ui = (BASE_DIR / "frontend" / "ui_overlay.js").read_text(encoding="utf-8")
+    assert "onNativeTab()" in ui
+    assert "handleTabTankSwitch(" in ui
+    assert '["Tab", "互動模式快速切換已解鎖水箱"]' in ui
+
+
+def test_tiered_backup_retention_and_no_rescan_button(tmp_path: Path) -> None:
+    from datetime import datetime
+
+    ui = (BASE_DIR / "frontend" / "ui_overlay.js").read_text(encoding="utf-8")
+    assert "btn-rescan-assets" not in ui
+    assert "重掃素材" not in ui
+
+    bdir = tmp_path / "backups"
+    bdir.mkdir()
+    mgr = SaveManager(tmp_path / "save.json", backup_dir=bdir)
+
+    def _touch(name: str) -> Path:
+        p = bdir / name
+        p.write_text('{"ok":true}', encoding="utf-8")
+        return p
+
+    # Permanent & latest files that MUST never be deleted
+    perm_v17 = _touch("save_pre_v17_snapshot_20261101_000000.json")
+    perm_v18 = _touch("save_pre_v18_snapshot_20261201_000000.json")
+    perm_guard = _touch("save_reserve_guard_20261115_000000.json")
+    latest = _touch("save_backup.json")
+
+    # Today (2027-01-01): 2 backups in same 5-min bucket + 1 in next 5-min bucket
+    t_dup_old = _touch("save_backup_20270101_010100.json")
+    t_dup_new = _touch("save_backup_20270101_010400.json")
+    t_next = _touch("save_backup_20270101_010500.json")
+
+    # Yesterday (2026-12-31): 24 hourly backups -> compact to exactly 6 (one per 4h block)
+    for hh in range(24):
+        _touch(f"save_backup_20261231_{hh:02d}1500.json")
+
+    # 15 days ago (2026-12-17): 12 backups (every 2 hours) -> compact to exactly 6
+    for hh in range(0, 24, 2):
+        _touch(f"save_backup_20261217_{hh:02d}0000.json")
+
+    # 30 days ago (2026-12-02): 2 backups in distinct 4h blocks -> keep both
+    d30_a = _touch("save_backup_20261202_020000.json")
+    d30_b = _touch("save_backup_20261202_220000.json")
+
+    # 31 days ago (2026-12-01) & 45 days ago -> all deleted
+    d31 = _touch("save_backup_20261201_235959.json")
+    d45 = _touch("save_backup_20261117_120000.json")
+
+    now_ref = datetime(2027, 1, 1, 1, 35, 0)
+    res = mgr.prune_tiered_backups(backup_dir=bdir, now_dt=now_ref)
+    assert res["kept"] == 2 + 6 + 6 + 2
+    assert res["deleted"] == 1 + 18 + 6 + 2
+
+    # Permanent snapshots untouched
+    for p in (perm_v17, perm_v18, perm_guard, latest):
+        assert p.is_file()
+
+    # Today keeps latest per 5-min slot
+    assert not t_dup_old.exists()
+    assert t_dup_new.is_file()
+    assert t_next.is_file()
+
+    # Yesterday keeps exact latest hour of each 4-hour block
+    y_kept = sorted(p.name for p in bdir.glob("save_backup_20261231_*.json"))
+    assert y_kept == [
+        "save_backup_20261231_031500.json",
+        "save_backup_20261231_071500.json",
+        "save_backup_20261231_111500.json",
+        "save_backup_20261231_151500.json",
+        "save_backup_20261231_191500.json",
+        "save_backup_20261231_231500.json",
+    ]
+    assert len(list(bdir.glob("save_backup_20261217_*.json"))) == 6
+    assert d30_a.is_file() and d30_b.is_file()
+    assert not d31.exists() and not d45.exists()
+
+    # Midnight rollover via backup_to_appdata() compacts previous day's 5-min backups to <= 6
+    sample_state = {"schema_version": SCHEMA_VERSION, "level": 15, "shells": 12345}
+    for mm in (0, 5, 10, 15, 20, 25, 30):
+        ok, _ = mgr.backup_to_appdata(sample_state, backup_dir=bdir, now_dt=datetime(2027, 1, 1, 23, mm, 0))
+        assert ok is True
+    # Next day 00:05 triggers compaction of 2027-01-01 down to <= 6 (01:xx + 23:xx -> 2 blocks)
+    ok_next, _ = mgr.backup_to_appdata(sample_state, backup_dir=bdir, now_dt=datetime(2027, 1, 2, 0, 5, 0))
+    assert ok_next is True
+    jan1_kept = sorted(p.name for p in bdir.glob("save_backup_20270101_*.json"))
+    assert len(jan1_kept) == 2
+    assert jan1_kept[-1] == "save_backup_20270101_233000.json"
+
+
+def test_v52_dynamic_fusion_level_gate_and_tropical_calibration() -> None:
+    sim = SimulationEngine(BASE_DIR, None)
+    # Lv.3 early player can NEVER pull high-level endgame fish from dynamic 3-item matrix
+    sim.state["level"] = 3
+    pool_low, cap_low = sim._get_dynamic_fusion_pool(["pearl_silver_mini", "pearl_silver_mini", "pearl_silver_mini"])
+    assert cap_low == 18
+    assert pool_low and all(int(f.get("unlock_level", 1)) <= cap_low for f in pool_low)
+
+    sim.state["inventory"]["pearl_silver_mini"] = 3
+    ok, msg = sim.start_dynamic_fusion(["pearl_silver_mini", "pearl_silver_mini", "pearl_silver_mini"])
+    assert ok is True, msg
+    res_sid = sim.state["fusion_pods"][-1]["result_species_id"]
+    assert int(sim.fish_by_id[res_sid].get("unlock_level", 1)) <= cap_low
+
+    # High-level player unlocks full pool
+    sim.state["level"] = 120
+    pool_hi, cap_hi = sim._get_dynamic_fusion_pool()
+    assert cap_hi == 128
+    assert len(pool_hi) > len(pool_low)
+
+    # Tropical extended pack has zero early-level expensive outliers
+    trop = _read_json("data/fish_packs/v20_tropical_extended.json")
+    outliers = [
+        f["id"]
+        for f in trop["fish"]
+        if int(f.get("unlock_level", 1)) <= 15 and int((f.get("cost") or {}).get("shells", 0)) > 20000
+    ]
+    assert outliers == [], f"Uncalibrated tropical outliers: {outliers}"
+
+
+def test_v52_webp_asset_pipeline_and_newer_mtime_priority(tmp_path: Path) -> None:
+    import os
+    import time
+    import urllib.request
+    from PIL import Image, ImageDraw
+    from core.asset_server import LocalAssetServer
+    from core.bridge_api import AppCoordinator
+    from tools.build_release import _copy_optimized_assets
+
+    import shutil
+
+    src_assets = tmp_path / "src_assets"
+    dst_assets = tmp_path / "dst_assets"
+    fish_src = src_assets / "fish"
+    fish_src.mkdir(parents=True)
+    png_path = fish_src / "sample_webp_fish.png"
+    shutil.copy2(BASE_DIR / "assets" / "fish" / "mf_t1_cherry_shrimp.png", png_path)
+
+    st = _copy_optimized_assets(src_assets, dst_assets, use_webp=True, webp_quality=90)
+    assert st["converted"] == 1
+    webp_out = dst_assets / "fish" / "sample_webp_fish.webp"
+    assert webp_out.is_file()
+    assert webp_out.stat().st_size < png_path.stat().st_size * 0.25
+    with Image.open(webp_out) as wim:
+        assert wim.mode == "RGBA"
+        assert max(wim.size) <= 512
+
+    # LocalAssetServer serves .webp directly with Content-Type: image/webp
+    proj = tmp_path / "proj"
+    (proj / "frontend").mkdir(parents=True)
+    (proj / "assets" / "fish").mkdir(parents=True)
+    target_webp = proj / "assets" / "fish" / "sample_webp_fish.webp"
+    target_webp.write_bytes(webp_out.read_bytes())
+    srv = LocalAssetServer(proj, cache_dir=tmp_path / "cache")
+    port = srv.start()
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/opt-asset/fish/sample_webp_fish.webp", timeout=3.0) as resp:
+            assert resp.status == 200
+            assert resp.headers.get("Content-Type") == "image/webp"
+            assert resp.read() == target_webp.read_bytes()
+    finally:
+        srv.stop()
+
+    # scan_asset_manifest prefers newer mtime between .png and .webp
+    coord = AppCoordinator.__new__(AppCoordinator)
+    coord.base_dir = proj
+    coord.manifest_path = proj / "data" / "assets_manifest.json"
+    coord.asset_base_url = f"http://127.0.0.1:{port}"
+    target_png = proj / "assets" / "fish" / "sample_webp_fish.png"
+    target_png.write_bytes(png_path.read_bytes())
+    now = time.time()
+    os.utime(target_png, (now - 10, now - 10))
+    os.utime(target_webp, (now + 10, now + 10))
+    m1 = coord.scan_asset_manifest()
+    assert "sample_webp_fish.webp" in m1["sample_webp_fish"]
+
+    os.utime(target_png, (now + 30, now + 30))
+    m2 = coord.scan_asset_manifest()
+    assert "sample_webp_fish.png" in m2["sample_webp_fish"]
+
+
+def test_v52_recent_fish_pngs_zero_warnings() -> None:
+    from tools.check_assets import inspect_image
+
+    for fname in (
+        "ocean_kingdom_084.png",
+        "mf_t1_fiddler_crab.png",
+        "mf_t1_spotted_garden_eel.png",
+        "mf_t2_green_sea_turtle.png",
+    ):
+        p = BASE_DIR / "assets" / "fish" / fname
+        assert p.is_file(), f"Missing {p}"
+        warns = inspect_image(p, requires_alpha=True)
+        assert not warns, f"Warnings on {fname}: {warns}"
 
 
 

@@ -40,7 +40,11 @@ def _encode_asset_data_uri(full_path: Path, category: str) -> str:
         raw = full_path.read_bytes()
         return f"data:image/svg+xml;base64,{base64.b64encode(raw).decode('ascii')}"
 
-    if ext in (".png", ".webp"):
+    if ext == ".webp":
+        raw = full_path.read_bytes()
+        return f"data:image/webp;base64,{base64.b64encode(raw).decode('ascii')}"
+
+    if ext == ".png":
         with Image.open(full_path) as raw_img:
             if category in ("fish", "pet", "decor", "event", "item"):
                 rgba = raw_img.convert("RGBA")
@@ -347,7 +351,8 @@ class AppCoordinator:
                 return f"{self.asset_base_url}/opt-asset/{subdir}/{rel_path.name}?v={mtime}"
             return _encode_asset_data_uri(rel_path, category)
 
-        # 1) Manifest-listed entries
+        # 1) Manifest-listed entries (prefers newer file when both .png and .webp exist)
+        chosen_mtime: dict[str, int] = {}
         if self.manifest_path.is_file():
             try:
                 manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
@@ -358,26 +363,37 @@ class AppCoordinator:
                     if not rel or not aid:
                         continue
                     full = self.base_dir / rel
-                    if not full.is_file():
+                    alt_webp = full.with_suffix(".webp") if full.suffix.lower() == ".png" else None
+                    candidates = [p for p in (full, alt_webp) if p is not None and p.is_file()]
+                    if not candidates:
                         continue
+                    picked = max(candidates, key=lambda p: p.stat().st_mtime_ns)
                     try:
-                        result[aid] = _url_for(full, category)
+                        mtime_ns = int(picked.stat().st_mtime_ns)
+                        result[aid] = _url_for(picked, category)
+                        chosen_mtime[aid] = mtime_ns
                     except Exception:
                         continue
             except Exception:
                 pass
 
-        # 2) Auto-discover any extra PNG placed directly in assets/{tanks,fish,pets,decor}/
+        # 2) Auto-discover PNG/WebP placed directly in assets/{tanks,fish,pets,decor,events,items,ui}/
         for cat_key, subdir in cat_dirs.items():
             folder = assets_root / subdir
             if not folder.is_dir():
                 continue
-            for full in sorted(folder.glob("*.png")):
+            files = sorted(
+                (p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".webp")),
+                key=lambda p: p.name,
+            )
+            for full in files:
                 aid = full.stem
-                if aid in result:
-                    continue
                 try:
+                    mtime_ns = int(full.stat().st_mtime_ns)
+                    if aid in chosen_mtime and mtime_ns <= chosen_mtime[aid]:
+                        continue
                     result[aid] = _url_for(full, cat_key)
+                    chosen_mtime[aid] = mtime_ns
                 except Exception:
                     continue
         return result
@@ -578,14 +594,21 @@ class AppCoordinator:
         prev_mono = time.monotonic()
         sim_accum = 0.0
         save_accum = 0.0
+        backup_accum = 0.0
         occ_accum = 0.0
         z_accum = 0.0
+        last_backup_date = time.strftime("%Y-%m-%d")
+        try:
+            self.save_mgr.prune_tiered_backups()
+        except Exception:
+            pass
         while not self._stop_event.wait(0.025 if self.is_interactive() else 0.1):
             now_mono = time.monotonic()
             dt = max(0.001, min(0.5, now_mono - prev_mono))
             prev_mono = now_mono
             sim_accum += dt
             save_accum += dt
+            backup_accum += dt
             occ_accum += dt
             z_accum += dt
 
@@ -606,15 +629,18 @@ class AppCoordinator:
                     "{ window.LuminaBridge.kickRender(); }"
                 )
 
-            # 1) Drain global input queue, Alt+H toggle, Esc hotkey & non-blocking interactive mouse queue
+            # 1) Drain global input queue, Alt+H toggle, Esc/Tab hotkeys & non-blocking interactive mouse queue
             toggle = False
             esc_pressed = False
+            tab_pressed = False
             events: list[tuple[str, float, float, str]] = []
             mouse_items: list[tuple[str, int, int, int]] = []
             if self.input_listener is not None:
                 toggle, events = self.input_listener.drain()
                 if hasattr(self.input_listener, "drain_escape"):
                     esc_pressed = bool(self.input_listener.drain_escape())
+                if hasattr(self.input_listener, "drain_tab"):
+                    tab_pressed = bool(self.input_listener.drain_tab())
                 mouse_items = self.input_listener.drain_interactive_mouse()
             if toggle:
                 self.toggle_mode()
@@ -622,6 +648,11 @@ class AppCoordinator:
                 js_scripts.append(
                     "if (window.LuminaBridge && window.LuminaBridge.onNativeEscape) "
                     "{ window.LuminaBridge.onNativeEscape(); }"
+                )
+            if tab_pressed and self.is_interactive():
+                js_scripts.append(
+                    "if (window.LuminaBridge && window.LuminaBridge.onNativeTab) "
+                    "{ window.LuminaBridge.onNativeTab(); }"
                 )
 
             if mouse_items:
@@ -704,9 +735,22 @@ class AppCoordinator:
                             f"{{ window.LuminaBridge.onEngineEvents({payload}); }}"
                         )
 
-                    if save_accum >= 30.0:
+                    if save_accum >= 60.0:
                         save_accum = 0.0
                         self.save_mgr.save(self.sim.state)
+
+                    cur_date = time.strftime("%Y-%m-%d")
+                    if cur_date != last_backup_date:
+                        last_backup_date = cur_date
+                        try:
+                            self.save_mgr.prune_tiered_backups()
+                        except Exception:
+                            pass
+
+                    if backup_accum >= 300.0:
+                        backup_accum = 0.0
+                        self.save_mgr.save(self.sim.state)
+                        self.save_mgr.backup_to_appdata(self.sim.state)
 
             if auto_rotated and rotated_snap is not None:
                 js_scripts.append(
@@ -947,6 +991,35 @@ class BridgeApi:
         if ok and self._c.tray is not None:
             self._c.tray.update()
         return {"ok": ok, "msg": msg, "snapshot": snap}
+
+    def cycle_tank(self, step: int = 1) -> dict[str, Any]:
+        with self._c._sim_lock:
+            unlocked_set = set(self._c.sim.state.get("unlocked_tanks") or ["tank01_reef"])
+            unlocked = [tid for tid in self._c.sim.tanks_by_id if tid in unlocked_set]
+            if not unlocked:
+                unlocked = ["tank01_reef"]
+            if len(unlocked) <= 1:
+                snap = self._c.sim.build_snapshot(include_catalogs=False)
+                return {
+                    "ok": False,
+                    "tank_id": unlocked[0],
+                    "msg": "目前僅解鎖 1 座水箱（解鎖更多水箱後即可用 Tab 快速切換）",
+                    "snapshot": snap,
+                }
+            cur_tid = str(self._c.sim.state.get("active_tank") or unlocked[0])
+            cur_idx = unlocked.index(cur_tid) if cur_tid in unlocked else 0
+            delta = 1 if int(step) >= 0 else -1
+            next_idx = (cur_idx + delta) % len(unlocked)
+            next_tid = unlocked[next_idx]
+            ok, msg = self._c.sim.switch_tank(next_tid)
+            if ok:
+                self._c.save_mgr.save(self._c.sim.state)
+                tname = str(self._c.sim.tanks_by_id.get(next_tid, {}).get("name") or next_tid)
+                msg = f"已切換至：{tname}（{next_idx + 1}/{len(unlocked)}）"
+            snap = self._c.sim.build_snapshot(include_catalogs=False)
+        if ok and self._c.tray is not None:
+            self._c.tray.update()
+        return {"ok": ok, "tank_id": next_tid if ok else cur_tid, "msg": msg, "snapshot": snap}
 
     def rename_fish(self, fish_uid: str, nickname: str) -> dict[str, Any]:
         with self._c._sim_lock:

@@ -216,7 +216,11 @@ class LocalAssetServer:
                         self.end_headers()
                         return
                     try:
-                        if target.suffix.lower() in (".png", ".webp"):
+                        ext = target.suffix.lower()
+                        if ext == ".webp":
+                            data = target.read_bytes()
+                            mime = "image/webp"
+                        elif ext == ".png":
                             data = owner._optimize_png(target, cat)
                             mime = "image/png"
                         else:
